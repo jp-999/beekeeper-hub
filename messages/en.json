@@ -1,0 +1,118 @@
+{
+  "site": {
+    "name": "Beekeeper Hub",
+    "brand": "Beekeeper Hub",
+    "batchLabel": "Batch",
+    "batch": "CA & AU mobile",
+    "batchTitle": "Canada and Australia mobile batch, iOS and Android",
+    "description": "Contributor hub for the Beekeeper project, Canada and Australia mobile batch: the task guide, the issue taxonomy, the rated examples and the checklist for Agent Gemini, Muse and Dots.",
+    "copyright": "© Beekeeper · Canada & Australia mobile batch"
+  },
+  "nav": {
+    "home": "Home",
+    "groups": {
+      "start": "Start",
+      "task": "Task",
+      "quality": "Quality",
+      "help": "Help"
+    },
+    "warRoom": "War Room",
+    "search": "Search",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "skip": "Skip to content",
+    "newTab": "(opens in a new tab)"
+  },
+  "sections": {
+    "start": { "title": "Start here", "description": "New here? What to read and set up before your first task, then the first task step by step." },
+    "updates": { "title": "Updates", "description": "News for the Canada and Australia mobile batch, newest first." },
+    "guide": { "title": "Task guide", "description": "The full Beekeeper guidelines: run the chat, rate each agent, score the rubric and rank the three agents." },
+    "taxonomy": { "title": "Issue taxonomy", "description": "Every L2 and L3 tag in one searchable list. Tap a tag to copy its exact wording." },
+    "examples": { "title": "Rated examples", "description": "The template for every column, then the 5 rated examples in full, from Very satisfied to Very dissatisfied." },
+    "easyFixes": { "title": "Easy fixes", "description": "Unsure what to do? Find your situation and the guidelines' answer." },
+    "checklist": { "title": "Pre-submission checklist", "description": "The quick checks before you move to the next row. Tick them off as you go." },
+    "contact": { "title": "Help & contacts", "description": "Your QMs, the war room, the community, and what to put in your message." },
+    "warRoom": { "title": "War Room", "description": "Ask a QM live if you have any doubts. Bring your task_id." }
+  },
+  "hero": {
+    "eyebrow": "Welcome",
+    "titleStart": "Bee",
+    "titleEnd": "keeper Hub",
+    "intro": "Everything you need for the Canada and Australia mobile batch is right here: the task guide, the issue taxonomy, the rated examples, the easy fixes and the pre-submission checklist for Agent Gemini, Muse and Dots.",
+    "ctas": {
+      "guide": "Read the guide",
+      "taxonomy": "Issue taxonomy",
+      "examples": "See examples"
+    },
+    "sceneLabel": "An apiary with three hives, one for each agent: Agent Gemini, Muse and Dots"
+  },
+  "home": {
+    "cardsHeading": "Hub sections",
+    "updatesHeading": "Latest updates",
+    "updatesLink": "All updates →"
+  },
+  "pages": {
+    "guide": {
+      "eyebrow": "Guidelines · CA & AU mobile batch",
+      "lead": "Run the chat, rate each agent, score the rubric and rank the three agents. This is the full guide for the CA and AU, iOS and Android batch.",
+      "official": "Official guidelines",
+      "contents": "Page contents"
+    },
+    "start": { "lead": "New to Beekeeper? Read the guidelines, set up your accounts and screen recording once, then follow your first task step by step." },
+    "updates": { "lead": "News for the Canada and Australia mobile batch, newest first." },
+    "contact": { "lead": "Quote your task_id every time. Ask your QM about a task or your accounts; join the war room or ask in the community if you have doubts about the guidelines." }
+  },
+  "featured": {
+    "eyebrow": "Guidelines · Section {n}",
+    "inGuide": "Read it in the full task guide →"
+  },
+  "contact": {
+    "channelsHeading": "Where to ask",
+    "qmsHeading": "Your QMs",
+    "qmsNote": "Reach them in the war room or the community, and quote your task_id.",
+    "qmsEmpty": "The QM contact list hasn't been published yet. Until it is, ask in the war room or the community, and quote your task_id.",
+    "channels": [
+      { "key": "warRoom", "icon": "🚨", "title": "War Room", "text": "If you have any doubts about the guidelines." },
+      { "key": "community", "icon": "🌐", "title": "Community", "text": "Ask questions and read answers from other contributors." },
+      { "key": "threadsHub", "icon": "🧵", "title": "Threads hub", "text": "Project updates and questions about the Canada and Australia mobile batch." },
+      { "key": "launchThread", "icon": "🚀", "title": "Launch thread", "text": "“Welcome to Beekeeper! Your guide to the first mobile batch”: account setup, reimbursement, and what to submit." },
+      { "key": "reimbursementForm", "icon": "🧾", "title": "Reimbursement", "text": "Submit your reimbursement request with your receipt." },
+      { "key": "guidelines", "icon": "📘", "title": "Official guidelines", "text": "The guidelines this hub restates." }
+    ],
+    "notPublished": "Not published yet"
+  },
+  "page": {
+    "helpTitle": "Still unsure?",
+    "helpText": "Quote your task_id and ask your QM, the war room or the community.",
+    "helpLink": "Help & contacts →",
+    "copy": "Copy",
+    "copied": "Copied",
+    "filterTags": "Filter the tags, e.g. “turn”, “refus” or “deep link”",
+    "tagsShown": "{n} of {total} tags",
+    "tagsAll": "{total} tags + [Other] in every L2",
+    "noTags": "No tag matches. Try another word, or the name of the L2.",
+    "checklistClear": "Clear ticks",
+    "checklistTitle": "Checklist"
+  },
+  "search": {
+    "button": "Search",
+    "label": "Search the hub",
+    "placeholder": "Search rules, tags, columns…",
+    "close": "Esc",
+    "popular": "Popular pages",
+    "noResults": "Nothing matches “{q}”. Try a shorter word, such as “turn”, “flag” or “deep link”.",
+    "footMove": "to move",
+    "footOpen": "to open",
+    "footAll": "Searches every section and page"
+  },
+  "footer": {
+    "contact": "Contact",
+    "note": "Restates the official Beekeeper guidelines. Where they, your QM or your task say otherwise, follow them.",
+    "updated": "Updated"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist or was moved.",
+    "home": "Go to home"
+  }
+}
