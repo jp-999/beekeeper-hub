@@ -36,6 +36,7 @@ export function buildSearchIndex(): SearchEntry[] {
   };
   page('start.md', 'start');
   page('help.md', 'contact');
+  page('troubleshooting.md', 'troubleshooting');
   out.push({
     t: m.contact.channelsHeading, p: title('contact'), u: PAGE_HREF.contact, w: 'page',
     x: [...m.contact.channels.map((c) => `${c.title}: ${c.text}`), ...siteConfig.qms.map((q) => [q.name, q.role, q.hours, q.contact].filter(Boolean).join(' '))].join(' '),

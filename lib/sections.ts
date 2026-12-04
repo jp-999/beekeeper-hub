@@ -13,7 +13,7 @@ export const FEATURED = {
 } as const;
 
 export type PageKey =
-  | 'start' | 'updates' | 'guide' | 'taxonomy' | 'examples' | 'easyFixes' | 'checklist' | 'contact';
+  | 'start' | 'updates' | 'guide' | 'taxonomy' | 'examples' | 'easyFixes' | 'checklist' | 'troubleshooting' | 'contact';
 
 export const PAGE_HREF: Record<PageKey, `/${string}`> = {
   start: '/start/',
@@ -23,6 +23,7 @@ export const PAGE_HREF: Record<PageKey, `/${string}`> = {
   examples: FEATURED.examples.href,
   easyFixes: FEATURED.easyFixes.href,
   checklist: FEATURED.checklist.href,
+  troubleshooting: '/troubleshooting/',
   contact: '/contact/',
 };
 
@@ -30,7 +31,7 @@ export const PAGE_HREF: Record<PageKey, `/${string}`> = {
 export const NAV_GROUPS: { id: 'start' | 'task' | 'quality' | 'help'; items: PageKey[] }[] = [
   { id: 'start', items: ['start', 'updates'] },
   { id: 'task', items: ['guide', 'taxonomy'] },
-  { id: 'quality', items: ['examples', 'easyFixes', 'checklist'] },
+  { id: 'quality', items: ['examples', 'easyFixes', 'checklist', 'troubleshooting'] },
   { id: 'help', items: ['contact'] },
 ];
 
@@ -42,6 +43,7 @@ export const HOME_CARDS: { key: PageKey | 'warRoom'; icon: string }[] = [
   { key: 'examples', icon: '📝' },
   { key: 'easyFixes', icon: '🛠️' },
   { key: 'checklist', icon: '✅' },
+  { key: 'troubleshooting', icon: '🧰' },
   { key: 'updates', icon: '📣' },
   { key: 'warRoom', icon: '🚨' },
   { key: 'contact', icon: '📬' },
@@ -51,4 +53,4 @@ export const HOME_CARDS: { key: PageKey | 'warRoom'; icon: string }[] = [
 export const HERO_CTAS: PageKey[] = ['guide', 'taxonomy', 'examples'];
 
 /** Shown when the search box is empty. */
-export const POPULAR: PageKey[] = ['start', 'guide', 'taxonomy', 'examples', 'easyFixes', 'checklist', 'contact'];
+export const POPULAR: PageKey[] = ['start', 'guide', 'taxonomy', 'examples', 'easyFixes', 'checklist', 'troubleshooting', 'contact'];

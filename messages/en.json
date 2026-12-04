@@ -31,6 +31,7 @@
     "examples": { "title": "Rated examples", "description": "The template for every column, then the 5 rated examples in full, from Very satisfied to Very dissatisfied." },
     "easyFixes": { "title": "Easy fixes", "description": "Unsure what to do? Find your situation and the guidelines' answer." },
     "checklist": { "title": "Pre-submission checklist", "description": "The quick checks before you move to the next row. Tick them off as you go." },
+    "troubleshooting": { "title": "Troubleshooting", "description": "Fixes for common blockers — how to get a shareable link out of Muse, and where to go when you're stuck." },
     "contact": { "title": "Help & contacts", "description": "Your QMs, the war room, the community, and what to put in your message." },
     "warRoom": { "title": "War Room", "description": "Ask a QM live if you have any doubts. Bring your task_id." }
   },
@@ -60,6 +61,7 @@
     },
     "start": { "lead": "New to Beekeeper? Read the guidelines, set up your accounts and screen recording once, then follow your first task step by step." },
     "updates": { "lead": "News for the Canada and Australia mobile batch, newest first." },
+    "troubleshooting": { "lead": "Common blockers and how to clear them — starting with how to get a shareable link out of Muse for the Conversation link column." },
     "contact": { "lead": "Quote your task_id every time. Ask your QM about a task or your accounts; join the war room or ask in the community if you have doubts about the guidelines." }
   },
   "featured": {

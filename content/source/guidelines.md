@@ -104,15 +104,19 @@ Use exactly this model. Do not change it. Select **Gemini 4 Hydrogen** before yo
 
 ### Muse: getting a shareable link
 
-Muse has no share option for a chat. To get a shareable link, ask Muse to create a copy of the conversation that can be shared, then use the shareable link of that copy.
+Muse has no Share button for a chat. To get a public link, ask Muse to pull the whole conversation into a shareable page, then publish that page. Do this only after the conversation is finished: the page is a snapshot and will not update if you keep chatting.
 
 1. Finish the whole conversation first, following the next steps until the user_goal is met.
-2. Send one last message asking Muse to create a copy of the conversation that can be shared.
-3. Open the copy and check that it shows the whole conversation, every turn from Turn 1 to the end.
-4. Paste the shareable link of the copy in Col L (Conversation link).
+2. Send one last message asking Muse to pull the full chat into a link you can share. Muse turns the transcript into a clean, readable page.
+3. Approve the **publish** step from Muse's **Share** menu (a one-tap approval). This creates a public link that anyone with the link can open.
+4. Open the link and check that it shows the whole conversation, every turn from Turn 1 to the end.
+5. Paste that public link in Col L (Conversation link).
 
 > [!NOTE]
 > This last request is only for getting the link. Do not count it as a turn, and do not rate it. Your turn numbers in the rating template refer to the real conversation only.
+
+> [!TIP]
+> If Muse offers a PDF with a temporary download link instead, do not use it for Col L: those links expire (around 48 hours). Use the published page link. The [Troubleshooting](/troubleshooting/) page has the full walkthrough.
 
 ### Task attachments
 
