@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import Nav, { type NavGroup } from '@/components/Nav';
+import HoneyLoader from '@/components/HoneyLoader';
 import { Footer } from '@/components/Page';
 import { resolveHref } from '@/lib/content/guidelines';
 import { searchSuggestions } from '@/lib/content/search';
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" />
       </head>
       <body>
+        <HoneyLoader />
         <a href="#main" className="skip-link">{m.nav.skip}</a>
         <Nav
           groups={groups}

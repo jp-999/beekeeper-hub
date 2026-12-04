@@ -19,6 +19,10 @@ Muse has no Share button for a chat. To get a public link for Col L, ask Muse to
 4. **Check the page.** Open the link and confirm it shows the whole conversation, every turn from Turn 1 to the end.
 5. **Paste the public link in Col L** (Conversation link).
 
+![Example: ask the agent to pull the whole chat into one shareable link, then approve the publish step to get a public page](media/troubleshooting/muse-share-example.png)
+
+A finished Muse share page is a public link like this one: [muse.ai/s/lottery-ticket-conversation…](https://muse.ai/s/lottery-ticket-conversation-ie6xqxekxoxexlxjxc/zjpE-CnRFWWILYOTHsrWqDL5y3EAzcgyUhd1z4gMEwM)
+
 > [!TIP]
 > **Use the published page, not a PDF.**
 > If Muse instead offers to make a **PDF with a temporary download link**, don't use it for Col L: those links expire (around 48 hours). Only the published page link stays live.
