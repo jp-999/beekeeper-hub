@@ -75,8 +75,7 @@
       { "key": "warRoom", "icon": "🚨", "title": "War Room", "text": "If you have any doubts about the guidelines." },
       { "key": "community", "icon": "🌐", "title": "Community", "text": "Ask questions and read answers from other contributors." },
       { "key": "threadsHub", "icon": "🧵", "title": "Threads hub", "text": "Project updates and questions about the Canada and Australia mobile batch." },
-      { "key": "launchThread", "icon": "🚀", "title": "Launch thread", "text": "“Welcome to Beekeeper! Your guide to the first mobile batch”: account setup, reimbursement, and what to submit." },
-      { "key": "reimbursementForm", "icon": "🧾", "title": "Reimbursement", "text": "Submit your reimbursement request with your receipt." },
+      { "key": "launchThread", "icon": "🚀", "title": "Launch thread", "text": "“Welcome to Beekeeper! Your guide to the first mobile batch”: account setup and what to submit." },
       { "key": "guidelines", "icon": "📘", "title": "Official guidelines", "text": "The guidelines this hub restates." }
     ],
     "notPublished": "Not published yet"

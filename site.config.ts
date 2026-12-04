@@ -30,8 +30,7 @@ export type LinkKey =
   | 'launchThread'
   | 'threadsHub'
   | 'warRoom'
-  | 'community'
-  | 'reimbursementForm';
+  | 'community';
 
 interface SiteConfig {
   name: string;
@@ -54,13 +53,19 @@ export const siteConfig: SiteConfig = {
       status: 'placeholder',
       note: 'Launch thread: “Welcome to Beekeeper! Your guide to the first mobile batch”',
     },
-    threadsHub: { status: 'placeholder', note: 'Beekeeper threads hub' },
-    warRoom: { status: 'placeholder', note: 'War room' },
-    community: { status: 'placeholder', note: 'Community' },
-    reimbursementForm: { status: 'placeholder', note: 'Reimbursement form or channel' },
+    threadsHub: { status: 'ready', value: 'https://community.outlier.ai/c/beekeepers/19645' },
+    warRoom: { status: 'ready', value: 'https://meet.google.com/nmj-vgss-ohb' },
+    community: { status: 'ready', value: 'https://community.outlier.ai/chat/c/beekeeper-channel/961450' },
   },
   qms: [
-    // { name: 'First Last', role: 'QM · Canada tasks', hours: 'Mon–Fri 9 AM – 5 PM ET', contact: '@handle', contactUrl: 'https://…' },
+    // Carried over from the Beehive CBs hub (Hiro dropped). Roles kept generic for this
+    // batch; tell me each QM's CA/AU focus and I'll refine. Handles should be re-checked.
+    { name: 'Huan Francischinelli', role: 'QM', hours: '7 AM – 3 PM PST', contact: '@Huan_QM', contactUrl: 'https://community.outlier.ai/u/Huan_QM' },
+    { name: 'Yash Attri', role: 'QM', hours: '2:30 AM – 10:30 AM PST (3 PM – 11 PM IST)', contact: '@yash_attri_qmo_code', contactUrl: 'https://community.outlier.ai/u/yash_attri_qmo_code' },
+    { name: 'Jayanth Peddi', role: 'QM', hours: '12 PM – 8 PM IST', contact: '@Jayanth_Peddi_QM', contactUrl: 'https://community.outlier.ai/u/Jayanth_Peddi_QM' },
+    { name: 'Davide Sell', role: 'QM', hours: 'Mon–Fri 10 AM – 7 PM KST (6 PM – 3 AM PST), some weekend hours', contact: '@Davide_QMO_IT', contactUrl: 'https://community.outlier.ai/u/Davide_QMO_IT' },
+    { name: 'Anne Mulgrave', role: 'QM', hours: '8 AM – 4 PM EST', contact: '@anne_m-qm', contactUrl: 'https://community.outlier.ai/u/anne_m-qm' },
+    // New Beekeeper QMs go here — see BEEKEEPER-HUB-NEEDS.md for the fields I need per QM.
   ],
 };
 
