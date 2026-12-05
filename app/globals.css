@@ -399,3 +399,6 @@ mark { background: rgba(245, 158, 11, .28); color: inherit; border-radius: 3px; 
 .hloader__cell.m { background: var(--ag-m); animation-delay: .18s; }
 .hloader__cell.d { background: var(--ag-d); animation-delay: .36s; }
 @keyframes hloaderCell { 0%, 100% { opacity: .28; transform: translateY(2px) scale(.9); } 45% { opacity: 1; transform: translateY(-2px) scale(1.06); } }
+
+/* ── Embedded hub videos (onboarding webinar, walkthroughs) ── */
+.hub-video { width: 100%; max-width: 760px; border-radius: var(--r-lg); border: 1px solid var(--border); background: #000; display: block; margin: 14px 0; }

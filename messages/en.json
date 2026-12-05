@@ -25,6 +25,7 @@
   },
   "sections": {
     "start": { "title": "Start here", "description": "New here? What to read and set up before your first task, then the first task step by step." },
+    "onboarding": { "title": "Onboarding", "description": "Watch the onboarding webinar before your first task: account setup, the three agents, and what to submit." },
     "updates": { "title": "Updates", "description": "News for the Canada and Australia mobile batch, newest first." },
     "guide": { "title": "Task guide", "description": "The full Beekeeper guidelines: run the chat, rate each agent, score the rubric and rank the three agents." },
     "taxonomy": { "title": "Issue taxonomy", "description": "Every L2 and L3 tag in one searchable list. Tap a tag to copy its exact wording." },
@@ -61,6 +62,7 @@
       "contents": "Page contents"
     },
     "start": { "lead": "New to Beekeeper? Read the guidelines, set up your accounts and screen recording once, then follow your first task step by step." },
+    "onboarding": { "lead": "Watch the onboarding webinar before your first task. It covers account setup, the three agents, and what to submit." },
     "updates": { "lead": "News for the Canada and Australia mobile batch, newest first." },
     "troubleshooting": { "lead": "Common blockers and how to clear them — starting with how to get a shareable link out of Muse for the Conversation link column." },
     "commonErrors": { "lead": "The mistakes that caused send-backs in the first batch. Check these before you submit — almost all of them are about how a task was run and recorded, not the ratings." },

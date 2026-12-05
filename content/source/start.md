@@ -14,7 +14,7 @@
 1. **Read the guidelines.** The [Beekeeper guidelines](config:guidelines), restated section by section in this hub: [Run the chat](section:1), [Rate each agent](section:3) and [Score and rank](section:9).
 2. **Open the launch thread.** [“Welcome to Beekeeper! Your guide to the first mobile batch”](config:launchThread) covers account setup, reimbursement, and what to submit.
 3. **Create one new email address.** Use it for the accounts you set up for this project. See [Accounts and subscriptions](section:1#accounts-and-subscriptions).
-4. **Pass the onboarding, then use your demo accounts.** Your task row lists the demo accounts for Agent Gemini (a primary and a secondary). You can use them only after passing the onboarding, and they do not need to be hydrated. Sign in to the Gemini app and select Gemini 4 Hydrogen.
+4. **Pass the [onboarding](/onboarding/), then use your demo accounts.** Watch the [onboarding webinar](/onboarding/) first. Your task row lists the demo accounts for Agent Gemini (a primary and a secondary). You can use them only after passing the onboarding, and they do not need to be hydrated. Sign in to the Gemini app and select Gemini 4 Hydrogen.
 5. **Install Muse.** Sign in with a Meta account and start on the free plan.
 6. **Buy ChatGPT Plus for Dots.** It is $20/month: keep the receipt. Your first Dot is included at no extra cost. If you don't see it, ask your QM before you buy a higher plan.
 7. **Check your screen recording.** Use a device that matches your tab (iOS or Android). The recording must show the agent selection (for Agent Gemini, the model Gemini 4 Hydrogen) and the full session. See [Mobile only](section:2#mobile-only-ios-and-android).

@@ -13,10 +13,11 @@ export const FEATURED = {
 } as const;
 
 export type PageKey =
-  | 'start' | 'updates' | 'guide' | 'taxonomy' | 'examples' | 'easyFixes' | 'commonErrors' | 'checklist' | 'troubleshooting' | 'contact';
+  | 'start' | 'onboarding' | 'updates' | 'guide' | 'taxonomy' | 'examples' | 'easyFixes' | 'commonErrors' | 'checklist' | 'troubleshooting' | 'contact';
 
 export const PAGE_HREF: Record<PageKey, `/${string}`> = {
   start: '/start/',
+  onboarding: '/onboarding/',
   updates: '/updates/',
   guide: '/guidelines/',
   taxonomy: FEATURED.taxonomy.href,
@@ -30,7 +31,7 @@ export const PAGE_HREF: Record<PageKey, `/${string}`> = {
 
 /** The dropdown menus in the top navigation, in order. */
 export const NAV_GROUPS: { id: 'start' | 'task' | 'quality' | 'help'; items: PageKey[] }[] = [
-  { id: 'start', items: ['start', 'updates'] },
+  { id: 'start', items: ['start', 'onboarding', 'updates'] },
   { id: 'task', items: ['guide', 'taxonomy'] },
   { id: 'quality', items: ['examples', 'easyFixes', 'commonErrors', 'checklist', 'troubleshooting'] },
   { id: 'help', items: ['contact'] },
@@ -39,6 +40,7 @@ export const NAV_GROUPS: { id: 'start' | 'task' | 'quality' | 'help'; items: Pag
 /** The cards on the home page ("Hub sections"), in order, with their icons. */
 export const HOME_CARDS: { key: PageKey | 'warRoom'; icon: string }[] = [
   { key: 'start', icon: '🚀' },
+  { key: 'onboarding', icon: '🎓' },
   { key: 'guide', icon: '📋' },
   { key: 'taxonomy', icon: '🏷️' },
   { key: 'examples', icon: '📝' },
@@ -55,4 +57,4 @@ export const HOME_CARDS: { key: PageKey | 'warRoom'; icon: string }[] = [
 export const HERO_CTAS: PageKey[] = ['guide', 'taxonomy', 'examples'];
 
 /** Shown when the search box is empty. */
-export const POPULAR: PageKey[] = ['start', 'guide', 'taxonomy', 'examples', 'easyFixes', 'commonErrors', 'checklist', 'troubleshooting', 'contact'];
+export const POPULAR: PageKey[] = ['start', 'onboarding', 'guide', 'taxonomy', 'examples', 'easyFixes', 'commonErrors', 'checklist', 'troubleshooting', 'contact'];

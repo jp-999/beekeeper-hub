@@ -35,6 +35,7 @@ export function buildSearchIndex(): SearchEntry[] {
     }
   };
   page('start.md', 'start');
+  page('onboarding.md', 'onboarding');
   page('help.md', 'contact');
   page('troubleshooting.md', 'troubleshooting');
   page('common-errors.md', 'commonErrors');
