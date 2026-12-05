@@ -34,12 +34,12 @@ Make a **separate recording for each agent**. Start before you open the app, sho
 - Don't upload the same video in all three slots, and don't swap recordings between Agent Gemini, Muse and Dots.
 - The recording must be of the conversation you rated — not an earlier or second attempt.
 
-## 📄 4. Check the link (and the PDF, if required)
+## 📄 4. Check the link and the trajectory PDF
 
 Paste the conversation's **real public share link** in the matching agent's field — not the browser address bar, a file link, a flipbook or a Library link.
 
 - Muse has no Share button: publish a shareable page for the link (see [Troubleshooting](/troubleshooting/)). If **Muse or Dots on iOS** can't produce a link, say so in that link field (for Dots, for example: `Dots on iOS did not provide a conversation share link.`). A full recording is still required. For any other link problem, send your task_id to a QM and wait.
-- If your task also asks for a **trajectory PDF**, open it and compare it with the chat: it must **start with your Initial Prompt** and contain **every prompt and every reply, in order and in full**. Watch for collapsed prompts, text hidden behind the app header, and missing turns. Never upload a summary, a reconstruction, an AI-written transcript, or an unrelated document.
+- The **trajectory PDF** (named `trajectory_a.pdf`, `b` for Muse, `c` for Dots) must **start with your Initial Prompt** and contain **every prompt and every reply, in order and in full**. Watch for collapsed prompts, text hidden behind the app header, and missing turns. Never upload a summary, a reconstruction, an AI-written transcript, or an unrelated document.
 
 ## ⭐ 5. Ground every rating in that agent's run
 
