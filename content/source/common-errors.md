@@ -16,7 +16,7 @@ Use the native mobile app on the **iOS or Android device your tab assigns**. A p
 
 | Agent | Where to run it |
 | --- | --- |
-| **Agent Gemini** | Gemini app → select **Gemini 4 Hydrogen** |
+| **Agent Gemini** | Gemini app → select **Gemini 4 Hydrogen**. If it is not available, use **Gemini 4 Carbon** at the **same effort level**. |
 | **Muse** | Muse app |
 | **Dots** | ChatGPT app → open the **Dot tab**. A normal ChatGPT chat is the wrong agent. |
 
@@ -28,7 +28,7 @@ Respond to what the agent actually says. If it asks you to connect Gmail (or sim
 
 ## 🎥 3. Record the exact conversation you rated
 
-Make a **separate recording for each agent**. Start before you open the app, show the agent selection (for Agent Gemini, the model **Gemini 4 Hydrogen**), and record every turn through the final reply.
+Make a **separate recording for each agent**. Start before you open the app, show the agent selection (for Agent Gemini, the model **Gemini 4 Hydrogen**, or **Gemini 4 Carbon** if Hydrogen is not available), and record every turn through the final reply.
 
 - If your phone splits the video, upload **every part, in order**, under that agent.
 - Don't upload the same video in all three slots, and don't swap recordings between Agent Gemini, Muse and Dots.
