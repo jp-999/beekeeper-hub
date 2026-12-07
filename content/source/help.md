@@ -14,7 +14,7 @@
 | You reach Muse's free weekly limit | Buy Power ($20/month) only if you reach the free limit and cannot finish your tasks. Keep the receipt. |
 | You think you need a higher plan | Ask your QM first. Buy only the plans listed in [Accounts and subscriptions](section:1#accounts-and-subscriptions). |
 | Account setup | Check the [launch thread](config:launchThread). |
-| Reimbursement | You are reimbursed after you have paid and submitted your first genuine, complete task, through the subscription form in [Paying and getting reimbursed](section:1#paying-and-getting-reimbursed). |
+| A score or feedback seems unfair | You can dispute it from the form in the latest [update](/updates/). Score changes can take some time. |
 | A doubt about the guidelines | Search this hub (press /), check [Easy fixes](section:13), then join the [war room](config:warRoom) or ask in the [community](config:community). |
 | A rubric criterion looks broken | No need to wait: score it as written and add a [FLAG: …]. See [Rubric scoring](section:9). |
 

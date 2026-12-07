@@ -17,7 +17,7 @@ Watch the onboarding webinar before your first task. It walks through account se
 ## ✅ After the webinar
 
 - [ ] I created one new email address for this project's accounts.
-- [ ] I passed the onboarding and can sign in to Agent Gemini with the demo account in my task row, on Gemini 4 Hydrogen.
+- [ ] I passed the onboarding and can sign in to Agent Gemini with the main demo account from the Demo Account Login step, opened via the sidebar's Gemini (New) entry.
 - [ ] Muse is installed (Meta account, free plan) and I have ChatGPT Plus for Dots.
 - [ ] My screen recording shows the agent selection and the full session.
 

@@ -32,7 +32,11 @@ A finished Muse share page is a public link like this one: [muse.ai/s/lottery-ti
 
 ## 🔗 Agent Gemini and Dots: the link
 
-For Agent Gemini and Dots, use the app's own share option and paste the **public** shareable link in Col L — never the browser address bar or a private link. Your screen recording (Col M) must still show the agent selection (for Agent Gemini, the model **Gemini 4 Hydrogen**).
+For Agent Gemini and Dots, use the app's own share option and paste the **public** shareable link in the Conversation Link field — never the browser address bar or a private link. Your screen recording must still show the agent selection (for Agent Gemini, opening the sidebar and selecting **Gemini (New)**).
+
+## 🤖 Can't see or open Agent Gemini?
+
+Some phones can't see Agent Gemini in the Gemini app yet, or are blocked when opening it. We need responses from everyone, with or without access: check the app with your assigned demo account and upload a screenshot in the [2-minute survey](https://docs.google.com/forms/d/e/1FAIpQLSecOrCY-o1ZKbOv02A6KspLw0zs1FTt9kSRNgTqDMCNf50Sww/viewform). If you test on both iOS and Android, submit one response per device.
 
 ## 🙋 Still stuck?
 

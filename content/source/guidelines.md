@@ -28,8 +28,8 @@ Each task has two phases. **Phase 1: carry on the multi-turn conversation.** The
 | **Surface** | Native mobile apps only. Use the native app of each model on your own phone, never the web or desktop version. Each task is for one phone operating system (iOS or Android): only run it on a phone with that operating system. |
 | **Market and device** | Each task is for one market, CA or AU, and one device, iOS or Android. Both are shown at the top of the task. Only attempt your own locale and phone operating system (see the warning above). |
 | **The three models** | You test **Model A: Agent Gemini**, **Model B: Muse** and **Model C: Dots** on every task. Run the same scenario as three separate conversations, with the same files, then rate each one and rank them. |
-| **Model for Agent Gemini** | Use Gemini 4 Hydrogen. Select it before you send Turn 1, keep it for the whole chat, and make sure it is visible in your screen recording. On mobile, turn auto model selection off first (see "Agent Gemini: use Gemini 4 Hydrogen"). |
-| **Accounts and subscriptions** | Log in with the demo accounts shown in the Demo Account Login step: the main account first, the backup only if you cannot log in. Dots needs a paid ChatGPT plan, and Muse has a free plan with a paid upgrade. You pay for the subscriptions yourself and then request reimbursement (see "Accounts and subscriptions"). |
+| **Opening Agent Gemini** | There is no model picker. Open the Gemini app, open the sidebar, and select the entry named "Gemini" (tagged "New") at the top — the whole conversation happens in that one thread. Do not use any model you see in a picker, such as Flash (see "Opening Agent Gemini (Gemini, New)"). |
+| **Accounts and subscriptions** | Log in with the demo accounts shown in the Demo Account Login step: the main account first, the backup only if you cannot log in. Dots needs a paid ChatGPT plan, and Muse has a free plan with a paid upgrade. You pay for the subscriptions yourself (see "Accounts and subscriptions"). |
 | **Evidence** | For each model you submit a share link, a screen recording and a PDF of the conversation (trajectory PDF), plus any files the model generated. You also confirm an Evidence Check and upload the files you gave the models (sections 2 and 3). |
 | **Multi-turn conversation** | Send the Turn 1 prompt exactly as written, then follow the next steps, in the target language, until the user goal is met (section 2). |
 | **Attachments** | Where the scenario lists Required artifacts, you create the realistic local substitute file or screenshot yourself and give the same files to all 3 models (see "Task attachments"). |
@@ -44,7 +44,7 @@ Each task has two phases. **Phase 1: carry on the multi-turn conversation.** The
 
 | Step in the task | What you do |
 | --- | --- |
-| **Task Overview** | Check that the locale and phone match yours. Read the subscription and reimbursement notes, the workflow and the evidence rules. |
+| **Task Overview** | Check that the locale and phone match yours. Read the subscription notes, the workflow and the evidence rules. |
 | **Demo Account Login** | Log in with the main account first. Use the backup account only if you cannot log in with the main one. |
 | **Scenario Details** | Read your scenario. Then, off this platform, run it as three separate conversations on your phone (Model A, B and C), recording your screen each time. |
 | **Evidence Check** | Confirm that your recordings, PDFs and files show only the task conversations and contain no real personal data. |
@@ -60,18 +60,16 @@ The conversations run off this platform, in the models' own apps, so you pay for
 
 | Model | Where you use it | What you need |
 | --- | --- | --- |
-| **Model A: Agent Gemini** | The Gemini mobile app, signed in with the demo account from the Demo Account Login step | Open the task and log in with the main demo account (backup only if you cannot log in), then select Gemini 4 Hydrogen. There is nothing to claim and no purchase is needed. |
+| **Model A: Agent Gemini** | The Gemini mobile app, signed in with the demo account from the Demo Account Login step | Open the task and log in with the main demo account (backup only if you cannot log in). There is no model to select: open the sidebar and pick **Gemini (New)**. There is nothing to claim and no purchase is needed. |
 | **Model B: Muse** | The Muse mobile app (iOS or Android), signed in with a Meta account | Free plan to start. It has a weekly usage limit. Paid plans raise the limit: Power ($20/month) and Maximum ($100/month).<br>Start on the free plan. Buy Power only if you reach the free limit and cannot finish your tasks. |
 | **Model C: Dots** | The ChatGPT mobile app (your Dot has its own tab) | Paid only. There is no free Dots plan. Buy ChatGPT Plus ($20/month). Your first Dot is included at no extra cost.<br>Dots is rolling out to Plus accounts from 2 December 2026, so it may not show up for you right away. If you do not see your Dot in the app, ask your QM before you buy a higher plan. |
 
 Prices are US list prices on 2 December 2026. You may be charged in CAD or AUD, and the amount can differ.
 
-### Paying and getting reimbursed
+### Paying for subscriptions
 
 - You pay for the plans yourself with your own payment method. Keep the receipt or invoice for every charge.
 - Buy only the plans listed above. If you think you need a higher plan, ask your QM first.
-- You can request reimbursement once both of these are true: (1) you have paid for the subscription, and (2) you have submitted your first task, a genuine, complete task. Spam or low-effort submissions do not count.
-- Then request your reimbursement through the [Subscription reimbursement form](https://forms.gle/HByNC7hjz9HDa8W16).
 
 > [!CAUTION]
 > **Account usage is tracked.**
@@ -119,18 +117,23 @@ Every task runs in the native mobile apps, on a phone with the task's operating 
 - When a conversation is over, do not send it any more messages.
 - In the Evidence Check step you confirm that your recordings, PDFs and files show only the task conversations (no notifications, contacts, messages or other apps' content), contain no real personal data, and use realistic substitute content for any file you created from Required artifacts.
 
-### Agent Gemini: use Gemini 4 Hydrogen
+### Opening Agent Gemini (Gemini, New)
 
-Use exactly this model. Do not change it. Select **Gemini 4 Hydrogen** before you send Turn 1 and leave it selected for the whole chat. A conversation run on any other Gemini model is not valid for this task. Check the model name before Turn 1 and make sure it is clearly visible in your screen recording.
+There is **no model selection** for Agent Gemini. Do not look for a model picker or use any model you see in one (for example the Flash model). To open Agent Gemini on your phone:
+
+1. Turn on Do Not Disturb and start your screen recording.
+2. Open the Gemini app and sign in with the demo account for your task (main account first, backup only if you can't log in).
+3. Open the sidebar.
+4. Select the entry named **"Gemini"** (tagged **"New"**) at the top of the list. This takes you to a new experience where the whole conversation takes place in one thread.
+5. Run your full conversation there, following the next steps in the task.
 
 > [!IMPORTANT]
-> **Gemini on mobile: turn off auto model selection.**
-> On the Gemini mobile app, Gemini can switch from the required model to another one in the middle of a chat. To stop this, turn auto model selection off before you send Turn 1:
->
-> 1. Open the Gemini mobile app.
-> 2. Tap the Menu (top left).
-> 3. Go to Settings > Usage limits.
-> 4. Toggle auto model selection off. Check that Gemini 4 Hydrogen is still selected before you send Turn 1.
+> Your screen recording must show you opening the sidebar and selecting **Gemini (New)**, and the whole conversation after that.
+
+<video class="hub-video" controls preload="metadata" playsinline>
+  <source src="media/gemini/open-agent-gemini.mp4" type="video/mp4" />
+  <a href="media/gemini/open-agent-gemini.mp4">Download the clip</a>
+</video>
 
 ### Muse and Dots: getting a shareable link
 
@@ -854,7 +857,7 @@ Predefined rubric:
 | --- | --- |
 | This task is for another locale or phone than mine. | Do not start it: skip it. Attempting a task for a locale or operating system that is not yours gets you disabled from the project. |
 | Which do I fill in first? | For each model, in its own step: the evidence, Overall Satisfaction, Issues, Detail of Issues, Turns and Country Fit. Then the Rubric Rating for all three. Then re-check any 5. Then the ranking. |
-| Which device and app do I use? | The native mobile app of each model, on a phone with the task's operating system. Turn on Do Not Disturb, start a screen recording, and show the model being selected. For Agent Gemini, select Gemini 4 Hydrogen and turn auto model selection off first. |
+| Which device and app do I use? | The native mobile app of each model, on a phone with the task's operating system. Turn on Do Not Disturb, start a screen recording, and show the model being selected. For Agent Gemini, there is no model picker: open the sidebar and select Gemini (New). |
 | I cannot log in with the main demo account. | Use the backup account. Do not change either account's password or settings. |
 | Muse (or Dots) has no way to share the conversation. | For Muse, ask it to create a copy of the conversation that can be shared, check the copy shows every turn, and paste that link. If you still have no link, write a short note such as "No share option in Muse" and make sure your recording shows the whole conversation. A bare N/A is not accepted. Don't count the request as a turn. |
 | How do I make the PDF? | Open the conversation's share link in your phone's browser, then Share → Print → Save as PDF. Name it trajectory_a.pdf (b for Muse, c for Dots). Do not send the model more messages after the conversation ends. |
@@ -883,7 +886,7 @@ Predefined rubric:
 Before you submit the task, verify these quick checks:
 
 - [ ] **Locale and phone:** the task is for your locale and your phone's operating system, and you ran every conversation in the native apps on that phone.
-- [ ] **Accounts:** you logged in with the main demo account (the backup only if you could not). Agent Gemini ran on Gemini 4 Hydrogen with auto model selection off.
+- [ ] **Accounts:** you logged in with the main demo account (the backup only if you could not). Agent Gemini was opened via the sidebar's Gemini (New) entry (no model picker).
 - [ ] **Evidence for each model:** the screen recording shows the model being selected and the whole session (with Do Not Disturb on), the share link shows the whole conversation (or you wrote a note such as "No share option in Muse"), and the PDF is named trajectory_a.pdf, trajectory_b.pdf or trajectory_c.pdf. You sent no messages after the conversations ended.
 - [ ] **Evidence Check and Attachments:** you confirmed the evidence check, and you uploaded every file you gave the models. All 3 models got the same files, with no real personal data.
 - [ ] **Did you complete the multi-turn journey?** Each conversation follows the next steps until the user goal was met, not just Turn 1.
