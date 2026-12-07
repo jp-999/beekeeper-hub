@@ -1,57 +1,75 @@
 <!--
-  "Common errors" page. Edit freely: it is hub guidance distilled from send-backs, not the
-  official guidelines. Every "## " heading becomes an entry in "On this page".
+  "Common errors" page. Edit freely: hub guidance distilled from the latest review round,
+  not the official guidelines. Every "## " heading becomes an entry in "On this page".
   Links: [text](section:6) opens a guidelines section, [text](config:warRoom) uses a link
   from site.config.ts, and [text](/troubleshooting/) links to a hub page.
 -->
 
-Almost every send-back in the first batch came from **how the conversation was run, recorded and uploaded** — not from the ratings. Run this list before you submit.
+Almost every send-back in the latest review round came from the same few problems, and nearly all are about **how the conversation was run, recorded and uploaded**, not the ratings. Run this list before your next attempt.
 
-> [!IMPORTANT]
-> **Before Turn 1:** turn on Do Not Disturb, start the screen recording, then open the assigned app. One extra greeting, or a recording that starts after you pick the agent, can mean redoing the whole run.
+> [!WARNING]
+> **Agent Gemini changed (6 Dec).** Use **Gemini (New)** from the sidebar, not the model picker. If the header shows Flash, Carbon, Neon, Hydrogen or Auto, the attempt fails, even if a send-back from before 6 Dec told you to use Hydrogen or Carbon.
 
-## 📱 1. Use the right app and copy Turn 1 exactly
+## 📱 1. Open the right model
 
-Use the native mobile app on the **iOS or Android device your tab assigns**. A phone browser or web version does not count.
-
-| Agent | Where to run it |
+| Model | Where to run it |
 | --- | --- |
-| **Agent Gemini** | Gemini app → sidebar → **Gemini (New)** (no model picker) |
+| **Agent Gemini** | Gemini app: open the **sidebar** and tap **"Gemini"** tagged **"New"**. No model picker. |
 | **Muse** | Muse app |
-| **Dots** | ChatGPT app → open the **Dot tab**. A normal ChatGPT chat is the wrong agent. |
+| **Dots** | ChatGPT app: open the **Dot tab**. |
 
-Start a **fresh chat** in each app — earlier conversations must not appear above Turn 1. Send the **Initial Prompt (`initial_prompt_native`) exactly as written**: don't add "Hi" or "Hey Dot", don't fix typos, shorten it, or send anything first. An edited Turn 1 fails the task even when the meaning is the same, so the whole conversation has to be redone. If you already sent a different opener, restart that agent in a fresh chat with a new recording.
+- **Agent Gemini:** run the whole conversation in the Gemini (New) thread. Do not use the model picker: if the header shows **Flash, Carbon, Neon, Hydrogen or Auto**, the attempt fails (even if an older send-back told you to use Hydrogen or Carbon). Your recording must show the **sidebar tap**.
+- **Dots:** plain ChatGPT is the wrong experience and fails the attempt. The Home tab, "Ask ChatGPT" and "6.2 Instant" are not Dots. Open the **Dot tab** and run it there.
 
-## 💬 2. Follow the next steps to the end
+## ⌨️ 2. Paste Turn 1 exactly
 
-Respond to what the agent actually says. If it asks you to connect Gmail (or similar) for a required step, complete it and continue. If it refuses or misunderstands, clarify and give it a fair chance to recover. Keep going until the user_goal is reached or the agent repeatedly cannot proceed. Write follow-ups in your own words, and never send template text or placeholders like `[paste here]` as a prompt.
+Paste the task's Initial Prompt as written, and send nothing before it. Retyping or dictating changes words ("2020" for "2022", "Bateman Bay" for "Bateman's Bay"), and that invalidates the conversation.
 
-## 🎥 3. Record the exact conversation you rated
+## 💬 3. Cover every next step, and answer the model's questions
 
-Make a **separate recording for each agent**. Start before you open the app, show the agent selection (for Agent Gemini, opening the sidebar and selecting **Gemini (New)**), and record every turn through the final reply.
+Work through **all** the listed next steps, adapted to what the model actually said.
 
-- If your phone splits the video, upload **every part, in order**, under that agent.
-- Don't upload the same video in all three slots, and don't swap recordings between Agent Gemini, Muse and Dots.
-- The recording must be of the conversation you rated — not an earlier or second attempt.
+- If the model asks you something (a date, a listing, a postal code), **answer it**. Ignoring its questions, or skipping steps, invalidates the conversation.
+- Write your turns in the **first person**, as the user. Never paste the step text itself ("The user might ask...") or another model's output into a prompt.
 
-## 📄 4. Check the link and the trajectory PDF
+## 🔄 4. Use a fresh chat for each model
 
-Paste the conversation's **real public share link** in the matching agent's field — not the browser address bar, a file link, a flipbook or a Library link.
+Start a new chat for every model. Don't continue a thread that already holds another task or an earlier run: memory from other chats can leak into the replies.
 
-- Muse has no Share button: publish a shareable page for the link (see [Troubleshooting](/troubleshooting/)). If **Muse or Dots on iOS** can't produce a link, say so in that link field (for Dots, for example: `Dots on iOS did not provide a conversation share link.`). A full recording is still required. For any other link problem, send your task_id to a QM and wait.
-- The **trajectory PDF** (named `trajectory_a.pdf`, `b` for Muse, `c` for Dots) must **start with your Initial Prompt** and contain **every prompt and every reply, in order and in full**. Watch for collapsed prompts, text hidden behind the app header, and missing turns. Never upload a summary, a reconstruction, an AI-written transcript, or an unrelated document.
+## 🎥 5. Record from the home screen to the last reply
 
-## ⭐ 5. Ground every rating in that agent's run
+Start on the phone's **home screen**, open the app, show the model or tab being selected, and keep recording until the **final reply has finished**.
 
-Write the issues, rubric grades and justification from the conversation you actually had. Verify turn numbers and open any file you cite; only reference files, photos and actions that appear in that run.
+- Recordings that start inside the app, stop at Turn 1, stop before the last reply, or come from a different run than your PDF are sent back.
+- Don't cut the waiting time out of a recording.
+- One recording per model, uploaded in that model's slot. If your phone splits the video, upload every part in order.
 
-- A model with **any factual error cannot be rated 5** (Very satisfied).
-- In **Detail of issues**, copy the **exact bracketed L3 tag** from the taxonomy, and put the matching turn numbers in the separate Turns field. Each issue must belong to the correct agent (see [the issue taxonomy](section:6)).
+## 📄 6. Upload complete, readable evidence
 
-## 🔒 6. Protect privacy (Evidence Check)
+- The PDF must show **every turn with every prompt readable**: no collapsed bubbles, no blank prompt boxes, no missing turns.
+- Upload the **conversation export itself**, not a summary, a Notepad copy, or a screenshot of a different model.
+- Check that large files **uploaded completely** — several PDFs were cut off during upload.
+- Upload each file in its **own model's slot**.
 
-Sign in **before** you start recording so the demo-account credentials never appear on screen. Turn on **Do Not Disturb**. Watch for names or emails in the share sheet, notification previews, contact lists, other apps, personal accounts and private photos — in both the recording and the PDF.
+## 🙋 7. Do your own attempt
 
-> [!CAUTION]
-> **Integrity.**
-> Write your own ratings. Using any AI — including the agents you're evaluating — to write them, or uploading unrelated files as evidence, leads to removal from the project.
+If a task is reassigned to you, run all three conversations yourself. Re-uploading the previous contributor's files unchanged is sent back every time.
+
+## ⭐ 8. Rate the conversation you uploaded
+
+Your ratings, issues and justifications must describe the conversation in **your** PDF and recording, not an earlier run.
+
+- A **5 means you found no issues.** Before you give a 5, check the facts, especially figures, dates, prices, tax rates and legal rules, against an official source. A wrong fact the user could act on **caps that model at 3**.
+- Don't list an issue the conversation doesn't show. **One false point in an issue line fails the line.**
+
+## 🧾 9. Form format
+
+- **Detail lines:** `#N: [Exact L3 tag] - what happened, in which turn`, one line per selected issue, in the same order as your issue fields. Use the exact tag label from [the taxonomy](section:6).
+- **Rubric justifications:** cite the turn(s) and say why the criterion was or wasn't met.
+- **Country fit:** check spelling against the task's locale. US spelling ("center", "labor", "favorite") in an en_CA or en_AU conversation is a Country fit issue. Write each Good or Bad comment as `[Category]: specific detail`.
+- **Ranking justification:** name the best, middle and worst model, cite the turns, and name the tie-breaker if two models tie.
+
+## 🔒 10. Privacy
+
+- Turn on **Do Not Disturb** before recording.
+- Keep personal emails, names, addresses, notifications and saved passwords off the screen and out of the clipboard.
