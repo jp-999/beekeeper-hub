@@ -10,6 +10,15 @@ Almost every send-back in the latest review round came from the same few problem
 > [!WARNING]
 > **Agent Gemini changed (6 Dec).** Use **Gemini (New)** from the sidebar, not the model picker. If the header shows Flash, Carbon, Neon, Hydrogen or Auto, the attempt fails, even if a send-back from before 6 Dec told you to use Hydrogen or Carbon.
 
+## 🎥 Watch: the common-errors walkthrough
+
+A short recording of the fixes below — how to run, record and upload a task so it passes. Watch it before your next attempt.
+
+<video class="hub-video" controls preload="metadata" playsinline>
+  <source src="https://static.remotasks.com/uploads/66968df6862b767b51d24db6/video1486904311.mp4" type="video/mp4" />
+  <a href="https://static.remotasks.com/uploads/66968df6862b767b51d24db6/video1486904311.mp4">Download the recording</a>
+</video>
+
 ## 📱 1. Open the right model
 
 | Model | Where to run it |
