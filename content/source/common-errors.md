@@ -11,7 +11,7 @@ Almost every send-back in the latest review round came from the same few problem
 > **Agent Gemini changed (6 Dec).** Use **Gemini (New)** from the sidebar, not the model picker. If the header shows Flash, Carbon, Neon, Hydrogen or Auto, the attempt fails, even if a send-back from before 6 Dec told you to use Hydrogen or Carbon.
 
 > [!TIP]
-> **Check your row with [Hive Tool](config:hiveTool) before submitting.** It lints your formatting, L2/L3 tags, rubric alignment, country fit, and ranking automatically. [Watch the Hive Tool walkthrough video](config:hiveToolVideo).
+> **Check your row with [Hive Tool](config:hiveTool) before submitting.** It lints your formatting, L2/L3 tags, rubric alignment, country fit, and ranking automatically.
 
 ## 🎥 Watch: the common-errors walkthrough
 

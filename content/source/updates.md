@@ -8,14 +8,6 @@
 
 **[Hive Tool](config:hiveTool)** is now live for Beekeeper and Beehive contributors. Use it to build every rating column in the exact required format (Issues, Rubric, Country fit, Ranking) and lint your row before you submit so you catch QC send-backs early. Everything runs privately in your browser.
 
-Watch the Hive Tool walkthrough video ([open video in a new tab](config:hiveToolVideo)):
-
-<video class="hub-video" controls preload="metadata" playsinline>
-  <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/Screen%20Recording%202026-12-08%20at%2010.15.55.mov" type="video/quicktime" />
-  <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/Screen%20Recording%202026-12-08%20at%2010.15.55.mov" />
-  <a href="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/Screen%20Recording%202026-12-08%20at%2010.15.55.mov">Watch the Hive Tool walkthrough video</a>
-</video>
-
 ## 7 Dec 2026 · Agent Gemini: no model picker
 
 There is **no model selection** for Agent Gemini — don't look for a model picker or use any model you see in one (for example Flash). To open it: turn on Do Not Disturb and start recording, open the Gemini app and sign in with your task's demo account (main first, backup only if you can't), **open the sidebar**, and select the entry named **"Gemini" (tagged "New")** at the top. The whole conversation happens in that one thread, and your recording must show you opening the sidebar and selecting Gemini (New). Muse and Dots are unchanged. See [Opening Agent Gemini (Gemini, New)](section:2#opening-agent-gemini-gemini-new).

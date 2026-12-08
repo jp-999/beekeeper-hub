@@ -16,14 +16,6 @@
 
 Before submitting a task, use **[Hive Tool](config:hiveTool)** to build your Issues, Rubric, Country fit, and Ranking columns in the exact format and lint your row for mistakes that cause QC send-backs.
 
-Watch the walkthrough ([open video in a new tab](config:hiveToolVideo)):
-
-<video class="hub-video" controls preload="metadata" playsinline>
-  <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/Screen%20Recording%202026-12-08%20at%2010.15.55.mov" type="video/quicktime" />
-  <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/Screen%20Recording%202026-12-08%20at%2010.15.55.mov" />
-  <a href="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/Screen%20Recording%202026-12-08%20at%2010.15.55.mov">Watch the Hive Tool walkthrough video</a>
-</video>
-
 ## Set up once
 
 1. **Read the guidelines.** The [Beekeeper guidelines](config:guidelines), restated section by section in this hub: [Run the chat](section:1), [Rate each agent](section:3) and [Score and rank](section:9).
