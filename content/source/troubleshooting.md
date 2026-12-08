@@ -56,6 +56,39 @@ Muse and Dots don't let you share or export a chat publicly. Instead, ask the ag
 
 Some phones can't see Agent Gemini in the Gemini app yet, or are blocked when opening it. We need responses from everyone, with or without access: check the app with your assigned demo account and upload a screenshot in the [2-minute survey](https://docs.google.com/forms/d/e/1FAIpQLSecOrCY-o1ZKbOv02A6KspLw0zs1FTt9kSRNgTqDMCNf50Sww/viewform). If you test on both iOS and Android, submit one response per device.
 
+## 🔄 Resetting an agent
+
+Some fixes need a clean agent (for example to clear leftover memory before a fresh run). Reset it from the **browser on a PC** — not the phone app — then start the task fresh on your phone.
+
+### Agent Gemini
+
+1. Open Gemini in your browser (PC).
+2. Open Agent Gemini.
+3. Open the debug options (the gear, top-right corner).
+4. Select **"Delete Everything (RCS, Monothread, Heartbeat)"**.
+
+![Agent Gemini: open the debug options top-right, then "Delete Everything (RCS, Monothread, Heartbeat)"](media/reset/agent-gemini.png)
+
+### Muse
+
+1. Open Muse in your browser (PC).
+2. Go to **Settings**.
+3. Open **Data controls**.
+4. Select **"Reset Muse"**.
+5. Type the agent name exactly as it appears in your chat (usually **"Muse"**) to confirm.
+
+![Muse: Settings, then Data controls, then Reset Muse, then type the agent name to confirm](media/reset/muse.png)
+
+### Dots
+
+1. Open GPT (the ChatGPT app) in your browser (PC).
+2. Open Dots.
+3. Click the **three dots** in the top-right corner.
+4. Select **"Advanced"**.
+5. Click **"Delete"**.
+
+![Dots: the three-dots menu, then Advanced, then Delete](media/reset/dots.png)
+
 ## 🙋 Still stuck?
 
 Can't generate a shareable link at all? Send your **Conversation ID** to a QM in the [war room](config:warRoom) or the [community](config:community) and wait for their answer. Don't paste a private or address-bar link. For anything else, see [Easy fixes](section:13) or [Help & contacts](/contact/).

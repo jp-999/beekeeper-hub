@@ -4,6 +4,10 @@
   (day, short month, year, then a middle dot and the title). Write the details below it.
 -->
 
+## 8 Dec 2026 · How to reset an agent
+
+If a fix needs a clean agent, you can reset **Agent Gemini, Muse or Dots** — do it from the **browser on a PC**, then start the task fresh on your phone. Full steps with screenshots are on [Resetting an agent](/troubleshooting/). In short: Agent Gemini → debug options (top-right) → **"Delete Everything (RCS, Monothread, Heartbeat)"**; Muse → Settings → Data controls → **"Reset Muse"** (type the agent name); Dots → three-dots → **Advanced** → **Delete**.
+
 ## 8 Dec 2026 · Hive Tool is live
 
 **[Hive Tool](config:hiveTool)** is now live for Beekeeper and Beehive contributors. Use it to build every rating column in the exact required format (Issues, Rubric, Country fit, Ranking) and lint your row before you submit so you catch QC send-backs early. Everything runs privately in your browser.
