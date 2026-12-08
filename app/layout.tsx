@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import Nav, { type NavGroup } from '@/components/Nav';
 import HoneyLoader from '@/components/HoneyLoader';
+import PostHogProvider from '@/components/PostHogProvider';
 import { Footer } from '@/components/Page';
 import { resolveHref } from '@/lib/content/guidelines';
 import { searchSuggestions } from '@/lib/content/search';
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     label: m.nav.groups[g.id],
     items: g.items.map((k) => ({ href: PAGE_HREF[k], label: m.sections[k].title })),
   }));
+  const hiveTool = linkHref('hiveTool');
   const war = linkHref('warRoom');
   const updated = fmtDate(siteConfig.updated);
 
@@ -40,27 +42,30 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400..600&display=swap" />
       </head>
       <body>
-        <HoneyLoader />
-        <a href="#main" className="skip-link">{m.nav.skip}</a>
-        <Nav
-          groups={groups}
-          warRoom={war ? { label: m.nav.warRoom, href: war } : null}
-          suggestions={searchSuggestions()}
-          strings={{
-            brand: m.site.brand,
-            home: m.nav.home,
-            openMenu: m.nav.openMenu,
-            closeMenu: m.nav.closeMenu,
-            newTab: m.nav.newTab,
-            batchLabel: m.site.batchLabel,
-            batch: m.site.batch,
-            batchTitle: m.site.batchTitle,
-            batchHref: resolveHref('section:1'),
-            search: m.search,
-          }}
-        />
-        <main id="main" className="page">{children}</main>
-        <Footer updated={updated} />
+        <PostHogProvider>
+          <HoneyLoader />
+          <a href="#main" className="skip-link">{m.nav.skip}</a>
+          <Nav
+            groups={groups}
+            hiveTool={hiveTool ? { label: m.nav.hiveTool, href: hiveTool } : null}
+            warRoom={war ? { label: m.nav.warRoom, href: war } : null}
+            suggestions={searchSuggestions()}
+            strings={{
+              brand: m.site.brand,
+              home: m.nav.home,
+              openMenu: m.nav.openMenu,
+              closeMenu: m.nav.closeMenu,
+              newTab: m.nav.newTab,
+              batchLabel: m.site.batchLabel,
+              batch: m.site.batch,
+              batchTitle: m.site.batchTitle,
+              batchHref: resolveHref('section:1'),
+              search: m.search,
+            }}
+          />
+          <main id="main" className="page">{children}</main>
+          <Footer updated={updated} />
+        </PostHogProvider>
       </body>
     </html>
   );

@@ -30,7 +30,9 @@ export type LinkKey =
   | 'launchThread'
   | 'threadsHub'
   | 'warRoom'
-  | 'community';
+  | 'community'
+  | 'hiveTool'
+  | 'hiveToolVideo';
 
 interface SiteConfig {
   name: string;
@@ -43,7 +45,7 @@ interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: 'Beekeeper Hub',
-  updated: '2026-12-04',
+  updated: '2026-12-08',
   links: {
     guidelines: {
       status: 'ready',
@@ -56,6 +58,8 @@ export const siteConfig: SiteConfig = {
     threadsHub: { status: 'ready', value: 'https://community.outlier.ai/c/beekeepers/19645' },
     warRoom: { status: 'ready', value: 'https://meet.google.com/nmj-vgss-ohb' },
     community: { status: 'ready', value: 'https://community.outlier.ai/chat/c/beekeeper-channel/961450' },
+    hiveTool: { status: 'ready', value: 'https://jp-999.github.io/hive-tool/?project=beekeeper' },
+    hiveToolVideo: { status: 'ready', value: 'https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/Screen%20Recording%202026-12-08%20at%2010.15.55.mov' },
   },
   qms: [
     // Carried over from the Beehive CBs hub (Hiro dropped). Roles kept generic for this

@@ -17,6 +17,7 @@
       "help": "Help"
     },
     "warRoom": "War Room",
+    "hiveTool": "Hive Tool",
     "search": "Search",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
@@ -35,7 +36,8 @@
     "checklist": { "title": "Pre-submission checklist", "description": "The quick checks before you move to the next row. Tick them off as you go." },
     "troubleshooting": { "title": "Troubleshooting", "description": "Fixes for common blockers — how to get a shareable link out of Muse, and where to go when you're stuck." },
     "contact": { "title": "Help & contacts", "description": "Your QMs, the war room, the community, and what to put in your message." },
-    "warRoom": { "title": "War Room", "description": "Ask a QM live if you have any doubts. Bring your task_id." }
+    "warRoom": { "title": "War Room", "description": "Ask a QM live if you have any doubts. Bring your task_id." },
+    "hiveTool": { "title": "Hive Tool", "description": "Build every column in the exact format and lint your row before submitting — catches QC send-backs automatically." }
   },
   "hero": {
     "eyebrow": "Welcome",

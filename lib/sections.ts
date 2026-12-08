@@ -38,7 +38,8 @@ export const NAV_GROUPS: { id: 'start' | 'task' | 'quality' | 'help'; items: Pag
 ];
 
 /** The cards on the home page ("Hub sections"), in order, with their icons. */
-export const HOME_CARDS: { key: PageKey | 'warRoom'; icon: string }[] = [
+export const HOME_CARDS: { key: PageKey | 'warRoom' | 'hiveTool'; icon: string }[] = [
+  { key: 'hiveTool', icon: '🐝' },
   { key: 'start', icon: '🚀' },
   { key: 'onboarding', icon: '🎓' },
   { key: 'guide', icon: '📋' },

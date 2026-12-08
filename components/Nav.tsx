@@ -29,8 +29,9 @@ const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
  * published), the batch pill and search. On phones the groups move into a menu.
  * A bee flies along the bar whenever you change page.
  */
-export default function Nav({ groups, warRoom, strings, suggestions }: {
+export default function Nav({ groups, hiveTool, warRoom, strings, suggestions }: {
   groups: NavGroup[];
+  hiveTool: { label: string; href: string } | null;
   warRoom: { label: string; href: string } | null;
   strings: NavStrings;
   suggestions: Suggestion[];
@@ -117,6 +118,7 @@ export default function Nav({ groups, warRoom, strings, suggestions }: {
                 )}
               </div>
             ))}
+            {hiveTool && external(hiveTool.label, hiveTool.href, 'nav-link')}
             {warRoom && external(warRoom.label, warRoom.href, 'nav-link')}
           </div>
 
@@ -150,6 +152,7 @@ export default function Nav({ groups, warRoom, strings, suggestions }: {
               ))}
             </div>
           ))}
+          {hiveTool && <div className="mnav-group">{external(hiveTool.label, hiveTool.href, 'mnav-link')}</div>}
           {warRoom && <div className="mnav-group">{external(warRoom.label, warRoom.href, 'mnav-link')}</div>}
           <div className="mnav-foot">
             <Link className="pill-batch" href={strings.batchHref} title={strings.batchTitle}>
