@@ -5,13 +5,22 @@
   "On this page". "- [ ]" lines become a checklist contributors can tick.
 -->
 
-Watch the onboarding webinar before your first task. It walks through account setup, the three agents (Agent Gemini, Muse and Dots) and what to submit. Recorded 4 December 2026.
+Watch the onboarding webinar and the task walkthrough before your first task. The webinar walks through account setup, the three agents (Agent Gemini, Muse and Dots) and what to submit; the walkthrough shows a whole task done end to end. The webinar was recorded 4 December 2026.
 
 ## 🎥 Onboarding webinar
 
 <video class="hub-video" controls preload="metadata" playsinline>
   <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/GMT20261204-200136_Recording_2692x1440.mp4" type="video/mp4" />
   <a href="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/GMT20261204-200136_Recording_2692x1440.mp4">Download the recording</a>
+</video>
+
+## 🎬 Task walkthrough
+
+A full task done end to end: opening each agent, running the conversation, and submitting your evidence and ratings.
+
+<video class="hub-video" controls preload="metadata" playsinline>
+  <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/WhatsApp%20Video%202026-12-08%20at%2010.56.23%20PM.mp4" type="video/mp4" />
+  <a href="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/WhatsApp%20Video%202026-12-08%20at%2010.56.23%20PM.mp4">Download the walkthrough</a>
 </video>
 
 ## ✅ After the webinar
