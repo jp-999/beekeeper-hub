@@ -4,6 +4,10 @@
   (day, short month, year, then a middle dot and the title). Write the details below it.
 -->
 
+## 9 Dec 2026 · Per-model walkthroughs (Android and iOS)
+
+Six **per-model walkthroughs** are now on the [Onboarding](/onboarding/#-per-model-walkthroughs-android-and-ios) page — a full task conversation carried out on a phone for **Agent Gemini, Muse and Dots**, on both **Android and iOS**. Watch the one that matches your model and phone before you record your own.
+
 ## 9 Dec 2026 · Task walkthrough video
 
 A full **task walkthrough** — a whole task done end to end (opening each agent, running the conversation, and submitting your evidence and ratings) — is now on the [Onboarding](/onboarding/) page, alongside the onboarding webinar. Watch it before your first task.

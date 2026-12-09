@@ -135,6 +135,9 @@ There is **no model selection** for Agent Gemini. Do not look for a model picker
   <a href="media/gemini/open-agent-gemini.mp4">Download the clip</a>
 </video>
 
+> [!TIP]
+> Want to see a whole task run on a phone? Watch the per-model walkthroughs for **Agent Gemini, Muse and Dots** (Android and iOS) on the [Onboarding page](/onboarding/#-per-model-walkthroughs-android-and-ios).
+
 ### Muse and Dots: getting a shareable link
 
 Muse has no share option for a chat. To get a shareable link, ask Muse to create a copy of the conversation that can be shared, then use the shareable link of that copy.
