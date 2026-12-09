@@ -27,16 +27,13 @@ A full task done end to end: opening each agent, running the conversation, and s
 
 See a full task conversation carried out on a phone, end to end — one clip per model, for both Android and iOS. Each shows how to open and select the agent, send Turn 1, carry the chat to the user's goal, and what a clean run looks like before you record your own. Watch the one that matches your model and phone.
 
-> [!NOTE]
-> The Android clips are QuickTime (`.mov`), which plays best on iPhone/Safari; the iOS clips are `.mp4`. If a clip doesn't play inline in your browser, use the **Direct links** at the end of this section to open or download it.
-
 ### Agent Gemini
 
 **Android**
 
 <video class="hub-video" controls preload="metadata" playsinline>
-  <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/GEMINI_ANDROID.mov" type="video/quicktime" />
-  <a href="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/GEMINI_ANDROID.mov">Download the Agent Gemini (Android) walkthrough</a>
+  <source src="media/walkthroughs/GEMINI_ANDROID.mp4" type="video/mp4" />
+  <a href="media/walkthroughs/GEMINI_ANDROID.mp4">Download the Agent Gemini (Android) walkthrough</a>
 </video>
 
 **iOS**
@@ -51,8 +48,8 @@ See a full task conversation carried out on a phone, end to end — one clip per
 **Android**
 
 <video class="hub-video" controls preload="metadata" playsinline>
-  <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/MUSE_ANDROID.mov" type="video/quicktime" />
-  <a href="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/MUSE_ANDROID.mov">Download the Muse (Android) walkthrough</a>
+  <source src="media/walkthroughs/MUSE_ANDROID.mp4" type="video/mp4" />
+  <a href="media/walkthroughs/MUSE_ANDROID.mp4">Download the Muse (Android) walkthrough</a>
 </video>
 
 **iOS**
@@ -67,8 +64,8 @@ See a full task conversation carried out on a phone, end to end — one clip per
 **Android**
 
 <video class="hub-video" controls preload="metadata" playsinline>
-  <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/DOT_ANDROID.mov" type="video/quicktime" />
-  <a href="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/DOT_ANDROID.mov">Download the Dots (Android) walkthrough</a>
+  <source src="media/walkthroughs/DOT_ANDROID.mp4" type="video/mp4" />
+  <a href="media/walkthroughs/DOT_ANDROID.mp4">Download the Dots (Android) walkthrough</a>
 </video>
 
 **iOS**
@@ -77,14 +74,6 @@ See a full task conversation carried out on a phone, end to end — one clip per
   <source src="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/DOT_IOS.MP4" type="video/mp4" />
   <a href="https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/DOT_IOS.MP4">Download the Dots (iOS) walkthrough</a>
 </video>
-
-### Direct links
-
-If a clip doesn't play inline, open or download it here:
-
-- **Agent Gemini** — [Android (.mov)](https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/GEMINI_ANDROID.mov) · [iOS (.mp4)](https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/GEMINI_IOS.MP4)
-- **Muse** — [Android (.mov)](https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/MUSE_ANDROID.mov) · [iOS (.mp4)](https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/MUSE_IOS.MP4)
-- **Dots** — [Android (.mov)](https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/DOT_ANDROID.mov) · [iOS (.mp4)](https://static.remotasks.com/uploads/6b1060cf9664f0af4cb0c447/DOT_IOS.MP4)
 
 ## ✅ After the webinar
 
