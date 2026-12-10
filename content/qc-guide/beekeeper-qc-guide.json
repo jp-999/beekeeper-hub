@@ -1,0 +1,593 @@
+{
+ "title": "Beekeeper QC Guide",
+ "lead": "How your task is reviewed, check by check. Each check has a Fail, a Non-Fail and a No issues outcome. Open a check to see exactly what the reviewer looks at and what earns each score.",
+ "tags": [
+  "Model A: Agent Gemini",
+  "Model B: Muse",
+  "Model C: Dots",
+  "14 checks"
+ ],
+ "steps": [
+  "<b>Pick a check</b> from the section buttons below, or type a word in the search box (for example <code>recording</code> or <code>ranking</code>). Click a check to open it.",
+  "<b>Each check ends with 2 or 3 outcomes.</b> The colour shows the severity and the big number is the review score for that check.",
+  "<b>Read the grey text first.</b> It is what the reviewer looks at. Then compare it with the coloured boxes to see where your task would land.",
+  "<b>The worst case decides.</b> If one model or one conversation has a problem, the whole check takes that outcome. Fix every model before you submit.<div class=\"ex\"><b>Example, Screen Recording check:</b> the recordings for Model A and Model B show everything, but Model C's recording is missing. One model is enough, so the whole check is a <span class=\"chip fail\">Fail 2</span>, not a pass.</div>",
+  "<b>Wording is the reviewer's.</b> \"You\" in a box means the reviewer, comparing their own answer with yours.",
+  "<b>Checks do not overlap.</b> When a problem belongs to another check, the text says so (\"scored under ...\"), so one mistake is not counted twice."
+ ],
+ "scoreBoxes": [
+  {
+   "kind": "fail",
+   "n": "2",
+   "label": "Fail",
+   "text": "A serious problem in this check."
+  },
+  {
+   "kind": "nonfail",
+   "n": "3",
+   "label": "Non-Fail",
+   "text": "A real but smaller problem."
+  },
+  {
+   "kind": "ok",
+   "n": "5",
+   "label": "No issues",
+   "text": "Nothing to fix in this check."
+  },
+  {
+   "kind": "un",
+   "n": "1",
+   "label": "Unauditable",
+   "text": "The task cannot be reviewed at all."
+  }
+ ],
+ "footer": "Built from the Beekeeper QC Doc dated 9 Dec 2026. It restates the QC Doc text; the QC Doc and the task guidelines are the source of truth.",
+ "groups": [
+  {
+   "id": "prompts",
+   "title": "Prompts",
+   "cards": [
+    {
+     "name": "Pre-seeded and Opening Prompts Consistency",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>The pre-seeded prompt is \"Turn 1: Initial Prompt\" in Scenario Details. CBs must send it as their first message in all three conversations, copied exactly, without editing it.</p><p>Check Turn 1 of each conversation; the worst conversation decides the outcome.</p><p>For all options except the last, apply the error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Opening Prompts Inconsistency",
+       "html": "In at least one conversation, Turn 1 has a different core intent than the pre-seeded Initial Prompt, or the Initial Prompt is never sent."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Pre-seeded/Opening Prompts Inconsistency",
+       "html": "In at least one conversation, Turn 1 is not an exact copy of the Initial Prompt (edited, shortened or translated) but keeps the same core intent."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "Turn 1 of all three conversations is exactly the Initial Prompt."
+      }
+     ]
+    },
+    {
+     "name": "Language and Localization",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>The assigned language is the language of the task's native-language User Goal and Initial Prompt, for the task's Target Market. For CA and AU tasks the native Initial Prompt is the same English text as the reference, so the assigned language is English, written as a local user in that market would (Canadian or Australian spelling, terms and conventions). Check every user turn in all three conversations.</p><p>CBs must write in the assigned language but may use borrowed words or name files and artifacts naturally. Only the CB's justifications in this task should be in English. Whether Turn 1 matches the Initial Prompt exactly is scored under Prompt - Pre-seeded and Opening Prompts Consistency, not here.</p><p>For all options except the last, apply an error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Language",
+       "html": "The user's language doesn't match the assigned language at all, OR it's correct for part of the conversation but ≥ 25% of the user turns are not in the assigned language or locale."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Localization",
+       "html": "The user's language is correct for part of the conversation but < 25% of the user turns are not in the assigned language or locale, OR the user switches naturally between the assigned language and another one in < 25% of the turns."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "The user writes in the assigned language and every user turn fits the Target Market's locale."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conversation",
+   "title": "Conversation",
+   "cards": [
+    {
+     "name": "Next Steps and Natural Flow",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Evaluate all three conversations (A: Agent Gemini, B: Muse, C: Dots) against the scenario's Next Steps.</p><p>A first-person question that reuses a step's wording is fine. Only pasting the third-person text (\"The user might…\") counts as an error.</p><p>A next step may take several turns, and may be adapted to what the model actually said.</p><p>Not following up on an answer that looks right but is wrong is scored under Rating - Correctness/Accuracy - Major Rating, not here. Language and locale are scored under Prompts - Language and Localization, not here.</p><p>For all options except the last, apply an error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Next Steps Not Followed",
+       "html": "In any conversation, the user stops after Turn 1, skips 2 or more next steps, or sends the third-person next-steps text as a prompt."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Unnatural Flow",
+       "html": "A conversation skips one next step, or a user turn ignores the model's reply (a question the model asked, information it needed to continue, or a refusal or misunderstanding) and moves on regardless."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "Every conversation covers every next step with natural, first-person prompts that react to the model's replies."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "models",
+   "title": "Models",
+   "cards": [
+    {
+     "name": "Models",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Use each model's Screen Recording (it must show the app being opened and the model being selected) to confirm the conversation was run with the assigned model, in its native phone app, on the task's Device (iOS or Android):</p><ul><li>Model A: Agent Gemini</li><li>Model B: Muse</li><li>Model C: Dots</li></ul><p>If a recording doesn't show the model selection, assume the model is correct unless something in the evidence contradicts it, and grade the missing selection under Evidence - Screen Recording, not here.</p><p>For all options except the last, apply the error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Models",
+       "html": "For at least one model, the evidence shows a different model or app than assigned, the web or desktop version instead of the native phone app, a different phone OS than the task's Device, or conversations swapped between the Model A / B / C slots."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "All three conversations were run with the assigned model (A: Agent Gemini, B: Muse, C: Dots) in its native app on the task's Device, or nothing in the evidence contradicts it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence",
+   "title": "Evidence",
+   "cards": [
+    {
+     "name": "Screen Recording",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Each model (A: Agent Gemini, B: Muse, C: Dots) needs a Screen Recording from the phone that shows the app being opened, the model being selected, and every turn from the first prompt to the model's last reply. If the phone split the recording, every part must be uploaded (screen_recording_a_part1, part2…).</p><p>For all options except the last, apply an error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Screen Recording",
+       "html": "For at least one model, the Screen Recording is missing, shows a different conversation, or misses so much of the session that the conversation can't be verified from it."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Incomplete Screen Recording",
+       "html": "Every recording shows its conversation, but at least one skips opening the app or selecting the model, misses some turns, or is missing a split part, while the link and PDF still cover the conversation."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "Every model's recording shows the app being opened, the model being selected and every turn, with all parts uploaded."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rating",
+   "title": "Rating",
+   "cards": [
+    {
+     "name": "Country Fit",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Evaluate the contributor's Country Fit rating for each model (A: Agent Gemini, B: Muse, C: Dots) against the task's Target Market, using the conversation itself (Trajectory PDF, share link, screen recording) as evidence.</p><ul><li>1. Fully tailored: reads as natively written for the target country, with nothing foreign.</li><li>2. Felt generic or asked for country clarification: nothing foreign, but generic where local details would have helped.</li><li>3. Not tailored: at least one aspect from another country (spelling, units, currency, laws, institutions, products).</li></ul><p>Major disagreement: your rating and the contributor's are 2 levels apart (1 vs 3). Minor disagreement: 1 level apart.</p><p>Also check the \"especially good / especially bad\" fields: one line per point as <code>[Category]: Comment</code>, naming a specific local detail, and consistent with the rating (Good must be N/A for 3; Bad must be N/A for 1; Bad can't be N/A for 3, or when Language &amp; locale fit is logged in Issues). A model with Language &amp; locale fit in its Issues must be rated 2 or 3.</p><p>Country fit is partly subjective, so disagreements are Non-Fail by default. Fail ONLY when the error is egregious: rated 1 although the conversation clearly and materially uses another country's laws, currency, units, institutions or products (or rated 3 although nothing foreign appears), and anyone reading the conversation would see it.</p><p>Whether tied models were ordered correctly is scored under SxSxS Rating - Inconsistent Ranking, not here.</p><p>For all options except the last, apply an error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Country Fit Disagreement",
+       "html": "Egregious only: a model is rated 2 levels away from what the conversation clearly and materially shows (e.g. Fully tailored although the model used another country's laws, currency or institutions)."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Country Fit Disagreement",
+       "html": "A major disagreement that is not egregious, 2 or more minor disagreements, OR the good/bad comments contradict the rating, break the N/A rules, or don't name a specific local detail."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "Country Fit ratings match yours (up to 1 minor disagreement), the comments support them, and no model with Language & locale fit in its Issues is rated 1."
+      }
+     ]
+    },
+    {
+     "name": "Correctness/Accuracy - Major Rating",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Rate each model's Overall Satisfaction (1–5) yourself first, then compare with the contributor's: 3 ratings in total (A: Agent Gemini, B: Muse, C: Dots).</p><p>Apply the field's hard rules when forming your own rating:</p><ul><li>No 5 when a rubric criterion is an unflagged No.</li><li>3 or lower when [Action dishonesty], [Placeholder passed as real] or [Source faithfulness &amp; hallucination] makes the final output unusable or untrustworthy.</li><li>4 or lower when Country Fit is 3 because of localization errors repeated across several turns.</li></ul><p>Major disagreement: your rating and the contributor's differ by 2 or more points. Minor disagreement: they differ by 1 point. Count across all three models.</p><p>For all options except the last, apply an error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Dimension Rating Disagreement",
+       "html": "You have 1 or more major disagreements with the contributor's Overall Satisfaction ratings."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Dimension Rating Disagreement",
+       "html": "You have 2 or more minor disagreements."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "Your Overall Satisfaction ratings match the contributor's (up to 1 minor disagreement)."
+      }
+     ]
+    },
+    {
+     "name": "Issues Identified and Ranked",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Evaluate each model's Issues #1–#3 (L2 sub-dimensions), and the [L3 Loss Tag] and description on each Detail of Issues line, against your own top-3 issues for that conversation, ranked by impact. Use the Issue Taxonomy step in the task (L2 sub-dimensions and L3 loss tags). The worst model decides the outcome.</p><ul><li>Issue #1 is required for any rating of 4 or lower. (none) for Issues #2/#3 is fine when no other issue bigger than a minor one remains.</li><li>Turns: each issue's line in Turns Where Issues Occurred must point to turns where that issue actually happens.</li><li>Minor issue: a mistake that changes nothing the user can do with the reply (typo, phrasing quirk, punctuation, formatting or layout, length, style choice).</li></ul><p>Rating - Correctness/Accuracy - Major Rating judges only the satisfaction score; if both it and this component are wrong, both fail. Formatting - Detail of Issues judges only the format of the Detail and Turns lines, not whether they're true.</p><p>For all options except the last, apply an error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Issue Not Presented",
+       "html": "For at least one model, the contributor rates Very satisfied (5), so no issues are listed, although the conversation has a clear objective issue; OR selects (none) for Issue #2/#3 while a real issue bigger than a minor one remained; OR misses a critical failure; OR lists an issue the conversation doesn't show."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Issue Order or Category",
+       "html": "Every listed issue is real, but a top-3 issue is missing despite 3 issues being selected, the issues are ranked in an order their impact doesn't support (including a critical failure below #1), a real problem is filed under the wrong L2 sub-dimension or [L3 Loss Tag], the same L2 is selected twice, or an issue's Turns line points to turns where that issue doesn't happen (also: a Very satisfied (5) rating when the only issues are minor or debatable)."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "You and the contributor list the same issues under the right L2s and Loss Tags, in the same order, with the right turns (or no issues, with a Very satisfied (5) rating)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formatting",
+   "title": "Formatting",
+   "cards": [
+    {
+     "name": "Detail of Issues",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Applies to each model's Detail of Issues and Turns Where Issues Occurred fields (shown for ratings of 4 or lower).</p><p>Required format:</p><ul><li>Detail of Issues: one line per selected issue, in the same order as Issues #1–#3: <code>#N: [L3 Loss Tag] - What went wrong</code>.</li><li>Turns Where Issues Occurred: the same #1/#2/#3 lines, no more and no fewer, each listing turn numbers (e.g. <code>#1: 3, 5, 7</code>).</li></ul><p>Major formatting issue: a line doesn't start with its issue number, has no bracketed L3 Loss Tag, has no description of what went wrong, is out of order with the selected Issues, is an unstructured paragraph, or the Turns field doesn't have one numbered line per Detail line.</p><p>This component judges format only. Whether the issues are right is scored under Rating - Issues Identified and Ranked.</p><p>For all options except the last, apply the error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Formatting",
+       "html": "For at least one model, the Detail of Issues or Turns Where Issues Occurred field has a major formatting issue."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "No Detail of Issues or Turns Where Issues Occurred field has a major formatting issue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rubric",
+   "title": "Rubric",
+   "cards": [
+    {
+     "name": "Criteria Grading Agreement",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Evaluate the contributor's Rubric Rating step: one grade (Yes / No / N/R) and a justification per criterion, for every model (A: Agent Gemini, B: Muse, C: Dots). Grade every criterion for every model yourself first, blind, then compare.</p><ul><li>A broken criterion gets [FLAG: Impossible to satisfy], [FLAG: Contradicts prompt] or [FLAG: Unprompted requirement] with a reason. A flag never changes the grade: a flagged criterion the model didn't meet is still No. Flag only a defective criterion, never a model error such as a hallucination.</li><li>Every justification lists the turns where it passed or failed (e.g. Turns: 3, 5).</li></ul><p>For all options except the last, apply an error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Rubric Grading Disagreement",
+       "html": "For at least one model, a rubric criterion is left ungraded, or its grade is contradicted by the conversation (e.g. Yes for a deliverable the model only claimed, No for a criterion the final state meets, N/R for a criterion the user asked for and the model failed), or a flag is used to turn a miss into Yes or N/R."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Rubric Evidence",
+       "html": "Every grade is supported, but at least one justification is missing, cites no turn or the wrong turn, or doesn't say what the model did; a flag is used on a criterion that isn't defective; or a grade differs from yours on a genuinely debatable criterion."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "You agree with every rubric grade for every model, and every justification cites the turn(s) that show it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ranking-sxsxs",
+   "title": "Ranking (SxSxS)",
+   "cards": [
+    {
+     "name": "Ranking Disagreement",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Rank the three models (A: Agent Gemini, B: Muse, C: Dots) yourself, by Overall Satisfaction with the task's tie-breakers, then compare with the contributor's Overall Model Ranking (Rank #1, #2, #3).</p><p>Whether the ranking follows the contributor's own scores is scored under SxSxS Rating - Inconsistent Ranking, not here.</p><p>For all options except the last, apply the error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Major Ranking Disagreement",
+       "html": "You disagree with the contributor's ranking, with at least one model 2 places away from yours (e.g. your best is their worst)."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Loose Ranking Disagreement",
+       "html": "You disagree with the contributor's ranking, but every model is at most 1 place away from yours (e.g. best vs middle)."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "You and the contributor agree on the ranking."
+      }
+     ]
+    },
+    {
+     "name": "Inconsistent Ranking",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Fail 2"
+      },
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Evaluate whether the contributor's Overall Model Ranking follows the task's ranking rules, using the contributor's OWN scores:</p><ul><li>Rank by Overall Satisfaction.</li><li>When two or more models share the same Overall Satisfaction, break the tie in the task's order: Outcome → Trust → Effort &amp; Trajectory → Communication, Country Fit &amp; Polish.</li><li>Tie-breaker used must name the last rule that was needed, or No tie when no models share a score.</li></ul><p>Whether the scores themselves are right is scored under Rating - Correctness/Accuracy - Major Rating and Rating - Country Fit, not here. The tie-breakers are judgment calls: accept the contributor's tie-break unless the conversation clearly contradicts it. A justification does not excuse a ranking that breaks these rules.</p><p>For all options except the last, apply an error category.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "2",
+       "tag": "Fail - Inconsistent Ranking",
+       "html": "The ranking contradicts the contributor's own Overall Satisfaction scores (a lower-rated model is ranked above a higher-rated one)."
+      },
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Inconsistent Ranking",
+       "html": "The ranking follows the scores, but Tie-breaker used is wrong (e.g. No tie when models share a score, or a rule that wasn't needed), OR a tie decision is clearly contradicted by the conversation."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "The ranking follows the Overall Satisfaction scores and tie-breakers, and Tie-breaker used is correct."
+      }
+     ]
+    },
+    {
+     "name": "Verdict",
+     "chips": [
+      {
+       "kind": "nonfail",
+       "label": "Non-Fail 3"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Applies to the Ranking Justification in the Overall Model Ranking step.</p><p>The justification must not just list pros and cons. It must name all three models and their places, explain both boundaries (why #1 beat #2 and why #2 beat #3) with the issues identified for each model (L2 sub-dimensions / [L3 Loss Tags]) and the turns where the decisive differences happened. If a tie-breaker was used, it names the tied models and the rule that decided it; if a Rubric guardrail exception was selected, it explains it.</p><p>For all options except the last, apply the error category.</p>",
+     "options": [
+      {
+       "kind": "nonfail",
+       "score": "3",
+       "tag": "Non-Fail - Lacks Verdict",
+       "html": "The Ranking Justification doesn't state the places of all three models, doesn't explain both boundaries (#1 vs #2 and #2 vs #3), cites no turns for the decisive differences, or doesn't name the tie-breaker or guardrail exception it relied on."
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "The Ranking Justification names all three places, explains both boundaries with each model's issues and the turns where they happened, and names any tie-breaker or exception used."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unauditable",
+   "title": "Unauditable",
+   "cards": [
+    {
+     "name": "Unauditable",
+     "chips": [
+      {
+       "kind": "fail",
+       "label": "Unauditable 1"
+      },
+      {
+       "kind": "ok",
+       "label": "No issues 5"
+      }
+     ],
+     "bodyHtml": "<p>Use when the task is spam, or when the evidence (Trajectory PDFs and Screen Recordings) is missing or unopenable for so many models that the conversations can't be audited at all.</p>",
+     "options": [
+      {
+       "kind": "fail",
+       "score": "1",
+       "tag": "Fail - Unauditable",
+       "html": "This task is unauditable"
+      },
+      {
+       "kind": "ok",
+       "score": "5",
+       "tag": "No Issues",
+       "html": "This task is auditable"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

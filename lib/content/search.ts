@@ -4,6 +4,8 @@ import { m } from '@/lib/messages';
 import { PAGE_HREF, POPULAR, type PageKey } from '@/lib/sections';
 import { siteConfig } from '@/site.config';
 import type { SearchEntry } from './types';
+import qcGuide from '@/content/qc-guide/beekeeper-qc-guide.json';
+import { qcAnchor } from '@/lib/qc-anchor';
 
 const title = (k: PageKey) => m.sections[k].title;
 
@@ -39,6 +41,16 @@ export function buildSearchIndex(): SearchEntry[] {
   page('help.md', 'contact');
   page('troubleshooting.md', 'troubleshooting');
   page('common-errors.md', 'commonErrors');
+  // The QC guide, check by check.
+  const plain = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+  for (const grp of qcGuide.groups) {
+    for (const c of grp.cards) {
+      out.push({
+        t: c.name, p: `${title('qcGuide')} · ${grp.title}`, u: `${PAGE_HREF.qcGuide}#${qcAnchor(c.name)}`, w: 'page',
+        x: plain(c.bodyHtml + ' ' + c.options.map((o) => `${o.tag}. ${o.html}`).join(' ')),
+      });
+    }
+  }
   out.push({
     t: m.contact.channelsHeading, p: title('contact'), u: PAGE_HREF.contact, w: 'page',
     x: [...m.contact.channels.map((c) => `${c.title}: ${c.text}`), ...siteConfig.qms.map((q) => [q.name, q.role, q.hours, q.contact].filter(Boolean).join(' '))].join(' '),

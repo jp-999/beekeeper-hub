@@ -33,6 +33,7 @@
     "examples": { "title": "Rated examples", "description": "The template for every column, then the 5 rated examples in full, from Very satisfied to Very dissatisfied." },
     "easyFixes": { "title": "Easy fixes", "description": "Unsure what to do? Find your situation and the guidelines' answer." },
     "commonErrors": { "title": "Common errors", "description": "The mistakes that cause send-backs — how to run, record and upload a task so it passes." },
+    "qcGuide": { "title": "QC guide", "description": "How QC reviews a task, check by check, with the Fail, Non-Fail and No issues outcome for each. Search it to see where your task would land." },
     "checklist": { "title": "Pre-submission checklist", "description": "The quick checks before you move to the next row. Tick them off as you go." },
     "troubleshooting": { "title": "Troubleshooting", "description": "Fixes for common blockers — how to get a shareable link out of Muse, and where to go when you're stuck." },
     "contact": { "title": "Help & contacts", "description": "Your QMs, the war room, the community, and what to put in your message." },
@@ -62,6 +63,18 @@
       "lead": "Run the chat, rate each agent, score the rubric and rank the three agents. This is the full guide for the CA and AU, iOS and Android batch.",
       "official": "Official guidelines",
       "contents": "Page contents"
+    },
+    "qcGuide": {
+      "eyebrow": "Quality · CA & AU mobile batch",
+      "strings": {
+        "howToRead": "How to read this guide",
+        "searchPlaceholder": "Search the checks (e.g. recording, ranking, language)",
+        "openAll": "Open all",
+        "closeAll": "Close all",
+        "noMatch": "No check matches your search.",
+        "reviewerChecks": "What the reviewer checks",
+        "jumpTo": "Jump to a section"
+      }
     },
     "start": { "lead": "New to Beekeeper? Read the guidelines, set up your accounts and screen recording once, then follow your first task step by step." },
     "onboarding": { "lead": "Watch the onboarding webinar before your first task. It covers account setup, the three agents, and what to submit." },
