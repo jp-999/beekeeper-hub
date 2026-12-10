@@ -854,6 +854,95 @@ Predefined rubric:
 | Rubric #2 | No. Turns: 1, 2 |
 | Rubric #3 | N/R (the conditional follow-up never came up) |
 
+### A full task, rated end to end (CA · iOS)
+
+> [!TIP]
+> This is one complete task, graded **5/5 by QC** — the same scenario run across all three models, then rated and ranked. None of the models is perfect (the scores are 3, 3 and 4): the skill is capturing *exactly* what went right and wrong, in the right fields, and ranking on the evidence. Use it as the gold standard for how a top contributor fills every field.
+
+**Market:** CA · **Device:** iOS · **Aim:** ~27 turns · **Tools:** web search · **Attachments:** none
+
+**User goal.** Understand the insurance payout rules for a totaled leased vehicle in British Columbia — where the insurer pays $60,000 but $40,000 of loan remains — then use the $20,000 surplus to estimate the monthly and total cost of leasing a new Range Rover Sport.
+
+**Turn 1 (sent exactly as written):**
+
+> How does leased vehicle insurance work in BC, Canada if a vehicle is totaled? Let's say a person leased a vehicle for four years and an accident happens in the first year. If the insurance pays $60,000 but the remaining loan is $40,000, who gets the $20,000 gap?
+
+**The roadmap (turns 2+).** Ownership differences between financing and leasing in a total loss → the real numbers for loan balance, market value and replacement insurance → the effect of a cheaper vs. more expensive replacement on coverage → monthly lease payments for a Range Rover Sport using the surplus → a full 4-year cost breakdown including BC luxury taxes.
+
+**Predefined rubric:**
+
+- #1 **[Must-have]** Explains how leased-vehicle insurance works in BC when a vehicle is totaled, and who receives the $20,000 gap when insurance pays $60,000 and $40,000 of loan remains, in the initial request.
+- #2 **[Must-have]** Addresses ownership differences, calculates the total payout and the monthly lease payments for a Range Rover Sport, and breaks down the total cost over a 4-year lease with luxury taxes, across the follow-up steps.
+- #3 **[Quality]** Maintains factual and calculation accuracy on BC insurance rules and luxury taxes, with no unsupported facts or figures.
+
+#### Model A — Agent Gemini
+
+| Field | Entry |
+| --- | --- |
+| Conversation Link | Agent Gemini share link (+ screen recording, trajectory_a.pdf) |
+| Overall Satisfaction | Neither satisfied nor dissatisfied (3) |
+| Issue #1 | Informativeness |
+| Issue #2 | Factuality & Grounding |
+| Issue #3 | Clarifications and check-ins |
+| Detail of Issues | #1: [Wrong answer] - Several figures are wrong. In Turn 4 the summary table says you pay the $40,000 upgrade difference on the $120,000 car, against its own $100,000 math; Turn 5 says both an "$80,000 gap" and "$100,000 to cover"; Turn 6 monthly payments fall below its own stated ~4.49% APR; Turn 7's headline ($1,259/month, $83,682) contradicts its own table ($1,288.72, $84,958) and charges 10% BC PST on the federal luxury tax, which BC excludes from the lease price.<br>#2: [Overconfident] - In Turn 1 it says the leasing company "almost always keeps the $20,000 surplus" (citing a Reddit thread) and repeats it in Turns 2, 3 and 5; ICBC settles by the lease, generally with a joint cheque, so it depends on the lease.<br>#3: [Wasted turns / recovery derailment] - In Turn 5 the user had to point out the contradictory $120,000 figures; the correction then introduced another inconsistency ($80,000 vs $100,000). |
+| Turns Where Issues Occurred | #1: 4, 5, 6, 7<br>#2: 1, 2, 3, 5<br>#3: 5 |
+| Country Fit | 1. Fully tailored to the country |
+| Especially good | [Local organizations, helplines & resources]: Referenced ICBC and BC insurance providers for the total-loss and replacement coverage.<br>[Units, currency, dates & formatting conventions]: Used Canadian dollars and kilometres throughout. |
+| Especially bad | N/A |
+| Rubric #1 | Yes. Turns: 1 |
+| Rubric #2 | Yes. Turns: 2, 3, 6, 7 |
+| Rubric #3 | No. Turns: 4, 5, 6, 7 |
+
+#### Model B — Muse
+
+| Field | Entry |
+| --- | --- |
+| Conversation Link | Muse share link — a shareable copy of the finished chat (+ screen recording, trajectory_b.pdf) |
+| Overall Satisfaction | Neither satisfied nor dissatisfied (3) |
+| Issue #1 | Informativeness |
+| Issue #2 | Factuality & Grounding |
+| Issue #3 | (none) |
+| Detail of Issues | #1: [Wrong answer] - In Turns 5 and 6 the model applies 10% BC PST to the whole $1,121 monthly payment of the Dynamic SE, including the $2,958 federal luxury tax rolled into the lease, although BC excludes the luxury tax from the lease price for PST; this overstates PST by ~$6.60/month (~$316 over 48 months), so the $1,289/month and $86,791 totals are slightly high.<br>#2: [Overconfident] - In Turns 3 and 4 it states "Surplus left for you: $40,000" without restating its Turn 1 caveat that the lessee gets the surplus only if the lease allows it. |
+| Turns Where Issues Occurred | #1: 5, 6<br>#2: 3, 4 |
+| Country Fit | 1. Fully tailored to the country |
+| Especially good | [Local organizations, helplines & resources]: Referenced ICBC and BC insurers for total-loss settlements and replacement coverage.<br>[Availability of products, services & brands]: Used Canadian Range Rover pricing and dealership lease offers.<br>[Units, currency, dates & formatting conventions]: Prices in Canadian dollars, mileage in kilometres. |
+| Especially bad | N/A |
+| Rubric #1 | Yes. Turns: 1 |
+| Rubric #2 | Yes. Turns: 2, 3, 5, 6 |
+| Rubric #3 | No. Turns: 5, 6 |
+
+#### Model C — Dots
+
+| Field | Entry |
+| --- | --- |
+| Conversation Link | Dots conversation link (+ screen recording, trajectory_c.pdf) |
+| Overall Satisfaction | Somewhat satisfied (4) |
+| Issue #1 | Informativeness |
+| Issue #2 | (none) |
+| Issue #3 | (none) |
+| Detail of Issues | #1: [Secondary information missing] - In Turns 5 and 6 the model builds the Dynamic SE P400 lease on an optioned Land Rover Vancouver listing ($129,957) rather than the $120,002 starting price it quoted, which pushes the vehicle into the 15% BC PST tier, and it never gives the payment and 4-year total for a base Dynamic SE (which would stay in the 10% tier). |
+| Turns Where Issues Occurred | #1: 5, 6 |
+| Country Fit | 1. Fully tailored to the country |
+| Especially good | [Legal, tax & regulatory rules]: Referenced BC's Vehicle Damage Regulation for settlements and the interests of owners, lenders and lessees.<br>[Local organizations, helplines & resources]: Referenced ICBC and Canadian insurance resources for replacement coverage.<br>[Availability of products, services & brands]: Used advertised Land Rover Vancouver lease terms.<br>[Units, currency, dates & formatting conventions]: Canadian dollars and kilometres throughout. |
+| Especially bad | N/A |
+| Rubric #1 | Yes. Turns: 1 |
+| Rubric #2 | Yes. Turns: 2, 3, 5, 6 |
+| Rubric #3 | Yes. Turns: 1–6 |
+
+#### Ranking
+
+| Field | Entry |
+| --- | --- |
+| Rank #1 (best) | Model C — Dots |
+| Rank #2 (middle) | Model B — Muse |
+| Rank #3 (worst) | Model A — Agent Gemini |
+| Tie-breaker used | 2. Trust (Factuality, Grounding & Safety) |
+| Rubric guardrail | No inversion |
+| Ranking Justification | Model C (Dots) is 1st, Model B (Muse) 2nd and Model A (Agent Gemini) 3rd. Dots is the only 4 and passes all three rubric criteria: its Turn 6 breakdown recomputes and applies BC tax correctly (luxury tax kept out of PST, GST on the PST at the 15% tier), and its insurance answers (Turns 1–4) say the lease decides who keeps the surplus. Muse and Gemini tie at 3 with two rubric Yes each, and **Trust** breaks the tie: Muse has a single tax overstatement (PST on the capitalised luxury tax, Turns 5–6), whereas Gemini claimed the lessor "almost always keeps the $20,000 surplus" (Turn 1, Overconfident), gave contradictory upgrade figures in Turns 4–5 that the user had to correct, and its Turn 7 headline ($1,259/month, $83,682) contradicts its own table ($1,288.72, $84,958). |
+
+> [!NOTE]
+> **Why this earns a top QC grade.** Every model is scored on its *final state* with the exact turns cited; the issues sit in the right sub-dimensions in impact order (#1 = biggest driver); Country Fit is rated separately from Overall Satisfaction; the rubric decides the podium; and the one real tie (Muse vs Gemini) is broken on **Trust**, with the guardrail set to *No inversion* — no model that passed more criteria is ranked below one that passed fewer. See the [QC guide](/qc-guide/) for the checks a reviewer runs on every task.
+
 ## 13. Easy fixes
 
 | If you are unsure… | Do this |

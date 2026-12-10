@@ -4,6 +4,10 @@
   (day, short month, year, then a middle dot and the title). Write the details below it.
 -->
 
+## 10 Dec 2026 · Worked example: a full task, rated end to end
+
+A complete **worked example** — one scenario run across **Agent Gemini, Muse and Dots**, then rated and ranked to a **QC-approved (5/5)** standard — is now on the [Examples](/examples/) page (section 12). It's a real **CA · iOS** task (BC totaled-lease insurance → Range Rover Sport lease costs) that shows exactly how to fill every field: issues in impact order with the turns, the rubric scored on each model's final state, and a genuine tie broken on **Trust**. None of the models is perfect (3 / 3 / 4) — the skill is capturing precisely why.
+
 ## 9 Dec 2026 · Per-model walkthroughs (Android and iOS)
 
 Six **per-model walkthroughs** are now on the [Onboarding](/onboarding/#-per-model-walkthroughs-android-and-ios) page — a full task conversation carried out on a phone for **Agent Gemini, Muse and Dots**, on both **Android and iOS**. Watch the one that matches your model and phone before you record your own.
