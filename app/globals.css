@@ -489,3 +489,16 @@ mark { background: rgba(245, 158, 11, .28); color: inherit; border-radius: 3px; 
 .sim-line code, .sim-fields code { font-family: var(--mono); font-size: .85em; background: var(--bg); padding: 1px 5px; border-radius: var(--r-sm); border: 1px solid var(--border); color: var(--amber-300); }
 .sim-fields { margin: 8px 0 2px; padding-left: 20px; color: var(--text-2); display: flex; flex-direction: column; gap: 5px; }
 .sim-deeper { margin: 24px 0 0; color: var(--muted); font-size: .9rem; }
+.sim-notes { margin: 8px 0 2px; padding-left: 22px; color: var(--muted); font-size: .9rem; }
+.sim-notes li { list-style: disc; margin: 3px 0; }
+.sim-notes b, .sim-notes code { color: var(--text-2); }
+.sim-vidwrap { margin: 12px 0 2px; }
+.sim-vidlabel { font: 700 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 8px; }
+.sim-models { display: flex; flex-direction: column; gap: 14px; }
+.sim-model { border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--bg); padding: 12px 14px; }
+.sim-model-name { font-weight: 700; margin: 0 0 10px; }
+.sim-vids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sim-vid { margin: 0; min-width: 0; }
+.sim-vid figcaption { font: 600 .72rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin: 0 0 6px; }
+.sim-vid .hub-video { width: auto; max-width: 100%; max-height: 540px; margin: 0 auto; }
+@media (max-width: 560px) { .sim-vids { grid-template-columns: minmax(0, 1fr); } }

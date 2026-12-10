@@ -29,8 +29,9 @@ const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
  * published), the batch pill and search. On phones the groups move into a menu.
  * A bee flies along the bar whenever you change page.
  */
-export default function Nav({ groups, hiveTool, warRoom, strings, suggestions }: {
+export default function Nav({ groups, pageLink, hiveTool, warRoom, strings, suggestions }: {
   groups: NavGroup[];
+  pageLink?: NavItem | null;
   hiveTool: { label: string; href: string } | null;
   warRoom: { label: string; href: string } | null;
   strings: NavStrings;
@@ -118,6 +119,7 @@ export default function Nav({ groups, hiveTool, warRoom, strings, suggestions }:
                 )}
               </div>
             ))}
+            {pageLink && <Link className={'nav-link' + (isActive(pageLink.href) ? ' on' : '')} href={pageLink.href}>{pageLink.label}</Link>}
             {hiveTool && external(hiveTool.label, hiveTool.href, 'nav-link')}
             {warRoom && external(warRoom.label, warRoom.href, 'nav-link')}
           </div>
@@ -152,6 +154,7 @@ export default function Nav({ groups, hiveTool, warRoom, strings, suggestions }:
               ))}
             </div>
           ))}
+          {pageLink && <div className="mnav-group"><Link href={pageLink.href} className={'mnav-link' + (isActive(pageLink.href) ? ' on' : '')}>{pageLink.label}</Link></div>}
           {hiveTool && <div className="mnav-group">{external(hiveTool.label, hiveTool.href, 'mnav-link')}</div>}
           {warRoom && <div className="mnav-group">{external(warRoom.label, warRoom.href, 'mnav-link')}</div>}
           <div className="mnav-foot">

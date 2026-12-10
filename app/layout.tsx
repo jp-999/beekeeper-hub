@@ -47,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <a href="#main" className="skip-link">{m.nav.skip}</a>
           <Nav
             groups={groups}
+            pageLink={{ href: PAGE_HREF.taskSimulation, label: m.sections.taskSimulation.title }}
             hiveTool={hiveTool ? { label: m.nav.hiveTool, href: hiveTool } : null}
             warRoom={war ? { label: m.nav.warRoom, href: war } : null}
             suggestions={searchSuggestions()}

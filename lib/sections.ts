@@ -34,7 +34,7 @@ export const PAGE_HREF: Record<PageKey, `/${string}`> = {
 /** The dropdown menus in the top navigation, in order. */
 export const NAV_GROUPS: { id: 'start' | 'task' | 'quality' | 'help'; items: PageKey[] }[] = [
   { id: 'start', items: ['start', 'onboarding', 'updates'] },
-  { id: 'task', items: ['guide', 'taxonomy', 'taskSimulation'] },
+  { id: 'task', items: ['guide', 'taxonomy'] },
   { id: 'quality', items: ['examples', 'easyFixes', 'commonErrors', 'qcGuide', 'checklist', 'troubleshooting'] },
   { id: 'help', items: ['contact'] },
 ];

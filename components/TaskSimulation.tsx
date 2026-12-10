@@ -3,7 +3,17 @@
 import { useState } from 'react';
 import Link from 'next/link';
 
-export interface SimStep { name: string; tag?: string; see?: string; do?: string; fields?: string[] }
+export interface SimModel { name: string; android: string; ios: string }
+export interface SimStep {
+  name: string;
+  tag?: string;
+  see?: string;
+  do?: string;
+  fields?: string[];
+  notes?: string[];
+  videosLabel?: string;
+  models?: SimModel[];
+}
 export interface SimTrack { title: string; summary: string; steps: SimStep[] }
 export interface TaskSimData {
   prompt: string;
@@ -22,12 +32,16 @@ const TAG_LABEL: Record<string, string> = {
 /**
  * Task simulation: first ask the CB their locale (which decides the task type),
  * then walk them through that track's steps, first to last. CA and AU share the
- * three-model track; UK uses the two-model SxS track.
+ * three-model track; UK uses the two-model SxS track. The "run the conversations"
+ * step embeds each model's Android + iOS walkthrough.
  */
-export default function TaskSimulation({ data }: { data: TaskSimData }) {
+export default function TaskSimulation({ data, basePath = '' }: { data: TaskSimData; basePath?: string }) {
   const [localeId, setLocaleId] = useState<string | null>(null);
   const locale = data.locales.find((l) => l.id === localeId) ?? null;
   const track = locale ? data.tracks[locale.track] : null;
+
+  // Self-hosted clips are repo-relative and need the basePath; CDN clips are absolute.
+  const vsrc = (src: string) => (/^https?:\/\//.test(src) ? src : `${basePath}/${src}`);
 
   if (!locale || !track) {
     return (
@@ -87,6 +101,41 @@ export default function TaskSimulation({ data }: { data: TaskSimData }) {
                     <li key={j} dangerouslySetInnerHTML={{ __html: f }} />
                   ))}
                 </ul>
+              )}
+              {s.notes && s.notes.length > 0 && (
+                <ul className="sim-notes">
+                  {s.notes.map((n, j) => (
+                    <li key={j} dangerouslySetInnerHTML={{ __html: n }} />
+                  ))}
+                </ul>
+              )}
+              {s.models && s.models.length > 0 && (
+                <div className="sim-vidwrap">
+                  {s.videosLabel && <p className="sim-vidlabel">{s.videosLabel}</p>}
+                  <div className="sim-models">
+                    {s.models.map((mo) => (
+                      <div key={mo.name} className="sim-model">
+                        <p className="sim-model-name">{mo.name}</p>
+                        <div className="sim-vids">
+                          <figure className="sim-vid">
+                            <figcaption>Android</figcaption>
+                            <video className="hub-video" controls preload="metadata" playsInline>
+                              <source src={vsrc(mo.android)} type="video/mp4" />
+                              <a href={vsrc(mo.android)}>Download the Android walkthrough</a>
+                            </video>
+                          </figure>
+                          <figure className="sim-vid">
+                            <figcaption>iOS</figcaption>
+                            <video className="hub-video" controls preload="metadata" playsInline>
+                              <source src={vsrc(mo.ios)} type="video/mp4" />
+                              <a href={vsrc(mo.ios)}>Download the iOS walkthrough</a>
+                            </video>
+                          </figure>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
           </li>

@@ -14,7 +14,7 @@ export default function TaskSimulationPage() {
         title={m.sections.taskSimulation.title}
         lead={m.pages.taskSimulation.lead}
       />
-      <TaskSimulation data={data as unknown as TaskSimData} />
+      <TaskSimulation data={data as unknown as TaskSimData} basePath={process.env.PAGES_BASE_PATH || ''} />
       <HelpCard />
     </>
   );
