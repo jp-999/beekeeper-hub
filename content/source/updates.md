@@ -4,6 +4,10 @@
   (day, short month, year, then a middle dot and the title). Write the details below it.
 -->
 
+## 11 Dec 2026 · UK tasks, and a Task simulation walkthrough
+
+Two additions. **UK tasks** are a new task type: two models (**Agent Gemini vs Muse**) with a **side-by-side (SxS) preference** instead of the three-model ranking — see the UK box in [Project at a glance](section:1). And a new **[Task simulation](/task-simulation/)** walks you through a whole task from the first screen to the last: pick your locale and it shows your exact flow (three models and a ranking for CA/AU, two models and an SxS for the UK).
+
 ## 10 Dec 2026 · Worked example: a full task, rated end to end
 
 A complete **worked example** — one scenario run across **Agent Gemini, Muse and Dots**, then rated and ranked to a **QC-approved (5/5)** standard — is now on the [Examples](/examples/) page (section 12). It's a real **CA · iOS** task (BC totaled-lease insurance → Range Rover Sport lease costs) that shows exactly how to fill every field: issues in impact order with the turns, the rubric scored on each model's final state, and a genuine tie broken on **Trust**. None of the models is perfect (3 / 3 / 4) — the skill is capturing precisely why.

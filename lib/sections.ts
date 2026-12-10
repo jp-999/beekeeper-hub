@@ -13,7 +13,7 @@ export const FEATURED = {
 } as const;
 
 export type PageKey =
-  | 'start' | 'onboarding' | 'updates' | 'guide' | 'taxonomy' | 'examples' | 'easyFixes' | 'commonErrors' | 'qcGuide' | 'checklist' | 'troubleshooting' | 'contact';
+  | 'start' | 'onboarding' | 'updates' | 'guide' | 'taxonomy' | 'taskSimulation' | 'examples' | 'easyFixes' | 'commonErrors' | 'qcGuide' | 'checklist' | 'troubleshooting' | 'contact';
 
 export const PAGE_HREF: Record<PageKey, `/${string}`> = {
   start: '/start/',
@@ -21,6 +21,7 @@ export const PAGE_HREF: Record<PageKey, `/${string}`> = {
   updates: '/updates/',
   guide: '/guidelines/',
   taxonomy: FEATURED.taxonomy.href,
+  taskSimulation: '/task-simulation/',
   examples: FEATURED.examples.href,
   easyFixes: FEATURED.easyFixes.href,
   commonErrors: '/common-errors/',
@@ -33,7 +34,7 @@ export const PAGE_HREF: Record<PageKey, `/${string}`> = {
 /** The dropdown menus in the top navigation, in order. */
 export const NAV_GROUPS: { id: 'start' | 'task' | 'quality' | 'help'; items: PageKey[] }[] = [
   { id: 'start', items: ['start', 'onboarding', 'updates'] },
-  { id: 'task', items: ['guide', 'taxonomy'] },
+  { id: 'task', items: ['guide', 'taxonomy', 'taskSimulation'] },
   { id: 'quality', items: ['examples', 'easyFixes', 'commonErrors', 'qcGuide', 'checklist', 'troubleshooting'] },
   { id: 'help', items: ['contact'] },
 ];
@@ -45,6 +46,7 @@ export const HOME_CARDS: { key: PageKey | 'warRoom' | 'hiveTool'; icon: string }
   { key: 'onboarding', icon: '🎓' },
   { key: 'guide', icon: '📋' },
   { key: 'taxonomy', icon: '🏷️' },
+  { key: 'taskSimulation', icon: '🧭' },
   { key: 'examples', icon: '📝' },
   { key: 'easyFixes', icon: '🛠️' },
   { key: 'commonErrors', icon: '⚠️' },
@@ -60,4 +62,4 @@ export const HOME_CARDS: { key: PageKey | 'warRoom' | 'hiveTool'; icon: string }
 export const HERO_CTAS: PageKey[] = ['guide', 'taxonomy', 'examples'];
 
 /** Shown when the search box is empty. */
-export const POPULAR: PageKey[] = ['start', 'onboarding', 'guide', 'taxonomy', 'examples', 'easyFixes', 'commonErrors', 'qcGuide', 'checklist', 'troubleshooting', 'contact'];
+export const POPULAR: PageKey[] = ['start', 'onboarding', 'guide', 'taxonomy', 'taskSimulation', 'examples', 'easyFixes', 'commonErrors', 'qcGuide', 'checklist', 'troubleshooting', 'contact'];

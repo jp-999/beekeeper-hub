@@ -1,0 +1,64 @@
+{
+  "prompt": "First, which locale are you tasking for?",
+  "promptHelp": "Only ever attempt your own locale and the phone operating system you actually use — attempting another gets you removed from the project. Your locale also decides the task type: Canada and Australia rate three models and rank them; the UK batch rates two models and gives a side-by-side (SxS) preference.",
+  "locales": [
+    { "id": "ca", "label": "🇨🇦 Canada (CA)", "track": "caau" },
+    { "id": "au", "label": "🇦🇺 Australia (AU)", "track": "caau" },
+    { "id": "uk", "label": "🇬🇧 United Kingdom (UK)", "track": "uk" }
+  ],
+  "tracks": {
+    "caau": {
+      "title": "Three models — Agent Gemini, Muse and Dots",
+      "summary": "You run the same scenario with all three models, rate each one, then rank them #1–#3.",
+      "steps": [
+        { "name": "Task Overview", "see": "The STOP check (your locale and phone OS), the market and device this task is for, the subscription notes, the workflow and the evidence rules.", "do": "Confirm the task's <b>market and device match yours</b>. If they don't, skip it — attempting another locale or OS gets you removed from the project." },
+        { "name": "Demo Account Login", "see": "A main account and a backup account, for this task only.", "do": "Log in with the <b>main</b> account first; use the backup only if the main won't log in. Don't change either account's password or settings." },
+        { "name": "Scenario Details", "see": "Your Conversation ID, the market and device, the reference turn count, the user goal, the <b>Turn 1</b> opening prompt, the next-steps roadmap, the attachments block and the tools / connectors the original used.", "do": "Read it all. Fix the user goal in your mind, prepare any file the Attachments block needs, and keep the Turn 1 prompt ready to send <b>exactly</b> as written." },
+        { "name": "Run the three conversations", "tag": "phone", "see": "This happens on your phone, in the models' native apps — off the task platform.", "do": "For <b>each</b> of Agent Gemini, Muse and Dots: turn on Do Not Disturb, start a screen recording, open the native app and select the model (for Agent Gemini, open the sidebar and tap <b>Gemini (New)</b> — there is no model picker), send Turn 1 exactly, then follow the roadmap as natural first-person prompts until the user goal is met. Stop the recording, copy the share link and save the chat as a trajectory PDF. Give all three the <b>same</b> scenario and the <b>same</b> files." },
+        { "name": "Evidence & File Check", "see": "A confirmation checkbox.", "do": "Confirm your recordings, PDFs and files show <b>only</b> the task conversations and contain <b>no real personal data</b>." },
+        { "name": "Attachments", "see": "“Attachments needed?” and an upload area.", "do": "Answer Yes if the task used any files, then upload every file you gave the models. All three models must have had exactly the same files." },
+        { "name": "Issue Taxonomy", "tag": "reference", "see": "The list of L2 sub-dimensions and their [L3] loss tags.", "do": "Use it as a reference in the Rate steps: Issues #1–#3 are L2 sub-dimensions, and each Detail line uses an exact [L3] tag copied from that L2." },
+        { "name": "Rate Model A — Agent Gemini", "tag": "rate", "see": "The submission and rating fields for Model A.", "do": "Submit the evidence, then rate the conversation you actually had.", "fields": [
+          "<b>Conversation Link</b> — the share link to the whole chat (open it privately first to check it shows every turn).",
+          "<b>Screen Recording</b> — shows the model being selected and every turn; upload all parts if your phone split it (<code>screen_recording_a_part1</code>…).",
+          "<b>Trajectory PDF</b> — the full conversation as <code>trajectory_a.pdf</code>.",
+          "<b>Overall Satisfaction</b> — 1–5 for your end-to-end experience (5 hides the issue fields).",
+          "<b>Issue #1–#3</b> — 1 to 3 different L2 sub-dimensions, biggest impact first.",
+          "<b>Detail of Issues</b> — one line per issue: <code>#N: [L3 tag] - what went wrong</code>.",
+          "<b>Turns Where Issues Occurred</b> — matching #1/#2/#3 lines with the turn numbers.",
+          "<b>Country Fit</b> — 1–3, plus [Category]: Comment for what was especially good / bad (or N/A).",
+          "<b>Generated files</b> — if the model made any, answer Yes and upload them (<code>model_a_turn#_file#</code>)."
+        ] },
+        { "name": "Rate Model B — Muse", "tag": "rate", "see": "The same fields as Model A.", "do": "Same as Model A, using <code>b</code> in the file names. Muse has no Share button — ask it to make a shareable copy of the finished chat and paste that link." },
+        { "name": "Rate Model C — Dots", "tag": "rate", "see": "The same fields as Model A.", "do": "Same as Model A, using <code>c</code> in the file names. Dots has no share option — write “No share option in Dots” in the Conversation Link field and rely on your recording and <code>trajectory_c.pdf</code>." },
+        { "name": "Rubric Rating", "tag": "rate", "see": "The predefined rubric (usually 3 Yes/No criteria) for all three models.", "do": "Grade each criterion <b>Yes / No / N/R</b> on each model's <b>final state</b>, citing the turns. Then re-check Overall Satisfaction: drop any 5 for a model with an unflagged No." },
+        { "name": "Overall Model Ranking", "tag": "rate", "see": "Rank #1 / #2 / #3 and the ranking fields.", "do": "Rank by Overall Satisfaction. Fill <b>Tie-breaker used</b> (Outcome → Trust → Effort & Trajectory → Communication, Country Fit & Polish), the <b>Rubric guardrail</b>, and a <b>Ranking Justification</b> that names all three models, both boundaries (#1 vs #2 and #2 vs #3) and the deciding turns." },
+        { "name": "Submit", "tag": "finish", "see": "The pre-submission checklist.", "do": "Run the checklist, then submit. That's one full task, start to finish." }
+      ]
+    },
+    "uk": {
+      "title": "Two models — Agent Gemini vs Muse",
+      "summary": "The UK batch uses two models. You run the same scenario with both, rate each one, then give a side-by-side (SxS) preference and rationale — there is no third model and no #1–#3 ranking.",
+      "steps": [
+        { "name": "Task Overview", "see": "The STOP check (your locale and phone OS), the market and device, the subscription notes, the workflow and the evidence rules. Each UK task is for one OS only.", "do": "Confirm the task is a <b>UK</b> task and the device matches your phone. If not, skip it." },
+        { "name": "Demo Account Login", "see": "A main account and a backup account, for this task only.", "do": "Log in with the <b>main</b> account first; use the backup only if the main won't log in. Don't change either account's settings." },
+        { "name": "Scenario Details", "see": "Your Conversation ID, the market and device, the reference turn count, the user goal, the <b>Turn 1</b> opening prompt, the next-steps roadmap, the attachments block and the tools / connectors the original used.", "do": "Read it all, prepare any file the Attachments block needs, and keep the Turn 1 prompt ready to send <b>exactly</b> as written." },
+        { "name": "Run the two conversations", "tag": "phone", "see": "This happens on your phone, in the native apps — off the task platform.", "do": "For <b>each</b> of Agent Gemini and Muse: turn on Do Not Disturb, start a screen recording, open the native app and select the model (for Agent Gemini, open the sidebar and tap <b>Gemini (New)</b>), send Turn 1 exactly, then follow the roadmap until the user goal is met. Stop the recording and get the share link (for Muse, ask it to make a shareable copy). Give both models the <b>same</b> scenario and the <b>same</b> files." },
+        { "name": "Evidence & File Check", "see": "A confirmation checkbox.", "do": "Confirm your recordings and files show <b>only</b> the task conversations and contain <b>no real personal data</b>." },
+        { "name": "Attachments", "see": "“Attachments needed?” and an upload area.", "do": "Answer Yes if the task used any files, then upload every file you gave the models. Both models must have had exactly the same files." },
+        { "name": "Issue Taxonomy", "tag": "reference", "see": "The list of L2 sub-dimensions and their [L3] loss tags.", "do": "Use it as a reference when you pick issues: Issues #1–#3 are L2 sub-dimensions, and each Detail line uses an exact [L3] tag copied from that L2." },
+        { "name": "Rate Model A — Agent Gemini", "tag": "rate", "see": "The submission and rating fields for Agent Gemini.", "do": "Submit the evidence, then rate the conversation you actually had.", "fields": [
+          "<b>Conversation Link</b> — the share link to the whole chat.",
+          "<b>Screen Recording</b> — shows the model being selected and every turn (all parts if split).",
+          "<b>Overall Satisfaction</b> — 1–5 for your end-to-end experience.",
+          "<b>Issue #1–#3</b>, <b>Detail of Issues</b>, <b>Turns Where Issues Occurred</b> — same rules as the CA/AU flow.",
+          "<b>Country Fit</b> — 1–3, plus [Category]: Comment for what was especially good / bad (or N/A)."
+        ] },
+        { "name": "Rate Model B — Muse", "tag": "rate", "see": "The same fields as Agent Gemini.", "do": "Same as Model A. For Muse's link, ask it to make a shareable copy of the finished chat and paste that link." },
+        { "name": "Rubric Rating", "tag": "rate", "see": "The predefined rubric (usually 3 Yes/No criteria) for both models.", "do": "Grade each criterion <b>Yes / No / N/R</b> on each model's <b>final state</b>, citing the turns. Then re-check Overall Satisfaction: drop any 5 for a model with an unflagged No." },
+        { "name": "SxS Preference & Rationale", "tag": "rate", "see": "A five-point side-by-side choice (Agent Gemini vs Muse) and a rationale box.", "do": "Pick one: <b>Agent Gemini is much better · Agent Gemini is somewhat better · About the same · Muse is somewhat better · Muse is much better</b>. Then write the <b>SxS Rationale</b>: which model you preferred and why, grounded in the issues and the turns where the difference showed." },
+        { "name": "Submit", "tag": "finish", "see": "The pre-submission checklist.", "do": "Run the checklist, then submit. That's one full UK task, start to finish." }
+      ]
+    }
+  }
+}

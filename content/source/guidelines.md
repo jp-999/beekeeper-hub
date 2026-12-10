@@ -13,7 +13,7 @@
 
 # Beekeeper Project Guidelines
 
-Carry a real-world scenario through a natural multi-turn conversation with each of three AI models (Model A: Agent Gemini, Model B: Muse and Model C: Dots) in its native mobile app, in your target language and country context (Canada or Australia). Then rate each conversation, rate how well it fits your country, and rank the three models. This is the full guide for the CA and AU, iOS and Android batch, and it follows the steps you will see in the task.
+Carry a real-world scenario through a natural multi-turn conversation with each of three AI models (Model A: Agent Gemini, Model B: Muse and Model C: Dots) in its native mobile app, in your target language and country context (Canada or Australia). Then rate each conversation, rate how well it fits your country, and rank the three models. This is the full guide for the CA and AU, iOS and Android batch, and it follows the steps you will see in the task. A separate **UK batch** works differently — two models (Agent Gemini vs Muse) and a side-by-side preference instead of a three-model ranking; see the UK box in section 1.
 
 ## 1. Project at a glance
 
@@ -39,6 +39,22 @@ Each task has two phases. **Phase 1: carry on the multi-turn conversation.** The
 | **Rubric** | Each task has a predefined outcome rubric (typically 3 Yes/No criteria). In the Rubric Rating step you score it for all three models, on the final state of each conversation, with the turns in each justification. Then you re-check your Overall Satisfaction scores (section 9). |
 | **Country fit** | 3-point scale plus structured [Category]: Comment notes on what was especially good and especially bad for your country (section 10). |
 | **Ranking** | In the Overall Model Ranking step you fill Rank #1, #2 and #3, the Tie-breaker used, the Rubric guardrail and one turn-grounded Ranking Justification (section 11). |
+
+### 🇬🇧 UK tasks: Agent Gemini vs Muse (new task type)
+
+> [!IMPORTANT]
+> **A new UK batch has its own rules.** UK tasks use **two** models — Agent Gemini and Muse — and a **side-by-side (SxS) preference**, not the three-model ranking in the rest of this guide. The table below is what's different; everything it doesn't mention follows this guide. Each UK task is for **one** operating system — run iOS tasks on an iOS phone and Android tasks on an Android phone, always in the native apps. For the UK flow step by step, open the [Task simulation](/task-simulation/) and pick United Kingdom.
+
+| Topic | UK tasks |
+| --- | --- |
+| **Models** | Two: **Agent Gemini** and **Muse**. Rate each one, then compare them. |
+| **Evidence per model** | The conversation link and a screen recording that shows the model being selected and the full session. For Muse's link, use the shareable-copy method (see "Muse and Dots: getting a shareable link"). |
+| **Rating per model** | Overall Satisfaction, Issues (if satisfaction is below 5), Detail of Issues, Turns Where Issues Occurred, Rubric rating (with the turns where each criterion passed or failed), Country Fit, and what was especially good and especially bad about country fit. |
+| **Rubric** | Every task has a predefined outcome rubric (3 criteria). Score it after the conversation is complete. |
+| **Comparison (SxS)** | Instead of a three-model ranking, give an **SxS Preference** — Agent Gemini is much better · Agent Gemini is somewhat better · About the same · Muse is somewhat better · Muse is much better — then write the **SxS Rationale**. |
+| **Attachments — link given** | Download the linked file(s) and upload them when you send the prompt. |
+| **Attachments — no link** | When a file or screenshot is listed under Required artifacts without a link, create a realistic local substitute that matches the description and use it. |
+| **Local platform tasks** | For Perform Action tasks on UK platforms (for example Trainline, Treatwell, National Rail Enquiries, Uswitch, GOV.UK, HMRC, HMCTS, Fresha), score whether Agent Gemini really used the platform, applied the constraints, and pre-filled the booking or form or gave a working deep link. Log it under Action completion and Tool and connector reliability. |
 
 ### The steps you will see in the task
 
@@ -970,8 +986,10 @@ Predefined rubric:
 | A rubric criterion looks broken. | Score it as written and add a [FLAG: …] with the reason. A flagged criterion the model did not meet is still No. |
 | N/R or No? | N/R only if a conditional follow-up branch never came up. If you asked and it failed, it is No. |
 | I gave a 5 but a rubric criterion is No. | Go back and lower the score to 4 or less and log the issue, unless the criterion is flagged as broken. |
+| The model needed pushbacks but the outcome was delivered at the end. | The rubric is scored on the final state (Yes). The pushbacks are part of the journey: log them under Clarifications and check-ins, and let them weigh on Overall Satisfaction. |
 | Two models are identical on everything. | Rank the one you would keep using higher, select 4. Communication, Country Fit & Polish in Tie-breaker used, and explain. |
 | My ranking goes against my satisfaction scores. | Your ranking should follow your Overall Satisfaction scores; if it doesn't, explain why in the Ranking Justification and select the right Rubric guardrail exception. QC fails unexplained contradictions. |
+| Two models made the same mistake. | Log the same L2 and tag for both. Do not go hunting for trivial flaws just to force a difference; save fine-grained tie-breaking for the ranking. |
 
 ## 14. Pre-submission checklist
 
