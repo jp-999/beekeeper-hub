@@ -20,13 +20,15 @@ Five categories. On a computer they're in the left rail; on a phone they're the 
 | **Task** | The task, step by step (pick Canada, Australia or the UK and walk every screen in order) · Play the user (one made-up conversation built up turn by turn: what the task gives you, steering the model back when it drifts, closing naturally, with the hard rules in red) · Record the conversation (what to record, and what waits until you stop) |
 | **Rate** | Satisfaction & issues · Rubric · Country fit · Ranking & SxS · Tag finder |
 | **Check** | Hive Tool, step by step · Common errors (one row per error, to tick before your next attempt) · Before you submit (checklist) · Rated examples · How QC reviews (pick a score to see only what earns it, or list every outcome by score, worst or best first, with a search) |
-| **Help** | Get help (War Room, office hours, QMs and their hours, threads on OC, which one to use) · Troubleshooting · Full guidelines (all 14 sections) · Send feedback (writes the message for the CB and opens the place to post it) |
+| **Help** | Get help (War Room, office hours, QMs and their hours, threads on OC, which one to use) · Ask the QM team (how to report a problem through the support form: the form button first, each question with a screenshot of the real form, the two routes with examples, and what to expect) · Troubleshooting · Full guidelines (all 14 sections) · Send feedback (writes the message for the CB and opens the place to post it) |
 
 The **guides** (Record, Satisfaction, Rubric, Country fit, Ranking, Hive Tool) show one step at a time, or all of them. Each step has a short explanation, *Do* and *Don't*, a picture, video or annotated example, and a link to the full rule. Rubric, Country fit and Satisfaction start with a **decision helper**: answer two or three questions and it tells you what to select and what to write.
 
 The switch at the top right turns the hub light or dark and remembers the choice; until then it follows the device. Steps slide in, pictures build up piece by piece, and a bee rides each progress bar, flies along the Play the user road and waits on your next Start now step. All of it stops when the device asks for less motion, and none of it prints.
 
 Search (press `/`) covers every page, guide step, guideline section, video and QM. Ticked checklists, guide positions and your phone type are remembered in the browser only.
+
+**Ask the QM team** (`#ask`, or `/ask/`) opens from the home page's hero, the Help page and search. Its words, the form's link and its screenshots are in [`content/guides/ask.mjs`](content/guides/ask.mjs); the screenshots are in `media/ask/` and load only when the page is opened. Click or tap one to see it full size.
 
 ## Changing the content
 
