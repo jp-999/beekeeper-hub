@@ -61,6 +61,7 @@ jobs:
           cp -r dist/media _site/media
           cp dist/beekeeper-hub.html _site/beekeeper-hub.html
           cp dist/404.html _site/404.html
+          cp dist/kb.json _site/kb.json
           touch _site/.nojekyll
 
       - name: Check that GitHub Pages is turned on

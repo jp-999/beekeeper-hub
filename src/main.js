@@ -59,12 +59,17 @@
     const g = /^g(\d{1,2})(?:-(.+))?$/.exec(h);
     if (g && P['g' + g[1]]) return { id: 'g' + g[1], anchor: g[2] || '' };
     if (P[h]) return { id: h, anchor: '' };
+    /* A link to a part of a page: #troubleshooting/-resetting-an-agent, or #record/step-6 for a guide's step. */
+    const s = /^([\w-]+)\/(.+)$/.exec(h);
+    if (s && P[s[1]]) return { id: s[1], anchor: s[2] };
     return { id: 'home', anchor: '' };
   }
   let pendingAnchor = '', last = '';
   BH.route = (keepScroll) => {
     const r = parse();
     const page = P[r.id];
+    const st = /^step-(\d+)$/.exec(r.anchor), gd = D.guides[r.id];
+    if (st && gd && gd.steps) { BH.state.pos[r.id] = Math.min(gd.steps.length, +st[1]) - 1; BH.state.pref.all = false; BH.save(); r.anchor = ''; }
     const view = BH.$('#view');
     const host = doc.createElement('div');
     host.className = 'page' + (/^(home|videos|qc|tags|common-errors)$/.test(r.id) ? ' wide' : '');

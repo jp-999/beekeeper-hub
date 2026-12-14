@@ -117,6 +117,29 @@ test('the three versions are built: the one file carries its pictures, the Claud
   assert.ok(used.filter((p) => p.endsWith('.mp4')).length >= 11, 'the Claude version carries every video');
 });
 
+test('the knowledge file for the CB support sheet: every link opens a real place in the hub', () => {
+  const kb = JSON.parse(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8'));
+  assert.ok(kb.entries.length >= 150 && kb.links.length >= 5, 'the hub and its key links are in it');
+  const html = { 'common-errors': data.md.commonErrors, troubleshooting: data.md.troubleshooting, help: data.md.help, platform: data.md.platform };
+  const pagesJs = readFileSync(join(ROOT, 'src/pages.js'), 'utf8');
+  for (const e of kb.entries) {
+    assert.ok(e.title && e.text.length > 10 && !/\*\*/.test(e.text) && !/^\p{Extended_Pictographic}/u.test(e.title), `${e.url} has a clean title and text`);
+    assert.ok(e.url.startsWith(kb.hub + '#'), `${e.url} is a hub address`);
+    const h = e.url.slice(kb.hub.length + 1), m = /^([\w-]+)\/(.+)$/.exec(h);
+    if (!m) { assert.equal(resolves(h), null, `${e.url} opens a page`); continue; }
+    const [, page, a] = m;
+    assert.equal(resolves(page), null, `${e.url}: no page ${page}`);
+    const ok = page === 'help' && a === 'qms' ? pagesJs.includes('id="qms"')
+      : html[page] ? ids(html[page]).has(a)
+      : page === 'start' ? a === 'j-models' || data.start.journey.some((j) => 'j-' + j.id === a)
+      : data.guides[page] ? /^step-(\d+)$/.test(a) && +a.slice(5) >= 1 && +a.slice(5) <= data.guides[page].steps.length
+      : page === 'qc' ? data.qc.groups.some((g) => g.cards.some((c) => c.id === a))
+      : page === 'videos' ? data.site.videos.some((v) => 'v-' + v.id === a)
+      : false;
+    assert.ok(ok, `${e.url} opens a real section`);
+  }
+});
+
 test('the old hub\'s addresses still lead to the same page', () => {
   const html = readFileSync(join(ROOT, 'dist/404.html'), 'utf8');
   const pages = JSON.parse(/var pages = (\{[^;]*\});/.exec(html)[1]);
