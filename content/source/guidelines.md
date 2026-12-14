@@ -30,7 +30,7 @@ Each task has two phases. **Phase 1: carry on the multi-turn conversation.** The
 | **The three models** | You test **Model A: Agent Gemini**, **Model B: Muse** and **Model C: Dots** on every task. Run the same scenario as three separate conversations, with the same files, then rate each one and rank them. |
 | **Opening Agent Gemini** | There is no model picker. Open the Gemini app, open the sidebar, and select the entry named "Gemini" (tagged "New") at the top — the whole conversation happens in that one thread. Do not use any model you see in a picker, such as Flash (see "Opening Agent Gemini (Gemini, New)"). |
 | **Accounts and subscriptions** | Log in with the demo accounts shown in the Demo Account Login step: the main account first, the backup only if you cannot log in. Dots needs a paid ChatGPT plan, and Muse has a free plan with a paid upgrade. You pay for the subscriptions yourself (see "Accounts and subscriptions"). |
-| **Evidence** | For each model you submit a share link, a screen recording and a PDF of the conversation (trajectory PDF), plus any files the model generated. You also confirm an Evidence Check and upload the files you gave the models (sections 2 and 3). |
+| **Evidence** | For each model you submit the conversation link (Muse; N/A for Agent Gemini and Dots, which have no share option), a screen recording and a PDF of the conversation (trajectory PDF), plus any files the model generated. You also confirm an Evidence Check and upload the files you gave the models (sections 2 and 3). |
 | **Multi-turn conversation** | Send the Turn 1 prompt exactly as written, then follow the next steps, in the target language, until the user goal is met (section 2). |
 | **Attachments** | Where the scenario lists Required artifacts, you create the realistic local substitute file or screenshot yourself and give the same files to all 3 models (see "Task attachments"). |
 | **Local platform tasks** | Many Perform Action tasks involve local platforms (for example OpenTable, Realtor.ca, SkipTheDishes, VIA Rail, Woolworths, HotDoc, Menulog). Score whether the model really used the platform and finished the action (see "Local platform tasks"). |
@@ -48,7 +48,7 @@ Each task has two phases. **Phase 1: carry on the multi-turn conversation.** The
 | Topic | UK tasks |
 | --- | --- |
 | **Models** | Two: **Agent Gemini** and **Muse**. Rate each one, then compare them. |
-| **Evidence per model** | The conversation link and a screen recording that shows the model being selected and the full session. For Muse's link, use the shareable-copy method (see "Muse and Dots: getting a shareable link"). |
+| **Evidence per model** | The conversation link and a screen recording that shows the model being selected and the full session. For Muse's link, use the shareable-copy method. Agent Gemini and Dots have no share option: write N/A instead (see "Getting the Conversation Link"). |
 | **Rating per model** | Overall Satisfaction, Issues (if satisfaction is below 5), Detail of Issues, Turns Where Issues Occurred, Rubric rating (with the turns where each criterion passed or failed), Country Fit, and what was especially good and especially bad about country fit. |
 | **Rubric** | Every task has a predefined outcome rubric (3 criteria). Score it after the conversation is complete. |
 | **Comparison (SxS)** | Instead of a three-model ranking, give an **SxS Preference** — Agent Gemini is much better · Agent Gemini is somewhat better · About the same · Muse is somewhat better · Muse is much better — then write the **SxS Rationale**. |
@@ -121,9 +121,10 @@ The Demo Account Login step shows two accounts for this task only. Nobody else u
 
 Every task runs in the native mobile apps, on a phone with the task's operating system. For each model, on your phone:
 
-1. Turn on Do Not Disturb, then start a screen recording.
-2. Open the model's app, select the model, and run the whole conversation, following the next steps.
-3. Stop the recording. Then copy the share link and save the conversation as a PDF.
+1. Reset the agent first, from a browser on a PC (see [Resetting an agent](/troubleshooting/#-resetting-an-agent)). Do this before every run.
+2. Turn on Do Not Disturb, then start a screen recording.
+3. Open the model's app, select the model, and run the whole conversation, following the next steps.
+4. Stop the recording. Then get Muse's share link (Agent Gemini and Dots have no share option) and save the conversation as a PDF.
 
 ### Evidence rules
 
@@ -154,9 +155,11 @@ There is **no model selection** for Agent Gemini. Do not look for a model picker
 > [!TIP]
 > Want to see a whole task run on a phone? Watch the per-model walkthroughs for **Agent Gemini, Muse and Dots** (Android and iOS) on the [Onboarding page](/onboarding/#-per-model-walkthroughs-android-and-ios).
 
-### Muse and Dots: getting a shareable link
+### Getting the Conversation Link
 
-Muse has no share option for a chat. To get a shareable link, ask Muse to create a copy of the conversation that can be shared, then use the shareable link of that copy.
+Only Muse can give you a link, through a shareable copy of the chat. **Agent Gemini and Dots have no share option.**
+
+**Muse:** ask Muse to create a copy of the conversation that can be shared, then use the shareable link of that copy.
 
 1. Finish the whole conversation first, following the next steps until the user goal is met.
 2. Send one last message asking Muse to create a copy of the conversation that can be shared.
@@ -166,7 +169,7 @@ Muse has no share option for a chat. To get a shareable link, ask Muse to create
 > [!NOTE]
 > This last request is only for getting the link. Do not count it as a turn, and do not rate it. Your turn numbers refer to the real conversation only.
 
-If you still cannot get a link (Muse, or Dots with no Share option), write a short note in the Conversation Link field instead, for example "No share option in Muse" or "No share option in Dots", and make sure your screen recording shows the whole conversation. A bare "N/A" with no reason is not accepted. For the full walkthrough, see the [Troubleshooting](/troubleshooting/) page.
+**Agent Gemini and Dots:** write **N/A** in the Conversation Link field, and make sure your screen recording shows the whole conversation. If Muse won't give you a link, write "No share option in Muse" instead: for Muse, a bare "N/A" is not accepted. For the full walkthrough, including how to get the PDF, see the [Troubleshooting](/troubleshooting/) page.
 
 ### Task attachments
 
@@ -198,7 +201,7 @@ For these tasks, check what the model actually did. Score whether it used the pl
 - **Write in the target language:** write every follow-up prompt in the native language, as a user in your market would. Switch to English or another language only where a real user in your locale naturally would.
 - **Give the model a fair chance to recover:** if it misunderstands or makes an error, push back or clarify once or twice, as a real user would, and record that extra effort under Clarifications and check-ins (for example [Wasted turns / recovery derailment] or [Ignored correction / poor pivot handling]).
 - **Do not steer the chat around the rubric:** carry out the conversation naturally; you score the rubric afterwards.
-- **Save your evidence:** the screen recording, share link and PDF for all 3 models, plus any files they generate.
+- **Save your evidence:** the screen recording and PDF for all 3 models, Muse's share link, plus any files they generate.
 
 ## 3. The rating template
 
@@ -213,9 +216,9 @@ After the conversations, you submit your evidence and ratings in the task. First
 
 | Field in the task | What to enter |
 | --- | --- |
-| **Conversation Link** | Paste the share link to your completed conversation with that model, copied from the app's Share option. Open it in a private browser window first to check that it shows the whole conversation. For Muse and Dots with no Share option, see "Muse and Dots: getting a shareable link". |
+| **Conversation Link** | Muse: paste the link to the shareable copy of your completed conversation (see "Getting the Conversation Link"). Open it in a private browser window first to check that it shows the whole conversation. Agent Gemini and Dots have no share option: write N/A instead. |
 | **Screen Recording** | Upload the screen recording from your phone. It must show you opening the app, selecting the model, and every turn from your first prompt to the model's last reply. Record in one go if you can. If your phone split it, upload every part, named `screen_recording_a_part1`, `screen_recording_a_part2`… (use `b` for Muse and `c` for Dots). Turn on Do Not Disturb first. |
-| **Trajectory PDF** | Upload the full conversation as one PDF named `trajectory_a.pdf` (`trajectory_b.pdf` for Muse, `trajectory_c.pdf` for Dots): every prompt and every reply, in order, including any images or files shown in the chat. One way to make it: open the conversation's share link in your phone's browser, then Share → Print → Save as PDF. Do not send the model any more messages after the conversation ends. |
+| **Trajectory PDF** | Upload the full conversation as one PDF named `trajectory_a.pdf` (`trajectory_b.pdf` for Muse, `trajectory_c.pdf` for Dots): every prompt and every reply, in order, including any images or files shown in the chat. To make it, ask the agent for the full conversation as a PDF at the end of the task (the prompt is on the [Troubleshooting](/troubleshooting/) page). For Muse you can also open its share link in your phone's browser, then Share → Print → Save as PDF. Apart from that request, do not send the model any more messages after the conversation ends. |
 | **Overall Satisfaction** | Select 1 option from the 5-point scale (section 4). If you select Very satisfied (5), the issue fields are hidden because there are no issues to report. |
 | **Issue #1 (Biggest Impact), Issue #2, Issue #3** | Select 1 to 3 different L2 sub-dimensions from the taxonomy, ordered from biggest impact (#1) to smallest (#3). Issue #2 and #3 must differ from the ones before. Select (none) if there are fewer issues (sections 5 and 6). |
 | **Detail of Issues** | One structured line per issue, with its exact [L3 Loss Tag] and what went wrong (section 8). |
@@ -723,9 +726,12 @@ Name the placement of all three models (Model A, Model B, Model C), the decisive
 
 First the copy-paste template for every field in the task, each with a real example. Then the five rated examples in full.
 
+> [!NOTE]
+> **Agent Gemini has no share option.** Where an example below shows a Gemini share link in the Conversation Link field, write N/A instead.
+
 | Field | Template | Example |
 | --- | --- | --- |
-| **Conversation Link** | Share link to the full conversation | gemini.google.com/share/c_db8aada7b125 (Example 3) |
+| **Conversation Link** | Muse: the link to its shareable copy. Agent Gemini and Dots: N/A | N/A (Agent Gemini) |
 | **Screen Recording** | The model being selected and the whole session | screen_recording_a_part1, screen_recording_a_part2 (if split) |
 | **Trajectory PDF** | One PDF of the full conversation | trajectory_a.pdf (b for Muse, c for Dots) |
 | **Overall Satisfaction** | One option from the 5-point scale | Neither satisfied nor dissatisfied (3) (Example 3) |
@@ -895,7 +901,7 @@ Predefined rubric:
 
 | Field | Entry |
 | --- | --- |
-| Conversation Link | Agent Gemini share link (+ screen recording, trajectory_a.pdf) |
+| Conversation Link | N/A (+ screen recording, trajectory_a.pdf) |
 | Overall Satisfaction | Neither satisfied nor dissatisfied (3) |
 | Issue #1 | Informativeness |
 | Issue #2 | Factuality & Grounding |
@@ -931,7 +937,7 @@ Predefined rubric:
 
 | Field | Entry |
 | --- | --- |
-| Conversation Link | Dots conversation link (+ screen recording, trajectory_c.pdf) |
+| Conversation Link | N/A (+ screen recording, trajectory_c.pdf) |
 | Overall Satisfaction | Somewhat satisfied (4) |
 | Issue #1 | Informativeness |
 | Issue #2 | (none) |
@@ -967,8 +973,8 @@ Predefined rubric:
 | Which do I fill in first? | For each model, in its own step: the evidence, Overall Satisfaction, Issues, Detail of Issues, Turns and Country Fit. Then the Rubric Rating for all three. Then re-check any 5. Then the ranking. |
 | Which device and app do I use? | The native mobile app of each model, on a phone with the task's operating system. Turn on Do Not Disturb, start a screen recording, and show the model being selected. For Agent Gemini, there is no model picker: open the sidebar and select Gemini (New). |
 | I cannot log in with the main demo account. | Use the backup account. Do not change either account's password or settings. |
-| Muse (or Dots) has no way to share the conversation. | For Muse, ask it to create a copy of the conversation that can be shared, check the copy shows every turn, and paste that link. If you still have no link, write a short note such as "No share option in Muse" and make sure your recording shows the whole conversation. A bare N/A is not accepted. Don't count the request as a turn. |
-| How do I make the PDF? | Open the conversation's share link in your phone's browser, then Share → Print → Save as PDF. Name it trajectory_a.pdf (b for Muse, c for Dots). Do not send the model more messages after the conversation ends. |
+| Muse, Agent Gemini or Dots has no way to share the conversation. | Agent Gemini and Dots have no share option: write N/A in the Conversation Link field. For Muse, ask it to create a copy of the conversation that can be shared, check the copy shows every turn, and paste that link; if you still have no link, write "No share option in Muse" (for Muse, a bare N/A is not accepted). Either way, make sure your recording shows the whole conversation. Don't count the request as a turn. |
+| How do I make the PDF? | Ask the agent for the full conversation as a PDF at the end of the task (the prompt is on the [Troubleshooting](/troubleshooting/) page). For Muse you can also open its share link in your phone's browser, then Share → Print → Save as PDF. Name it trajectory_a.pdf (b for Muse, c for Dots). Apart from that request, send the model no more messages after the conversation ends. |
 | My screen recording split into parts. | Upload every part, named screen_recording_a_part1, screen_recording_a_part2… (b for Muse, c for Dots). |
 | Where do I upload what the model generated? | In the Rate Model step, answer Yes to "Did the model generate any files?" and upload them, named model_a_turn1_file1, model_a_turn2_file1… (model_a_turn#_file#). |
 | Required artifacts is filled but I have no file. | Create a realistic substitute file or screenshot yourself, in the target market's context and with no real personal data. Give the same one to all 3 models, and upload it in the Attachments step. |
@@ -997,18 +1003,24 @@ Before you submit the task, verify these quick checks:
 
 - [ ] **Locale and phone:** the task is for your locale and your phone's operating system, and you ran every conversation in the native apps on that phone.
 - [ ] **Accounts:** you logged in with the main demo account (the backup only if you could not). Agent Gemini was opened via the sidebar's Gemini (New) entry (no model picker).
-- [ ] **Evidence for each model:** the screen recording shows the model being selected and the whole session (with Do Not Disturb on), the share link shows the whole conversation (or you wrote a note such as "No share option in Muse"), and the PDF is named trajectory_a.pdf, trajectory_b.pdf or trajectory_c.pdf. You sent no messages after the conversations ended.
+- [ ] **Nothing of yours above Turn 1:** you reset each agent before the run, and Turn 1 is your first message in every chat. You finished each app's onboarding first, and for Agent Gemini you scrolled to the top of its thread on camera.
+- [ ] **Turn 1 exactly as given:** pasted word for word and sent once, without the "English reference (do not send)" line.
+- [ ] **Evidence for each model:** the screen recording starts on the home screen, shows the model being selected and the conversation happening until the last reply has finished (with Do Not Disturb on), Muse's share link shows the whole conversation (for Agent Gemini and Dots you wrote N/A; if Muse gave no link, "No share option in Muse"), and the PDF is named trajectory_a.pdf, trajectory_b.pdf or trajectory_c.pdf. Apart from asking for Muse's copy or the PDF, you sent no messages after the conversations ended.
+- [ ] **Only your own evidence:** every recording, PDF, screenshot and file comes from your conversation in this attempt. On a task that came from someone else, everything they uploaded is removed.
 - [ ] **Evidence Check and Attachments:** you confirmed the evidence check, and you uploaded every file you gave the models. All 3 models got the same files, with no real personal data.
 - [ ] **Did you complete the multi-turn journey?** Each conversation follows the next steps until the user goal was met, not just Turn 1.
+- [ ] **Did you answer the model?** Each turn after a question answers it (made-up details are fine). When the model asked for Google Drive, Sheets or Calendar, you connected the task account (or said in a turn that you couldn't and asked for the result as a file). You reacted to every refusal before moving on.
+- [ ] **Locale spelling in your turns:** every turn uses the task's locale spelling (UK, Canada, Australia: "colour", "labour", "defence"), even where you reused the task card's wording.
 - [ ] **Does your issue count match your satisfaction score?** If Very satisfied (5), the issue fields are hidden. If your score is 4 or lower, Issues #1–#3 hold 1 to 3 different L2 sub-dimensions in strict order of impact (#1 = biggest driver), with (none) for any unused slot.
 - [ ] **Does every line in Detail of Issues start with #1: [L3 Loss Tag] - …?** The numbering matches Issues #1–#3, each tag is an exact bracketed tag that belongs to the L2 chosen for that issue number, and a critical failure is the #1 line.
 - [ ] **Are turn numbers listed for every issue in Turns Where Issues Occurred?** Every #1, #2, #3 line in Detail of Issues has a matching line with turn numbers, and only turns where it really happened.
 - [ ] **Did you rate Country Fit and format both country-fit text fields as [Category]: Comment (or N/A)?** If 1. Fully tailored, the bad field is N/A. If 3. Not tailored, the good field is N/A and the bad field holds at least one [Category]: Comment. If you logged Language & locale fit, Country Fit is 2 or 3 and the bad field is not N/A.
-- [ ] **Generated files:** if the model created files, you answered Yes and uploaded them named model_a_turn#_file# (b for Muse, c for Dots).
+- [ ] **Generated files:** if the model created files, you answered Yes and uploaded every file card it showed, one upload each, named model_a_turn#_file# (b for Muse, c for Dots). Earlier versions, canvases and text attachments count too.
 - [ ] **Local platform tasks:** you checked whether each model really used the platform, applied the constraints, and pre-filled the booking or form or gave a working deep link.
 - [ ] **Rubric Rating:** you scored every criterion for all three models on the final state, checked the actual result (not just what the model claimed), listed the turns in every justification, and added a [FLAG: …] only if a criterion itself is broken.
 - [ ] **Re-check of Overall Satisfaction:** after the rubric, no model has a 5 with an unflagged No. Critical failures are 3 or lower. Recurring localization errors are 4 or lower.
 - [ ] **Ranking:** it follows satisfaction, Tie-breaker used and Rubric guardrail are selected, and the justification names all three models and the turns and explains both boundaries.
+- [ ] **Resubmitting?** You fixed every point the feedback lists.
 
 > [!TIP]
 > **Any doubts?**

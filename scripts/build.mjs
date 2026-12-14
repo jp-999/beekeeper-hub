@@ -1,0 +1,275 @@
+// Builds the Beekeeper Hub into one HTML page, in three versions:
+//   dist/index.html                 the website (GitHub Pages): media files beside it in dist/media
+//   dist/beekeeper-hub.html         one file to send around: pictures inside it, videos play from the web
+//   dist/claude/                    the Claude artifact: index.html plus its own media files, videos included
+//                                   (artifacts can't play videos from other sites). Run scripts/media.sh first
+//                                   to make the smaller video copies it carries.
+// Content lives in content/: site.json (links, QMs, videos), guides/*.mjs (the start journey and the
+// step-by-step guides), source/*.md (pages and the full guidelines), task-simulation.json, qc-guide.json.
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, statSync, rmSync, cpSync } from 'node:fs';
+import { dirname, join, extname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { Marked } from 'marked';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+/* Where the media/ videos are also published, for the one-file version. */
+/* Where the one-file version streams the hub's own videos from: the live hub. */
+const MEDIA_BASE = 'https://jp-999.github.io/beekeeper-hub/';
+const warnings = [];
+
+/* ---------- content ---------- */
+const site = JSON.parse(read('content/site.json'));
+const sim = JSON.parse(read('content/task-simulation.json'));
+const qc = JSON.parse(read('content/qc-guide.json'));
+const GUIDE_IDS = ['role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'hive-tool'];
+const load = async (id) => (await import(pathToFileURL(join(ROOT, 'content/guides', id + '.mjs')).href)).default;
+const guides = {};
+for (const id of GUIDE_IDS) guides[id] = await load(id);
+const start = await load('start');
+
+/* Old hub addresses, as used in the Markdown, and the page each one is now. */
+const PATHS = {
+  '/': 'home', '/start/': 'start', '/onboarding/': 'videos', '/updates/': 'updates', '/guidelines/': 'guidelines',
+  '/taxonomy/': 'tags', '/task-simulation/': 'task', '/examples/': 'examples', '/easy-fixes/': 'g13',
+  '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help'
+};
+
+export const slug = (s) => String(s).toLowerCase()
+  .replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ')
+  .replace(/[‘’'’]/g, '').replace(/[^\p{L}\p{N}\s-]/gu, ' ')
+  .trim().replace(/[\s-]+/g, '-').replace(/^-+|-+$/g, '');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+
+/* ---------- Markdown ---------- */
+function linkTo(href, page) {
+  const m = /^section:(\d+)(?:#(.+))?$/.exec(href);
+  if (m) return { route: 'g' + m[1] + (m[2] ? '-' + slug(m[2]) : '') };
+  const c = /^config:(\w+)$/.exec(href);
+  if (c) {
+    const l = site.links[c[1]];
+    if (!l) { warnings.push(`${page}: unknown link config:${c[1]}`); return { missing: true }; }
+    return l.url ? { url: l.url } : { missing: true };
+  }
+  const p = /^(\/[\w-]*\/?)(?:#(.*))?$/.exec(href);
+  if (p) {
+    const path = p[1].endsWith('/') ? p[1] : p[1] + '/';
+    if (PATHS[path]) return { route: PATHS[path], anchor: p[2] && PATHS[path] !== 'videos' ? slug(p[2]) : '' };
+    warnings.push(`${page}: unknown hub path ${href}`);
+    return { missing: true };
+  }
+  if (href.startsWith('#')) return { route: page, anchor: slug(href.slice(1)) };
+  return { url: href };
+}
+
+function renderMd(src, page) {
+  const md = new Marked({ gfm: true });
+  md.use({
+    renderer: {
+      heading({ tokens, depth }) {
+        const inner = this.parser.parseInline(tokens);
+        return `<h${depth} id="${slug(inner)}">${inner}</h${depth}>\n`;
+      },
+      link({ href, title, tokens }) {
+        const inner = this.parser.parseInline(tokens);
+        const t = linkTo(href, page);
+        if (t.missing) return `<span class="soon" title="Link not published yet">${inner}</span>`;
+        if (t.route) return `<a href="#${t.route}"${t.anchor ? ` data-anchor="${esc(t.anchor)}"` : ''}>${inner}</a>`;
+        return `<a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer"${title ? ` title="${esc(title)}"` : ''}>${inner}</a>`;
+      },
+      image({ href, text: alt }) {
+        return `<img src="${esc(href)}" alt="${esc(alt)}" loading="lazy">`;
+      },
+      table(token) {
+        const head = token.header.map((c) => `<th>${this.parser.parseInline(c.tokens)}</th>`).join('');
+        const body = token.rows.map((r) => `<tr>${r.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join('')}</tr>`).join('\n');
+        return `<div class="tbl"><table class="${token.header.length <= 4 ? 'stack' : ''}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>\n`;
+      }
+    }
+  });
+  let html = md.parse(src.replace(/<!--[\s\S]*?-->/g, ''));
+  /* GitHub callouts: > [!NOTE] … */
+  html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(?:<br>)?\s*([\s\S]*?)<\/blockquote>/g, (m, kind, body) => {
+    const k = { NOTE: 'note', TIP: 'tip', IMPORTANT: 'important', WARNING: 'warn', CAUTION: 'caution' }[kind];
+    return `<div class="callout ${k}"><p>${body.trim()}</div>`;
+  });
+  /* Videos become slots the page fills in with its player. */
+  html = html.replace(/<video[\s\S]*?<source src="([^"]+)"[\s\S]*?<\/video>/g, (m, src) => `<div class="vslot" data-src="${esc(src)}"></div>`);
+  /* Task lists become checklists people can tick. */
+  let n = 0;
+  html = html.replace(/<li><input (?:checked="" )?disabled="" type="checkbox">\s*/g, () => `<li class="chk"><input type="checkbox" data-chk="${page}:${n++}">`);
+  /* A checklist line: its bold lead-in in one column and the rest beside it, so every line lines up. */
+  html = html.replace(/(<li class="chk"><input [^>]*>)\s*(<strong>[\s\S]*?<\/strong>)?([\s\S]*?)(<\/li>)/g, (m, box, label, rest, end) =>
+    label ? `${box}<span class="chk-l">${label}</span><span class="chk-t">${rest.trim()}</span>${end}` : `${box}<span class="chk-t wide">${rest.trim()}</span>${end}`);
+  return html;
+}
+
+/* The guidelines, split into their 14 sections. */
+const gl = read('content/source/guidelines.md').replace(/<!--[\s\S]*?-->/g, '');
+const parts = gl.split(/^## (?=\d+\. )/m);
+const guidelines = parts.slice(1).map((chunk) => {
+  const nl = chunk.indexOf('\n');
+  const title = chunk.slice(0, nl).trim();
+  const n = +/^(\d+)\./.exec(title)[1];
+  const body = chunk.slice(nl + 1);
+  const html = renderMd(body, 'g' + n);
+  const subs = [...body.matchAll(/^### (.+)$/gm)].map((x) => ({ title: x[1].replace(/\*\*/g, '').trim(), slug: slug(x[1].replace(/\*\*/g, '')) }));
+  return { n, title: title.replace(/^\d+\.\s*/, ''), html, subs };
+});
+if (guidelines.length !== 14) warnings.push(`expected 14 guideline sections, found ${guidelines.length}`);
+const intro = renderMd(parts[0].replace(/^# .*$/m, ''), 'guidelines');
+
+/* Updates: one entry per "## date · title". */
+const updates = read('content/source/updates.md').replace(/<!--[\s\S]*?-->/g, '').split(/^## /m).slice(1).map((chunk) => {
+  const nl = chunk.indexOf('\n');
+  const head = chunk.slice(0, nl).trim();
+  const [date, ...rest] = head.split(' · ');
+  return { date: date.trim(), title: rest.join(' · ').trim(), html: renderMd(chunk.slice(nl + 1), 'updates') };
+});
+
+const md = {
+  commonErrors: renderMd(read('content/source/common-errors.md'), 'common-errors'),
+  troubleshooting: renderMd(read('content/source/troubleshooting.md'), 'troubleshooting'),
+  help: renderMd(read('content/source/help.md'), 'help')
+};
+
+/* Each QC check gets an id, for links into the QC page. */
+for (const g of qc.groups) for (const c of g.cards) c.id = 'qc-' + slug(c.name);
+
+/* ---------- search ---------- */
+const search = [];
+const add = (route, title, body, extra) => search.push(Object.assign({ r: route, t: title, x: text(body || '').slice(0, 600) }, extra || {}));
+add('start', start.title, start.summary + ' ' + start.journey.map((s) => s.title + '. ' + s.text).join(' '), { p: 'Start' });
+for (const s of start.journey) add('start', s.title, [s.text, s.warn || ''].join(' '), { p: 'Start now', a: 'j-' + s.id });
+for (const m of start.models) add('start', m.name + ': what you need', [m.app, m.need, ...m.facts].join('. '), { p: 'Start now', a: 'j-models' });
+for (const g of Object.values(guides)) {
+  add(g.id, g.title, g.summary + ' ' + (g.inShort || []).join(' '));
+  (g.steps || []).forEach((s, i) => add(g.id, s.title, [s.text, ...(s.do || []), ...(s.dont || [])].join(' '), { s: i, p: g.title }));
+}
+for (const g of guidelines) {
+  const pieces = g.html.split(/(?=<h3 id=")/);
+  add('g' + g.n, `${g.n}. ${g.title}`, pieces[0], { p: 'Guidelines' });
+  for (const piece of pieces.slice(1)) {
+    const id = /^<h3 id="([^"]+)">([\s\S]*?)<\/h3>/.exec(piece);
+    if (id) add('g' + g.n, text(id[2]), piece.replace(/^<h3[\s\S]*?<\/h3>/, ''), { a: id[1], p: `Guidelines · ${g.n}. ${g.title}` });
+  }
+}
+for (const [route, html, label] of [['common-errors', md.commonErrors, 'Common errors'], ['troubleshooting', md.troubleshooting, 'Troubleshooting'], ['help', md.help, 'Get help']]) {
+  for (const piece of html.split(/(?=<h2 id=")/)) {
+    const id = /^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/.exec(piece);
+    if (id) add(route, text(id[2]), piece.replace(/^<h2[\s\S]*?<\/h2>/, ''), { a: id[1], p: label });
+  }
+}
+for (const u of updates) add('updates', u.title, u.html, { p: 'What’s new · ' + u.date });
+for (const v of site.videos) add('videos', v.title, v.note, { p: 'Videos', a: 'v-' + v.id });
+for (const q of site.qms) add('help', q.name, `${q.role} ${q.hours} ${q.contact}`, { p: 'QMs', a: 'qms' });
+for (const g of qc.groups) for (const c of g.cards) add('qc', c.name, c.bodyHtml + ' ' + c.options.map((o) => o.tag + ' ' + o.html).join(' '), { p: 'How QC reviews · ' + g.title, a: c.id });
+add('feedback', 'Send feedback', 'Something unclear, wrong or missing in the hub? Suggest a change, an idea or a fix.', { p: 'Help' });
+for (const [k, tr] of Object.entries(sim.tracks)) tr.steps.forEach((s) => add('task', s.name, [s.see, s.do, ...(s.notes || [])].join(' '), { p: k === 'uk' ? 'Task, step by step · UK' : 'Task, step by step · Canada & Australia' }));
+
+/* ---------- assemble ---------- */
+const data = { site, start, guides, guidelines, intro, updates, md, sim, qc, search, built: site.updated };
+
+const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
+const IMG = /media\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg)/g;
+function inlineImages(json) {
+  return json.replace(IMG, (p) => {
+    if (!existsSync(join(ROOT, p))) { warnings.push(`missing image ${p}`); return p; }
+    return `data:${mime[extname(p)]};base64,${readFileSync(join(ROOT, p)).toString('base64')}`;
+  });
+}
+/* Each video's address in a version. Content also names some videos by other addresses
+   (the task simulation, the Markdown): those are rewritten to the same file. */
+function videoUrl(v, variant) {
+  if (variant === 'artifact') return v.claude || v.src;
+  if (variant === 'file') return v.file || (/^https?:/.test(v.src) ? v.src : MEDIA_BASE + v.src);
+  return v.src;
+}
+function videosFor(json, variant) {
+  const map = new Map();
+  for (const v of site.videos) {
+    const to = JSON.stringify(videoUrl(v, variant)).slice(1, -1);
+    for (const from of [v.src, v.file, ...(v.aliases || [])]) {
+      const f = from && JSON.stringify(from).slice(1, -1);
+      if (f && f !== to) map.set(f, to);
+    }
+  }
+  if (!map.size) return json;
+  /* One pass, longest address first: an address is never changed inside a longer one, nor inside
+     an address this pass has just put in (a video's new address can hold its old one). */
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp([...map.keys()].sort((a, b) => b.length - a.length).map(esc).join('|'), 'g');
+  return json.replace(re, (m) => map.get(m));
+}
+
+const tpl = read('src/index.html');
+const css = read('src/styles.css');
+const js = ['src/core.js', 'src/art.js', 'src/components.js', 'src/pages.js', 'src/main.js'].map(read).join('\n');
+const build = (variant) => {
+  /* The page needs each video's address in this version only: drop the other versions' fields. */
+  const videos = site.videos.map(({ file, claude, aliases, ...v }) => v);
+  let json = videosFor(JSON.stringify({ ...data, site: { ...site, videos } }), variant);
+  if (variant === 'file') json = inlineImages(json);
+  json = json.replace(/</g, '\\u003c');
+  return tpl
+    .replace('/*CSS*/', () => css)
+    .replace('/*DATA*/', () => json)
+    .replace('/*JS*/', () => js)
+    .replace('%VARIANT%', variant)
+    .replace(/%UPDATED%/g, site.updated);
+};
+
+mkdirSync(join(ROOT, 'dist'), { recursive: true });
+writeFileSync(join(ROOT, 'dist/index.html'), build('web'));
+cpSync(join(ROOT, 'media'), join(ROOT, 'dist/media'), { recursive: true });
+writeFileSync(join(ROOT, 'dist/beekeeper-hub.html'), build('file'));
+/* GitHub Pages shows 404.html for any address that isn't a file. The old hub had its pages at
+   addresses such as /beekeeper-hub/troubleshooting/: send those to the same page here. */
+const oldPages = Object.fromEntries(Object.entries(PATHS).map(([p, r]) => [p.replace(/\//g, ''), r]).filter(([p]) => p));
+writeFileSync(join(ROOT, 'dist/404.html'), `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Beekeeper Hub</title>
+<script>
+(function () {
+  var pages = ${JSON.stringify(oldPages)};
+  var parts = location.pathname.split('/').filter(Boolean);
+  var base = /\\.github\\.io$/.test(location.hostname) && parts.length ? '/' + parts.shift() + '/' : '/';
+  var page = pages[parts[0]];
+  location.replace(base + (page && page !== 'home' ? '#' + page : ''));
+})();
+</script></head>
+<body><p>Opening the Beekeeper Hub…</p></body></html>
+`);
+
+/* The Claude version: the page and every file it uses, under dist/claude/. */
+const claudeDir = join(ROOT, 'dist/claude');
+rmSync(claudeDir, { recursive: true, force: true });
+mkdirSync(claudeDir, { recursive: true });
+const claudeHtml = build('artifact');
+writeFileSync(join(claudeDir, 'index.html'), claudeHtml);
+const used = [...new Set(claudeHtml.match(/media\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg|mp4)/gi) || [])];
+const claudeFiles = ['index.html'];
+/* The smaller video copies are made on a computer with ffmpeg (scripts/media.sh), not on GitHub:
+   without them dist/claude/ is incomplete, which is a note, not a broken hub. */
+const claudeMissing = [];
+for (const p of used) {
+  const from = /^media\/v\//.test(p) ? join(ROOT, 'dist', 'media-claude', p.slice('media/v/'.length)) : join(ROOT, p);
+  if (!existsSync(from)) {
+    if (/^media\/v\//.test(p)) claudeMissing.push(p); else warnings.push(`the Claude version needs ${p}`);
+    continue;
+  }
+  mkdirSync(dirname(join(claudeDir, p)), { recursive: true });
+  copyFileSync(from, join(claudeDir, p));
+  claudeFiles.push(p);
+}
+writeFileSync(join(claudeDir, 'files.json'), JSON.stringify(claudeFiles, null, 1));
+
+/* Every picture and video file the website uses must exist. */
+for (const p of new Set(JSON.stringify(data).match(/media\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg|mp4)/gi) || [])) if (!/^media\/v\//.test(p) && !existsSync(join(ROOT, p))) warnings.push(`missing file ${p}`);
+
+const size = (f) => (statSync(join(ROOT, 'dist', f)).size / 1024).toFixed(0) + ' KB';
+const mb = claudeFiles.reduce((n, f) => n + statSync(join(claudeDir, f)).size, 0) / 1048576;
+console.log(`wrote dist/index.html (${size('index.html')}), dist/beekeeper-hub.html (${size('beekeeper-hub.html')}), dist/claude/ (${claudeFiles.length} files, ${mb.toFixed(0)} MB)`);
+if (claudeMissing.length) console.log(`\nNOTE: dist/claude/ has no copy of ${claudeMissing.length} video(s) yet: run scripts/media.sh, then build again.`);
+if (warnings.length) { console.log('\nWARNINGS:\n- ' + [...new Set(warnings)].join('\n- ')); }
+export { data, warnings, claudeMissing, MEDIA_BASE };

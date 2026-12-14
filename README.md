@@ -1,116 +1,70 @@
 # Beekeeper Hub
 
-The contributor hub for the Beekeeper project, Canada and Australia mobile batch. It is built like the [Beehive CBs Hub](https://github.com/jp-999/beehive-cbs-hub): a top navigation (Start, Task, Quality, Help), a home page with the hub's sections, and page text in Markdown that a static site is built from.
+Everything a Beekeeper contributor needs, **one step at a time**: set up, run and record the task, rate it, check it, and get help. It's built for people who skim: pictures and videos first, short words after. Newcomers start with **Start now**, six steps from zero to the first task. Every page opens with an "In short" box, the hard parts are step-by-step guides with pictures, and a few questions lead to the answer to select.
 
-| Page | What it shows |
-| --- | --- |
-| Home | The welcome hero (three hives, one per agent, with bees), the latest update and the hub sections |
-| Start here | What to read and set up before the first task, then the first task step by step |
-| Updates | Project news, newest first |
-| Task guide | All 14 sections of the guidelines on one page, with "Page contents" on the left |
-| Issue taxonomy | Section 6 on its own, with a filter. Tap a tag to copy it |
-| Rated examples | Section 12: the column templates and the 5 rated examples |
-| Easy fixes | Section 13 |
-| Pre-submission checklist | Section 14, as a checklist contributors can tick |
-| Help & contacts | Where to ask, the QMs, and what to put in a message |
+> The hub restates the Beekeeper guidelines, which are not public. The official guidelines in the task are the source of truth.
 
-Search works on every page (press `/` or Ctrl K).
+## Open it
 
-> **The guidelines are confidential.** Keep this repository private, and share the site only with people who are allowed to see the guidelines. The site also asks search engines not to index it.
+- **Online:** https://jp-999.github.io/beekeeper-hub/ (published from the team's repository, jp-999/beekeeper-hub). Addresses from the old hub, such as /troubleshooting/, still open the same page.
+- **As one file:** `dist/beekeeper-hub.html` holds the whole hub, pictures included. Open it in any browser. Videos play in the page and stream from the live hub, so they need a connection.
+- **In Claude:** `dist/claude/` is the hub as a Claude artifact: the page plus its own copies of every picture and video (artifacts can't load files from other sites). Publish the whole folder; `dist/claude/files.json` lists its files.
 
-## For QMs: updating the hub
+## What's in it
 
-Everything you edit is plain text. On GitHub, open the file, click the pencil icon, make the change and commit to `main`. The site rebuilds by itself in about two minutes, and goes live if GitHub Pages is turned on (see below). If a build fails, the **Actions** tab names the file with the problem.
+Five categories. On a computer they're in the left rail; on a phone they're the tabs at the bottom, with each category's pages as chips at the top.
+
+| Category | Pages |
+|---|---|
+| **Start** | Home (an animated picture of a task, how a task works in five steps, the videos to watch first, what you get here) · Start now (six steps from zero to your first task, each with a picture or a video, a Done tick and a ready checklist) · Videos (every walkthrough, playing right in the page, by model and phone) · What's new |
+| **Task** | The task, step by step (pick Canada, Australia or the UK and walk every screen in order) · Play the user (one made-up conversation built up turn by turn: what the task gives you, steering the model back when it drifts, closing naturally, with the hard rules in red) · Record the conversation (what to record, and what waits until you stop) |
+| **Rate** | Satisfaction & issues · Rubric · Country fit · Ranking & SxS · Tag finder |
+| **Check** | Hive Tool, step by step · Common errors (one row per error, to tick before your next attempt) · Before you submit (checklist) · Rated examples · How QC reviews (pick a score to see only what earns it, or list every outcome by score, worst or best first, with a search) |
+| **Help** | Get help (War Room, office hours, QMs and their hours, threads on OC, which one to use) · Troubleshooting · Full guidelines (all 14 sections) · Send feedback (writes the message for the CB and opens the place to post it) |
+
+The **guides** (Record, Satisfaction, Rubric, Country fit, Ranking, Hive Tool) show one step at a time, or all of them. Each step has a short explanation, *Do* and *Don't*, a picture, video or annotated example, and a link to the full rule. Rubric, Country fit and Satisfaction start with a **decision helper**: answer two or three questions and it tells you what to select and what to write.
+
+The switch at the top right turns the hub light or dark and remembers the choice; until then it follows the device. Steps slide in, pictures build up piece by piece, and a bee rides each progress bar, flies along the Play the user road and waits on your next Start now step. All of it stops when the device asks for less motion, and none of it prints.
+
+Search (press `/`) covers every page, guide step, guideline section, video and QM. Ticked checklists, guide positions and your phone type are remembered in the browser only.
+
+## Changing the content
 
 | To change… | Edit |
-| --- | --- |
-| The guidelines (any section) | `content/source/guidelines.md` |
-| Project news, newest first (the home page shows the newest one) | `content/source/updates.md` |
-| The "Start here" page | `content/source/start.md` |
-| The text of the "Help & contacts" page | `content/source/help.md` |
-| Links: war room, community, threads hub, launch thread, reimbursement form, guidelines | `site.config.ts` → `links` |
-| QM contact cards | `site.config.ts` → `qms` |
-| The "Updated" date in the footer | `site.config.ts` → `updated` |
-| Home page text, menu labels, card titles and descriptions, page intros | `messages/en.json` |
-| The top menus, the home page cards, and which sections get their own page | `lib/sections.ts` |
+|---|---|
+| Links: War Room, OC threads, the official guidelines, Hive Tool, the survey | `content/site.json` → `links`. A link with `"url": null` shows as "not published yet", never as a broken link. |
+| Feedback | `content/site.json` → `links.feedbackForm`: a form for hub feedback. While it is `null`, Send feedback points to the Beekeeper channel. |
+| Office hours | `content/site.json` → `officeHours.sessions`: `{ "title": "…", "when": "Mon and Thu, 3 PM UTC", "url": "https://…" }`. While the list is empty, the page points to the OC threads. |
+| QMs and their hours | `content/site.json` → `qms`: `name`, `contact` (OC handle) and `url`, `days`, `hours` (as posted, shown as is), and for working out the reader's own time and who is online now, `tz` (`America/Los_Angeles` for PST), `from` and `to` (24-hour, `19:00` to `02:00` runs past midnight). Leave `from`/`to` out while the hours aren't posted. `qmsAsOf`: the date the list was last checked. |
+| Videos | `content/site.json` → `videos`. `group` is "Start here", "Per model" (with `model` and `os`) or "Short clips". `poster` is the picture shown before it plays (`media/posters/`), `claude` the copy the Claude version carries (`media/v/…`, made by `scripts/media.sh`), and `file` what the one-file version streams when it isn't `src`. Every video plays in the page in all three versions. |
+| Play the user | `content/guides/role.mjs`: the story is written once (`story`: its beats, the goal and the skip arrow), and each step shows it at a later `stage`, with an optional `rule` in red. The `storymap` visual in `src/components.js` draws it, left to right on a computer and top to bottom on a phone. |
+| Start now | `content/guides/start.mjs`: the journey (each step: `title`, `text`, an optional `video`, `visual`, `warn` and `links`), the three models, and the ready checklist |
+| The step-by-step guides and decision helpers | `content/guides/*.mjs`, one file per guide. Each step: `title`, `text`, `do`, `dont`, an optional `visual` (a picture, a video, an annotated example, or a drawn phone screen: `{ "kind": "phone", "variant": "record" }`) and `more` (the full rule). |
+| The guidelines, Common errors, Troubleshooting, Help, What's new | `content/source/*.md`, copied from the team's Beekeeper hub. `[text](section:2#evidence-rules)` links to a guidelines section, `[text](config:warRoom)` to a link in `site.json`, `- [ ]` makes a checklist line. |
+| (for reference) | `content/source/start.md` and `onboarding.md` are the team's original onboarding pages, which the Start now journey was written from. The build doesn't use them. |
+| The task walkthrough and the QC guide | `content/task-simulation.json`, `content/qc-guide.json` |
+| Pictures | `media/`. Use PNG, JPEG or WebP. |
 
-### Links that aren't published yet
+Then run `npm run build` and `npm test`. The test fails on any link to a page, section or sub-section that doesn't exist, any missing picture, poster or video, a Claude version that would load anything from another site, and any decision helper that doesn't reach an answer.
 
-The war room, community, threads hub, launch thread and reimbursement form links weren't in the sources the hub was built from. In `site.config.ts` they are placeholders, so the hub shows their names with a "not published yet" badge and never a broken link. When you have a link, change its entry from
-
-```ts
-warRoom: { status: 'placeholder', note: 'War room' },
-```
-
-to
-
-```ts
-warRoom: { status: 'ready', value: 'https://…' },
-```
-
-and it becomes a working link everywhere it is used. QM cards appear on the Help page as soon as `qms` has entries (there is an example line in the file).
-
-### Writing the Markdown
-
-- **Sections.** In `guidelines.md`, every `## N. Title` heading is one section: one card in the Task guide. Keep the number, because links use it. A `###` heading inside a section is a sub-section and shows under "Page contents".
-- **Tables.** Use normal Markdown tables. Write `<br>` for a line break inside a cell. A cell that holds only a tag, such as `[Context bleed]`, becomes a button that copies the tag. Known tags inside sentences are highlighted.
-- **Callout boxes.** Start a quote with a type: `NOTE` (blue), `TIP` (green), `IMPORTANT` (honey), `WARNING` (amber) or `CAUTION` (red). A bold first line becomes the box title.
-
-  ```md
-  > [!WARNING]
-  > **Rule: flagging never changes your score.**
-  > Still mark Yes or No strictly as written, then append the flag.
-  ```
-
-- **Checklists.** Lines that start with `- [ ]` become a checklist that contributors can tick. Their ticks are saved in their browser.
-- **Links.**
-  - `[text](section:6)` links to section 6 (its own page if it has one, otherwise its card in the Task guide).
-  - `[text](section:1#accounts-and-subscriptions)` links to a heading in the Task guide. The part after `#` is the heading in lower case with dashes.
-  - `[text](config:warRoom)` uses a link from `site.config.ts`.
-  - `[text](/start/)` links to a hub page.
-  - Full `https://` links open in a new tab.
-  - "section 4", and quoted sub-section titles such as "Task attachments", become links by themselves.
-- **Code blocks** (between three backticks) are shown as templates with a Copy button.
-- **Updates.** Start each one with `## 4 Dec 2026 · Title`, newest first.
-- **Images.** Put the file in `public/media/` and write `![What it shows](media/file.png)`.
-- **Notes to other editors.** Anything inside `<!-- … -->` is never shown on the site.
-
-## Publishing with GitHub Pages
-
-> **Read this first.** A GitHub Pages site is **public on the internet**, even when the repository is private. Only GitHub Enterprise Cloud can limit a Pages site to signed-in members. Because the hub restates confidential guidelines, check with the project team before you turn Pages on.
-
-1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Push to `main`, or run the workflow from the **Actions** tab. The site publishes at `https://<owner>.github.io/beekeeper-hub/`.
-
-GitHub Pages for a private repository needs a paid GitHub plan. On the free plan, Pages works only for public repositories.
-
-Until Pages is turned on, every push still runs the build. That checks that the content is valid, but nothing is published.
-
-To look at the hub without publishing it, run it on your own computer (see "For developers" below) and open `http://localhost:3000`.
-
-## For developers
-
-Next.js (App Router, static export) and TypeScript. There is no server and no database.
+## Building
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # static site in ./out
-npm start        # preview ./out
+./scripts/media.sh # once, and when a video changes: the video copies and posters (needs ffmpeg)
+npm run build      # dist/index.html (the site), dist/beekeeper-hub.html (one file), dist/claude/ (for a Claude artifact)
+npm test           # content and link checks
+npm run test:ui    # every page in a browser, desktop and phone (needs Playwright)
 ```
 
-```text
-app/               pages: home, start, updates, guidelines (task guide), taxonomy, examples,
-                   easy-fixes, checklist, contact, search.json
-components/        interface: Nav (top navigation + search), Hero (apiary scene + bees),
-                   FeaturedPage (one section on its own page), Enhance (copy buttons,
-                   checklists, tag filter), Toc (page contents)
-content/source/    the Markdown the hub is built from
-lib/content/       the Markdown pipeline (callouts, links, tags, checklists) and the search index
-lib/sections.ts    top menus, home cards, single-section pages
-messages/en.json   interface text
-site.config.ts     links and contacts
-.github/workflows  build and deploy to GitHub Pages
-```
+No framework: the page is plain HTML, CSS and JavaScript in `src/`, and `scripts/build.mjs` packs it with the content into one file. The Markdown is rendered at build time by `marked`.
 
-The deploy workflow sets `PAGES_BASE_PATH=/<repo>` so the site works under the project's sub-path. Locally the path is empty and the site is served at `/`.
+The three versions differ only in where their media come from: the site loads pictures and videos from `media/`; the one-file version carries its pictures inside it and streams videos from the web; the Claude version carries its own copies of everything, with smaller copies of the long videos made by `scripts/media.sh` (into `dist/media-claude/`, not kept in the repository). Without them the build still works and the checks still pass (GitHub Actions has no copies); it notes that `dist/claude/` is missing those videos. The animated pictures (the home page's task, the phone screens) are drawn in `src/art.js`, so they cost nothing to load.
+
+## Publishing
+
+`.github/workflows/deploy.yml` runs on every push to `main`: it builds and checks the hub, saves `dist/beekeeper-hub.html` when it changed, and publishes to GitHub Pages once Pages is on (**Settings > Pages > Source: GitHub Actions**). A GitHub Pages site is public.
+
+## History
+
+This repository was the Beehive CBs Hub. The Beekeeper rebuild replaced it; the Beehive version is kept on the branch `beehive-hub-before-rebuild` and in the original repository.
