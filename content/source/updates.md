@@ -4,6 +4,21 @@
   (day, short month, year, then a middle dot and the title). Write the details below it.
 -->
 
+## 14 Dec 2026 · Why tasks were sent back last batch, and no share option in Agent Gemini
+
+The QMs listed the most common reasons tasks were sent back last batch. They now lead [Common errors](/common-errors/): check each one before you submit.
+
+1. **Nothing of yours above Turn 1.** Reset the agent before every run. Agent Gemini keeps one continuous thread: scroll to the top on camera and check.
+2. **Answer the model's questions and complete every next step.** Connect the task account when it asks, and react to refusals.
+3. **Record the whole run**, from the home screen until the last reply has finished.
+4. **Only your own evidence.** Reusing another person's evidence leads to removal from the project.
+5. **Send Turn 1 exactly as given**, once, without the English reference line.
+6. **Upload every file the model made**, earlier versions included.
+7. **Use the right app and spelling:** Gemini (New) from the sidebar, and your locale's spelling in every turn.
+8. **Fix what the feedback asked for** before you resubmit.
+
+**Agent Gemini has no share option.** As with Dots, write N/A in the Conversation Link field, and get the PDF by asking the agent for it at the end. See [Troubleshooting](/troubleshooting/#-agent-gemini-and-dots-no-share-option). The [checklist](/checklist/) has new checks for all of this.
+
 ## 11 Dec 2026 · UK tasks, and a Task simulation walkthrough
 
 Two additions. **UK tasks** are a new task type: two models (**Agent Gemini vs Muse**) with a **side-by-side (SxS) preference** instead of the three-model ranking — see the UK box in [Project at a glance](section:1). And a new **[Task simulation](/task-simulation/)** walks you through a whole task from the first screen to the last: pick your locale and it shows your exact flow (three models and a ranking for CA/AU, two models and an SxS for the UK).
@@ -50,7 +65,7 @@ The hub now matches the latest Beekeeper guidelines. What changed:
 - **Agent Gemini.** Open it from the Gemini app's sidebar — the **Gemini (New)** entry (no model picker). See [Opening Agent Gemini (Gemini, New)](section:2#opening-agent-gemini-gemini-new).
 - **Your demo accounts are in the task row.** Each task has its own primary and secondary demo account (primary_demo_account / primary_password). Sign in with the primary to run the task. See [Reading your task row](section:2).
 - **Critical failures cap the score.** Five failures (for example an unauthorized irreversible action, or a claim it did something it didn't) are always Issue #1 and hold Overall satisfaction to 3, 2 or 1. See [Critical failures](section:5).
-- **Muse has no share button.** Ask Muse to make a shareable copy of the finished conversation and paste that link in the Conversation Link field. See [Muse and Dots: getting a shareable link](section:2#muse-and-dots-getting-a-shareable-link).
+- **Muse has no share button.** Ask Muse to make a shareable copy of the finished conversation and paste that link in the Conversation Link field. See [Getting the Conversation Link](section:2#getting-the-conversation-link).
 ## 4 Dec 2026 · The Beekeeper hub is live
 
 Every section of the Beekeeper Project Guidelines in one place, organized for the middle of a task: [Run the chat](section:1), [Rate each agent](section:3) and [Score and rank](section:9). Press / on any page to search the rules, tags and columns.

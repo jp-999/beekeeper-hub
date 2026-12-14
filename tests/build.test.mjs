@@ -1,0 +1,140 @@
+// Content and link checks: npm test
+// Builds the hub, then checks that every page, section link, anchor, picture and video it uses exists.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const { data, warnings, claudeMissing, MEDIA_BASE } = await import('../scripts/build.mjs');
+
+const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'troubleshooting', 'guidelines', 'feedback'];
+const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+const G = (n) => data.guidelines.filter((g) => g.n === n)[0];
+
+/* Does "#route" lead somewhere, and does its section exist? */
+function resolves(route, anchor) {
+  const g = /^g(\d{1,2})(?:-(.+))?$/.exec(route);
+  if (g) {
+    const sec = G(+g[1]);
+    if (!sec) return `no guidelines section ${g[1]}`;
+    const a = g[2] || anchor;
+    if (a && !ids(sec.html).has(a)) return `no "${a}" in section ${g[1]}`;
+    return null;
+  }
+  if (PAGES.indexOf(route) < 0) return `no page "${route}"`;
+  if (anchor) {
+    const html = { 'common-errors': data.md.commonErrors, troubleshooting: data.md.troubleshooting, help: data.md.help }[route];
+    if (html && !ids(html).has(anchor)) return `no "${anchor}" on ${route}`;
+  }
+  return null;
+}
+
+test('the build has no warnings', () => {
+  assert.deepEqual(warnings, []);
+});
+
+test('all 14 guideline sections are there, with their sub-sections', () => {
+  assert.equal(data.guidelines.length, 14);
+  data.guidelines.forEach((g, i) => { assert.equal(g.n, i + 1); assert.ok(g.html.length > 500, `section ${g.n} is short`); });
+  assert.ok(G(6).subs.length >= 4 && G(12).subs.length >= 6);
+});
+
+test('every guide step has a title and words, and every “full rule” link resolves', () => {
+  for (const g of Object.values(data.guides)) {
+    assert.ok(g.title && g.summary && g.steps.length, g.id);
+    for (const [i, s] of g.steps.entries()) {
+      assert.ok(s.title && (s.text || s.list || s.visual), `${g.id} step ${i + 1}`);
+      if (s.more) assert.equal(resolves(s.more.route), null, `${g.id} step ${i + 1}: ${s.more.route}`);
+      if (s.see) assert.equal(resolves(s.see.route), null, `${g.id} step ${i + 1}: ${s.see.route}`);
+      if (s.visual && s.visual.kind === 'image') assert.ok(existsSync(join(ROOT, s.visual.src)), s.visual.src);
+      if (s.visual && s.visual.kind === 'video') assert.ok(data.site.videos.some((v) => v.id === s.visual.video), s.visual.video);
+    }
+    if (g.next) assert.equal(resolves(g.next.route), null, `${g.id} next: ${g.next.route}`);
+    if (g.video) assert.ok(data.site.videos.some((v) => v.id === g.video), g.video);
+  }
+});
+
+test('the Start now journey: every step has words, and its videos and links exist', () => {
+  const st = data.start;
+  assert.ok(st.journey.length >= 5 && st.ready.length >= 5 && st.models.length === 3);
+  for (const j of st.journey) {
+    assert.ok(j.id && j.icon && j.title && j.text, j.id);
+    if (j.video) assert.ok(data.site.videos.some((v) => v.id === j.video), `${j.id}: ${j.video}`);
+    for (const l of j.links || []) assert.equal(resolves(l.route), null, `${j.id}: ${l.route}`);
+  }
+});
+
+test('the decision helpers always reach an answer', () => {
+  for (const g of Object.values(data.guides)) {
+    if (!g.flow) continue;
+    const nodes = g.flow.nodes;
+    assert.ok(nodes[g.flow.start], `${g.id}: start node`);
+    for (const [id, node] of Object.entries(nodes)) {
+      if (node.result) { assert.ok(node.result.value && node.result.text, `${g.id}.${id}`); continue; }
+      assert.ok(node.q && node.options.length >= 2, `${g.id}.${id}`);
+      for (const o of node.options) assert.ok(nodes[o.to], `${g.id}.${id} → ${o.to}`);
+    }
+  }
+});
+
+test('every link inside the pages leads to a page or section that exists', () => {
+  const all = [data.md.commonErrors, data.md.troubleshooting, data.md.help, data.intro, ...data.guidelines.map((g) => g.html), ...data.updates.map((u) => u.html)].join('\n');
+  const bad = [];
+  for (const m of all.matchAll(/<a href="#([^"]+)"(?: data-anchor="([^"]+)")?/g)) {
+    const why = resolves(m[1], m[2]); if (why) bad.push(`#${m[1]}${m[2] ? ' › ' + m[2] : ''}: ${why}`);
+  }
+  assert.deepEqual([...new Set(bad)], []);
+  assert.ok(!/\((?:section|config):/.test(all), 'an unconverted section: or config: link');
+});
+
+test('links, videos and contacts are well formed', () => {
+  for (const [k, l] of Object.entries(data.site.links)) assert.ok(l.url === null || /^https:\/\//.test(l.url), k);
+  for (const v of data.site.videos) {
+    assert.ok(v.id && v.title && v.src, v.id);
+    assert.ok(v.poster && existsSync(join(ROOT, v.poster)), `${v.id}: its poster ${v.poster}`);
+    if (!/^https:\/\//.test(v.src)) assert.ok(existsSync(join(ROOT, v.src)), v.src);
+  }
+  for (const t of data.site.threads) assert.ok(data.site.links[t.link], t.link);
+  for (const q of data.site.qms) assert.ok(q.name && q.hours, q.name);
+});
+
+test('the three versions are built: the one file carries its pictures, the Claude folder its pictures and videos', () => {
+  const web = readFileSync(join(ROOT, 'dist/index.html'), 'utf8');
+  const file = readFileSync(join(ROOT, 'dist/beekeeper-hub.html'), 'utf8');
+  const claude = readFileSync(join(ROOT, 'dist/claude/index.html'), 'utf8');
+  assert.ok(web.includes('data-variant="web"') && file.includes('data-variant="file"') && claude.includes('data-variant="artifact"'));
+  assert.ok(!/"media\/[^"]+\.(?:png|webp)"/.test(file), 'the one-file version uses data: pictures');
+  assert.ok(!/"media\/[^"]+\.mp4"/.test(file), 'the one-file version streams videos from the web');
+  assert.ok(/<meta name="claude:search"/.test(claude));
+  /* Claude artifacts can't load files from other sites: every picture and video is in the folder. */
+  assert.ok(!/https?:\/\/[^"\s]+\.(?:mp4|png|webp|jpe?g)/i.test(claude), 'the Claude version loads nothing from other sites');
+  const files = JSON.parse(readFileSync(join(ROOT, 'dist/claude/files.json'), 'utf8'));
+  const used = [...new Set(claude.match(/media\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg|mp4)/gi) || [])];
+  /* Without scripts/media.sh (on GitHub), the long videos' smaller copies are missing: that's allowed. */
+  for (const p of used) if (!claudeMissing.includes(p)) assert.ok(files.includes(p) && existsSync(join(ROOT, 'dist/claude', p)), `the Claude folder has ${p}`);
+  assert.ok(used.filter((p) => p.endsWith('.mp4')).length >= 11, 'the Claude version carries every video');
+});
+
+test('the old hub\'s addresses still lead to the same page', () => {
+  const html = readFileSync(join(ROOT, 'dist/404.html'), 'utf8');
+  const pages = JSON.parse(/var pages = (\{[^;]*\});/.exec(html)[1]);
+  assert.ok(Object.keys(pages).length >= 13, 'every old page has a new home');
+  for (const [p, r] of Object.entries(pages)) assert.equal(resolves(r), null, `/${p}/ leads to ${r}`);
+  assert.equal(pages.troubleshooting, 'troubleshooting'); assert.equal(pages.contact, 'help');
+});
+
+test('the one file streams each video from the live hub, from a file the website publishes', () => {
+  const file = readFileSync(join(ROOT, 'dist/beekeeper-hub.html'), 'utf8');
+  const streamed = [...new Set([...file.matchAll(/https?:\/\/[^"\\\s)]+?\.mp4/gi)].map((m) => m[0]))].filter((u) => u.startsWith(MEDIA_BASE));
+  const site = JSON.parse(readFileSync(join(ROOT, 'content/site.json'), 'utf8'));
+  const own = site.videos.filter((v) => !v.file && !/^https?:/.test(v.src));
+  assert.ok(own.length >= 7, 'the hub has its own videos');
+  for (const v of own) assert.ok(streamed.includes(MEDIA_BASE + v.src), `${v.id} streams from the live hub`);
+  for (const u of streamed) {
+    const path = u.slice(MEDIA_BASE.length);
+    assert.ok(!/^https?:/.test(path), `${u} has the hub's address once`);
+    assert.ok(existsSync(join(ROOT, 'dist', decodeURIComponent(path))), `the website publishes ${path}`);
+  }
+});

@@ -1,0 +1,166 @@
+/* Beekeeper Hub · layout, routes (#page or #page with a section), search. */
+(function (root) {
+  'use strict';
+  const BH = root.BH, esc = BH.esc, I = BH.icon, D = BH.data, doc = root.document;
+  const P = BH.PAGES;
+  const groupOf = (id) => BH.GROUPS.filter((g) => g.pages.indexOf(id) >= 0 || (P[id] && P[id].group === g.id))[0] || BH.GROUPS[0];
+  const navName = (id) => (P[id] && (P[id].nav || P[id].title)) || id;
+
+  /* ---------- the frame ---------- */
+  const app = BH.$('#app');
+  const ht = BH.link('hiveTool'), wr = BH.link('warRoom');
+  app.innerHTML = `
+    <header class="top"><div class="top-in">
+      <a class="brand" href="#home" aria-label="Beekeeper Hub, home">${BH.logo()}<span>Beekeeper Hub</span></a>
+      <div class="top-search" role="search">${I('search', 20)}<input id="q" type="search" placeholder="Search the hub" aria-label="Search the hub" autocomplete="off" aria-controls="sr" aria-expanded="false"><kbd>/</kbd><div class="sr" id="sr" role="listbox" hidden></div></div>
+      <nav class="top-links" aria-label="Quick links">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn ghost') : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</nav>
+      <button class="theme-btn" id="theme" type="button">${I('moon', 20).replace('<svg ', '<svg class="ic-moon" ')}${I('sun', 20).replace('<svg ', '<svg class="ic-sun" ')}</button>
+    </div></header>
+    <nav class="chips" id="chips" aria-label="Pages in this section"></nav>
+    <div class="shell">
+      <nav class="rail" id="rail" aria-label="Hub sections"></nav>
+      <main class="main" id="main-content" tabindex="-1"><div id="view"></div>
+        <footer class="foot"><span>Beekeeper Hub · updated ${esc(fmtDate(D.site.updated))}</span><span>The official guidelines are the source of truth. ${BH.link('guidelines') ? BH.ext(BH.link('guidelines').url, 'Open them') : ''}</span><a class="foot-fb" href="#feedback">${I('bulb', 15)} Something unclear? Send feedback</a></footer>
+      </main>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>`;
+  function fmtDate(s) { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+  BH.$('#rail').innerHTML = BH.GROUPS.map((g) => `<div class="rail-h">${esc(g.label)}</div>` + g.pages.map((id) => `<a class="nav-a" href="#${id}" data-page="${id}">${I(P[id].icon, 19)}<span>${esc(navName(id))}</span></a>`).join('')).join('') +
+    `<p class="rail-foot">${I('bulb', 14)} Press <b>/</b> to search the whole hub.</p>`;
+  /* ---------- light and dark ---------- */
+  const tb = BH.$('#theme');
+  const paintTheme = () => {
+    const t = BH.theme(), other = t === 'dark' ? 'light' : 'dark';
+    tb.setAttribute('data-mode', t);
+    tb.setAttribute('aria-label', `${t === 'dark' ? 'Dark' : 'Light'} theme. Switch to ${other}`);
+    tb.title = `Switch to the ${other} theme`;
+  };
+  paintTheme();
+  new root.MutationObserver(paintTheme).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  root.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', paintTheme);
+  tb.addEventListener('click', () => {
+    const next = BH.theme() === 'dark' ? 'light' : 'dark';
+    const flip = () => { BH.state.pref.theme = next; BH.save(); BH.applyTheme(); paintTheme(); };
+    if (!doc.startViewTransition || BH.reduced()) { flip(); return; }
+    /* The new theme spreads out in a circle from the switch. */
+    const r = tb.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, root.innerWidth - x), Math.max(y, root.innerHeight - y));
+    const vt = doc.startViewTransition(flip);
+    vt.ready.then(() => doc.documentElement.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 560, easing: 'cubic-bezier(.2, .8, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  });
+
+  BH.$('#tabs').innerHTML = BH.GROUPS.map((g) => `<a href="#${g.pages[0]}" data-group="${g.id}">${I(g.icon, 22)}<span>${esc(g.label)}</span></a>`).join('');
+
+  /* ---------- routes ---------- */
+  function parse() {
+    const h = decodeURIComponent((root.location.hash || '').replace(/^#\/?/, ''));
+    const g = /^g(\d{1,2})(?:-(.+))?$/.exec(h);
+    if (g && P['g' + g[1]]) return { id: 'g' + g[1], anchor: g[2] || '' };
+    if (P[h]) return { id: h, anchor: '' };
+    return { id: 'home', anchor: '' };
+  }
+  let pendingAnchor = '', last = '';
+  BH.route = (keepScroll) => {
+    const r = parse();
+    const page = P[r.id];
+    const view = BH.$('#view');
+    const host = doc.createElement('div');
+    host.className = 'page' + (/^(home|videos|qc|tags|common-errors)$/.test(r.id) ? ' wide' : '');
+    view.replaceChildren(host);
+    const y = root.scrollY;
+    BH.anchor = r.anchor || pendingAnchor;
+    if (last && last !== r.id) BH.prevPage = last;
+    page.render(host);
+    BH.enhance(host);
+    BH.$$('[data-chk-count]', host).forEach(BH.count);
+    doc.title = r.id === 'home' ? 'Beekeeper Hub' : `${page.title} · Beekeeper Hub`;
+    const navId = page.navAs || r.id, grp = groupOf(navId);
+    BH.$$('#rail [data-page]').forEach((a) => { if (a.getAttribute('data-page') === navId) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    BH.$$('#tabs [data-group]').forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('data-group') === grp.id)));
+    BH.$('#chips').innerHTML = grp.pages.map((id) => `<a href="#${id}"${id === navId ? ' aria-current="page"' : ''}>${esc(navName(id))}</a>`).join('');
+    const cur = BH.$('#chips [aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+    const anchor = r.anchor || pendingAnchor; pendingAnchor = '';
+    if (anchor) setTimeout(() => goAnchor(host, anchor), 30);
+    else if (keepScroll) root.scrollTo(0, y);
+    else if (last !== r.id) root.scrollTo(0, 0);
+    last = r.id;
+  };
+  function goAnchor(host, a) {
+    const el = host.querySelector('#' + CSS.escape(a));
+    if (!el) return;
+    if (el.tagName === 'DETAILS') el.open = true;
+    el.scrollIntoView({ block: 'start', behavior: 'auto' });
+    el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1700);
+  }
+  doc.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-anchor]');
+    if (!a) return;
+    const target = (a.getAttribute('href') || '').replace(/^#/, '');
+    if (target === parse().id || target === '') { e.preventDefault(); goAnchor(BH.$('#view .page'), a.getAttribute('data-anchor')); }
+    else pendingAnchor = a.getAttribute('data-anchor');
+  });
+  root.addEventListener('hashchange', () => BH.route(false));
+
+  /* ---------- search ---------- */
+  const q = BH.$('#q'), sr = BH.$('#sr');
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const IDX = D.search.map((e) => Object.assign({}, e, { nt: norm(e.t), nx: norm(e.x), np: norm(e.p || '') }));
+  let hits = [], sel = -1;
+  function find(text) {
+    const words = norm(text).split(/[^\p{L}\p{N}/]+/u).filter((w) => w.length > 1 || /\d/.test(w));
+    if (!words.length) return [];
+    return IDX.map((e) => {
+      let s = 0;
+      for (const w of words) {
+        const inT = e.nt.indexOf(w), inX = e.nx.indexOf(w), inP = e.np.indexOf(w);
+        if (inT < 0 && inX < 0 && inP < 0) return null;
+        s += (inT >= 0 ? (inT === 0 || /\W/.test(e.nt[inT - 1]) ? 8 : 5) : 0) + (inX >= 0 ? 1 : 0) + (inP >= 0 ? 1 : 0);
+      }
+      return { e, s };
+    }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 12).map((x) => x.e);
+  }
+  const mark = (s, words) => { let out = esc(s); for (const w of words) { if (w.length < 2) continue; out = out.replace(new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'), '<mark>$1</mark>'); } return out; };
+  function snippet(x, words) {
+    const i = norm(x).indexOf(words[0] || '');
+    const from = Math.max(0, i - 50);
+    return (from ? '…' : '') + x.slice(from, from + 150) + (x.length > from + 150 ? '…' : '');
+  }
+  function show() {
+    const text = q.value.trim();
+    hits = find(text); sel = -1;
+    const words = norm(text).split(/\s+/).filter(Boolean);
+    if (!text) { sr.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    sr.innerHTML = hits.length ? hits.map((e, i) => `<a href="#${esc(e.r)}" role="option" data-i="${i}"${e.a ? ` data-anchor="${esc(e.a)}"` : ''}><b>${mark(e.t, words)}</b><small>${esc(e.p || navName(e.r))}</small>${e.x ? `<span>${mark(snippet(e.x, words), words)}</span>` : ''}</a>`).join('') : `<p>Nothing found for “${esc(text)}”. Try fewer or other words.</p>`;
+    sr.hidden = false; q.setAttribute('aria-expanded', 'true');
+  }
+  function open(i) {
+    const e = hits[i]; if (!e) return;
+    if (typeof e.s === 'number') { BH.state.pos[e.r] = e.s; BH.state.pref.all = false; BH.save(); }
+    if (e.a) pendingAnchor = e.a;
+    close();
+    if (parse().id === e.r) BH.route(false); else root.location.hash = e.r;
+  }
+  function close() { sr.hidden = true; q.setAttribute('aria-expanded', 'false'); q.value = ''; q.blur(); }
+  q.addEventListener('input', show);
+  q.addEventListener('focus', () => { if (q.value) show(); });
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!hits.length) return;
+      sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+      BH.$$('a', sr).forEach((a, i) => a.setAttribute('aria-selected', String(i === sel)));
+      const a = BH.$(`a[data-i="${sel}"]`, sr); if (a) a.scrollIntoView({ block: 'nearest' });
+    }
+    if (e.key === 'Enter') { e.preventDefault(); open(sel >= 0 ? sel : 0); }
+    if (e.key === 'Escape') close();
+  });
+  sr.addEventListener('click', (e) => { const a = e.target.closest('a[data-i]'); if (!a) return; e.preventDefault(); e.stopPropagation(); open(+a.getAttribute('data-i')); });
+  doc.addEventListener('click', (e) => { if (!e.target.closest('.top-search')) sr.hidden = true; });
+  doc.addEventListener('keydown', (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((doc.activeElement || {}).tagName || '');
+    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); q.focus(); }
+  });
+
+  BH.route(false);
+})(window);
