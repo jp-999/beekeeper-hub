@@ -7,6 +7,7 @@
 
 | Situation | What to do |
 | --- | --- |
+| New to Outlier and its tools | See [The Outlier platform](/platform/): the dashboard, the Outlier Community and this hub, with screenshots. |
 | Muse won't give you a share link | Ask Muse to make a shareable copy of the finished conversation, then paste that copy's link in the Conversation Link field. Don't count it as a turn. See [Getting the Conversation Link](section:2#getting-the-conversation-link). |
 | Agent Gemini or Dots has no share link | That's expected: write N/A in the Conversation Link field, and make sure your recording shows the whole conversation. |
 | You cannot get Muse's link | Write "No share option in Muse" in the Conversation Link field (for Muse, a bare "N/A" is not accepted), make sure your recording shows the whole conversation, and send the Conversation ID to a QM if you're unsure. |

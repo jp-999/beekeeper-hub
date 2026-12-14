@@ -32,7 +32,8 @@ const start = await load('start');
 const PATHS = {
   '/': 'home', '/start/': 'start', '/onboarding/': 'videos', '/updates/': 'updates', '/guidelines/': 'guidelines',
   '/taxonomy/': 'tags', '/task-simulation/': 'task', '/examples/': 'examples', '/easy-fixes/': 'g13',
-  '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help'
+  '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help',
+  '/platform/': 'platform'
 };
 
 export const slug = (s) => String(s).toLowerCase()
@@ -131,6 +132,7 @@ const updates = read('content/source/updates.md').replace(/<!--[\s\S]*?-->/g, ''
 const md = {
   commonErrors: renderMd(read('content/source/common-errors.md'), 'common-errors'),
   troubleshooting: renderMd(read('content/source/troubleshooting.md'), 'troubleshooting'),
+  platform: renderMd(read('content/source/platform.md'), 'platform'),
   help: renderMd(read('content/source/help.md'), 'help')
 };
 
@@ -155,7 +157,7 @@ for (const g of guidelines) {
     if (id) add('g' + g.n, text(id[2]), piece.replace(/^<h3[\s\S]*?<\/h3>/, ''), { a: id[1], p: `Guidelines · ${g.n}. ${g.title}` });
   }
 }
-for (const [route, html, label] of [['common-errors', md.commonErrors, 'Common errors'], ['troubleshooting', md.troubleshooting, 'Troubleshooting'], ['help', md.help, 'Get help']]) {
+for (const [route, html, label] of [['common-errors', md.commonErrors, 'Common errors'], ['troubleshooting', md.troubleshooting, 'Troubleshooting'], ['help', md.help, 'Get help'], ['platform', md.platform, 'The Outlier platform']]) {
   for (const piece of html.split(/(?=<h2 id=")/)) {
     const id = /^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/.exec(piece);
     if (id) add(route, text(id[2]), piece.replace(/^<h2[\s\S]*?<\/h2>/, ''), { a: id[1], p: label });

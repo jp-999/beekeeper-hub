@@ -4,6 +4,10 @@
   (day, short month, year, then a middle dot and the title). Write the details below it.
 -->
 
+## 14 Dec 2026 · New here? The Outlier platform, with screenshots
+
+A new page, [The Outlier platform](/platform/), shows the places you'll use on Beekeeper and what each one is for: the **Outlier dashboard** (Earnings, Missions, Quality, and the Community link), the **Outlier Community** (the Beekeeper-channel, the QM team's working hours, chats with any QM, and the War Room) and **this hub**. It's also step 2 of [Start now](/start/).
+
 ## 14 Dec 2026 · Why tasks were sent back last batch, and no share option in Agent Gemini
 
 The QMs listed the most common reasons tasks were sent back last batch. They now lead [Common errors](/common-errors/): check each one before you submit.

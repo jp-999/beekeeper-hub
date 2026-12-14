@@ -3,7 +3,7 @@
 export default {
   id: 'start',
   title: 'Start now',
-  summary: 'New to Beekeeper? Five steps from zero to your first task.',
+  summary: 'New to Beekeeper? Six steps from zero to your first task.',
   journey: [
     {
       id: 'webinar',
@@ -11,6 +11,14 @@ export default {
       title: 'Watch the onboarding webinar',
       text: 'Account setup, the three models and what to submit, in one session.',
       video: 'webinar'
+    },
+    {
+      id: 'tools',
+      icon: 'users',
+      title: 'Find your way around Outlier',
+      text: 'Three places: the Outlier dashboard (your earnings, missions and quality), the Outlier Community (the project channel, the QMs and the War Room) and this hub.',
+      visual: { kind: 'image', src: 'media/platform/community.webp', alt: 'The Beekeeper-channel on the Outlier Community: the channel, its links, the QM team’s working hours, and chats and DMs' },
+      links: [{ label: 'The Outlier platform, with screenshots', route: 'platform', icon: 'users' }]
     },
     {
       id: 'models',
