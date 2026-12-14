@@ -502,7 +502,7 @@
     render(host) {
       const a = D.ask, rich = BH.rich;
       const cta = (end) => `<div class="ask-cta${end ? ' end' : ''}">
-          <a class="btn pri big ask-go" href="${esc(a.formUrl)}" target="_blank" rel="noopener noreferrer">${esc(a.cta)} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn pri big ask-go" href="${esc(a.formUrl)}" target="_blank" rel="noopener noreferrer">${esc(a.cta)}<span class="sr-only"> (opens in a new tab)</span></a>
           <p class="ask-note">${esc(a.ctaNote)}</p>
         </div>`;
       const field = (f) => `<li class="af">

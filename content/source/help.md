@@ -17,7 +17,7 @@
 | You reach Muse's free weekly limit | Buy Power ($20/month) only if you reach the free limit and cannot finish your tasks. Keep the receipt. |
 | You think you need a higher plan | Ask your QM first. Buy only the plans listed in [Accounts and subscriptions](section:1#accounts-and-subscriptions). |
 | Account setup | Check the [launch thread](config:launchThread). |
-| A score or feedback seems unfair | Dispute it through [Ask the QM team](/ask/): pick "QC feedback or a send-back", then name the affected turn and the exact discrepancy. |
+| A score or feedback seems unfair | Dispute it through [Ask the QM team](/ask/): pick "Task feedback or a send-back", then name the affected turn and the exact discrepancy. |
 | A doubt about the guidelines | Search this hub (press /), check [Easy fixes](section:13), then join the [war room](config:warRoom) or ask in the [community](config:community). |
 | A rubric criterion looks broken | No need to wait: score it as written and add a [FLAG: …]. See [Rubric scoring](section:9). |
 

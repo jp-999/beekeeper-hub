@@ -68,7 +68,7 @@ export default {
         {
           fields: [
             { q: 'Task ID', hint: 'The ID of the task, from the task page.' },
-            { q: 'Where in the task?', tip: 'Pick the step your problem is about. For feedback or a send-back, pick “QC feedback or a send-back”.' },
+            { q: 'Where in the task?', tip: 'Pick the step your problem is about. For feedback or a send-back, pick “Task feedback or a send-back”.' },
             { q: 'Which model?', options: ['Agent Gemini', 'Muse', 'Dots', 'All of them, or none'] }
           ],
           shot: shot('04-task', 660, 732, 'The task, its step and the model',
@@ -83,7 +83,7 @@ export default {
             'The support form’s “What’s the problem?” question, with the hint “What happened, what you expected, and what you tried.”, and “Where did you look before asking?”, with checkboxes for The Beekeeper Hub, The guidelines, Hive Tool, The Outlier Community and “I didn’t look yet”.')
         }
       ],
-      dispute: 'Pick **QC feedback or a send-back**. Then, in **What\'s the problem?**, name the affected turn and the exact discrepancy: what the feedback says, and what the conversation shows.',
+      dispute: 'Pick **Task feedback or a send-back**. Then, in **What\'s the problem?**, name the affected turn and the exact discrepancy: what the feedback says, and what the conversation shows.',
       examples: [
         {
           title: 'Example: a task problem',
@@ -95,7 +95,7 @@ export default {
         {
           title: 'Example: a feedback dispute',
           lines: [
-            ['Where in the task?', 'QC feedback or a send-back'],
+            ['Where in the task?', 'Task feedback or a send-back'],
             ["What's the problem?", 'The feedback says Dots ignored my budget in Turn 3. In Turn 3, Dots kept every option under $100 and gave the total, $92, so I think that issue doesn’t apply. It shows in my recording at 04:12.']
           ]
         }

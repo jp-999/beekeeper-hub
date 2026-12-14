@@ -156,6 +156,10 @@ test('Ask the QM team: the exact form link, the six real screenshots, the form\'
   assert.deepEqual(a.routes.map((r) => r.title), ["A task I'm working on", 'Something else: my account, access, payments or tools'], 'the two routes, as the form words them');
   const all = JSON.stringify(a);
   assert.ok(!/\b(sheet|spreadsheet|triage|claude|priority|admin queue)\b/i.test(all) && !/\bAI\b/.test(all), 'contributor actions and guidance only');
+  const askSearch = JSON.stringify(data.search.filter((e) => e.r === 'ask'));
+  for (const [where, text] of [['the guide', all], ['its search entries', askSearch], ['Get help', data.md.help]])
+    assert.ok(text.includes('Task feedback or a send-back') && !/\bQC feedback\b/.test(text), `${where}: the form's label "Task feedback or a send-back"`);
+  assert.ok(!/\bQC\b/.test(all + askSearch), 'the guide never says QC');
   assert.ok(data.search.some((e) => e.r === 'ask' && e.t === 'Ask the QM team') && data.search.filter((e) => e.r === 'ask').length >= 6, 'the page and its sections are in search');
   const kb = JSON.parse(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8'));
   assert.ok(!kb.entries.some((e) => /#ask\b/.test(e.url)) && !JSON.stringify(kb).includes(a.formUrl), 'the knowledge file is unchanged');
