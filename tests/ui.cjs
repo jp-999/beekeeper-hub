@@ -130,6 +130,15 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await p.keyboard.press('Escape'); await p.waitForTimeout(150);
       ok(zoomed && !(await p.evaluate(() => document.getElementById('zoom').open)), L + 'The Outlier platform: a screenshot opens full size, and Esc closes it');
 
+      /* Links to part of a page, as the CB support sheet writes them: a guide's step, a page's section */
+      await p.evaluate(() => { location.hash = 'record/step-6'; }); await p.waitForTimeout(500);
+      const stepTitle = await p.evaluate(() => { const st = document.querySelector('.stepper .step'); return st ? (st.querySelector('h2, h3') || {}).textContent || '' : ''; });
+      await p.evaluate(() => { location.hash = 'troubleshooting/resetting-an-agent'; }); await p.waitForTimeout(700);
+      const sec = await p.evaluate(() => { const el = document.getElementById('resetting-an-agent'); if (!el) return 'missing'; const t = el.getBoundingClientRect().top; return t > -5 && t < innerHeight * 0.6 ? 'in view' : 'off screen (' + Math.round(t) + ')'; });
+      ok(/Finish, stop/.test(stepTitle) && sec === 'in view', L + `section links: #record/step-6 opens "${stepTitle.trim().slice(0, 28)}", the reset section is ${sec}`);
+      await p.evaluate(() => { location.hash = 'record'; }); await p.waitForTimeout(200);
+      await p.evaluate(() => { BH.state.pos.record = 0; BH.save(); });
+
       /* Common errors: one tickable row per error, like the checklist */
       await p.evaluate(() => { location.hash = 'common-errors'; }); await p.waitForTimeout(300);
       ok(await p.locator('.ce-row').count() === 12 && await p.locator('.ce-row input[data-chk]').count() === 12 && await p.locator('.ce-watch video').count() === 1, L + 'Common errors: 12 rows to tick, and the walkthrough above them');

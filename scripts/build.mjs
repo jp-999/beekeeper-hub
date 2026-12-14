@@ -170,6 +170,50 @@ for (const g of qc.groups) for (const c of g.cards) add('qc', c.name, c.bodyHtml
 add('feedback', 'Send feedback', 'Something unclear, wrong or missing in the hub? Suggest a change, an idea or a fix.', { p: 'Help' });
 for (const [k, tr] of Object.entries(sim.tracks)) tr.steps.forEach((s) => add('task', s.name, [s.see, s.do, ...(s.notes || [])].join(' '), { p: k === 'uk' ? 'Task, step by step · UK' : 'Task, step by step · Canada & Australia' }));
 
+/* ---------- the knowledge file (dist/kb.json) ----------
+   Every part of the hub with its exact address and its full text, and the project's key links.
+   The CB support sheet reads it to draft answers that point to the right place. */
+const HUB_URL = 'https://jp-999.github.io/beekeeper-hub/';
+const kb = [];
+const kbAdd = (route, anchor, title, where, body) => {
+  const clean = (s) => text(s).replace(/\*\*|__/g, '').replace(/\s+([,.;:!?)])/g, '$1').replace(/\s+/g, ' ').trim();
+  const t = clean(Array.isArray(body) ? body.filter(Boolean).join(' ') : body || '');
+  if (!t) return;
+  const hash = /^g\d+$/.test(route) ? (route === 'g14' ? 'checklist' : anchor ? `${route}-${anchor}` : route) : anchor ? `${route}/${anchor}` : route;
+  kb.push({ title: clean(title).replace(/^(?:\p{Extended_Pictographic}\uFE0F?\s*)+/u, ''), where, url: HUB_URL + '#' + hash, text: t });
+};
+for (const s of start.journey) kbAdd('start', 'j-' + s.id, s.title, 'Start now', [s.text, s.warn, s.visualTitle, s.linksTitle, ...(s.links || []).map((l) => l.label)]);
+for (const m of start.models) kbAdd('start', 'j-models', m.name + ': what you need', 'Start now', [m.app, m.need, ...m.facts].join('. '));
+for (const g of Object.values(guides)) {
+  kbAdd(g.id, '', g.title, g.title, [g.summary, ...(g.inShort || [])]);
+  (g.steps || []).forEach((s, i) => kbAdd(g.id, 'step-' + (i + 1), s.title, g.title, [s.text, ...(s.do || []), ...(s.dont || []).map((d) => 'Avoid: ' + d), s.callout && `${s.callout.title}: ${s.callout.text}`, s.see && s.see.text]));
+}
+for (const g of guidelines) {
+  const pieces = g.html.split(/(?=<h3 id=")/);
+  kbAdd('g' + g.n, '', `${g.n}. ${g.title}`, 'Guidelines', pieces[0]);
+  for (const piece of pieces.slice(1)) {
+    const id = /^<h3 id="([^"]+)">([\s\S]*?)<\/h3>/.exec(piece);
+    if (id) kbAdd('g' + g.n, id[1], id[2], `Guidelines · ${g.n}. ${g.title}`, piece.replace(/^<h3[\s\S]*?<\/h3>/, ''));
+  }
+}
+for (const [route, html, label] of [['common-errors', md.commonErrors, 'Common errors'], ['troubleshooting', md.troubleshooting, 'Troubleshooting'], ['help', md.help, 'Get help'], ['platform', md.platform, 'The Outlier platform']]) {
+  for (const piece of html.split(/(?=<h2 id=")/)) {
+    const id = /^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/.exec(piece);
+    if (id) kbAdd(route, id[1], id[2], label, piece.replace(/^<h2[\s\S]*?<\/h2>/, ''));
+  }
+}
+kbAdd('help', 'qms', 'The QM team and their working hours', 'Get help', site.qms.map((q) => `${q.name} (${q.contact} on the Outlier Community): ${q.hours}.`));
+for (const u of updates.slice(0, 8)) kbAdd('updates', '', u.title, 'What’s new · ' + u.date, u.html);
+for (const v of site.videos) kbAdd('videos', 'v-' + v.id, v.title, 'Videos', [v.note, v.model, v.os]);
+for (const g of qc.groups) for (const c of g.cards) kbAdd('qc', c.id, c.name, 'How QC reviews · ' + g.title, [c.bodyHtml, ...c.options.map((o) => o.tag + ': ' + o.html)]);
+for (const [k, tr] of Object.entries(sim.tracks)) tr.steps.forEach((s) => kbAdd('task', '', s.name, k === 'uk' ? 'The task, step by step · UK' : 'The task, step by step · Canada & Australia', [s.see, s.do, ...(s.notes || []), ...(s.fields || [])]));
+const kbLinks = [
+  ...Object.values(site.links).filter((l) => l.url).map((l) => ({ label: l.label, url: l.url })),
+  { label: 'Outlier dashboard', url: 'https://app.outlier.ai/dashboard' },
+  { label: 'Outlier Community', url: 'https://community.outlier.ai/' }
+];
+export const kbJson = { hub: HUB_URL, updated: site.updated, links: kbLinks, entries: kb };
+
 /* ---------- assemble ---------- */
 const data = { site, start, guides, guidelines, intro, updates, md, sim, qc, search, built: site.updated };
 
@@ -226,6 +270,7 @@ mkdirSync(join(ROOT, 'dist'), { recursive: true });
 writeFileSync(join(ROOT, 'dist/index.html'), build('web'));
 cpSync(join(ROOT, 'media'), join(ROOT, 'dist/media'), { recursive: true });
 writeFileSync(join(ROOT, 'dist/beekeeper-hub.html'), build('file'));
+writeFileSync(join(ROOT, 'dist/kb.json'), JSON.stringify(kbJson));
 /* GitHub Pages shows 404.html for any address that isn't a file. The old hub had its pages at
    addresses such as /beekeeper-hub/troubleshooting/: send those to the same page here. */
 const oldPages = Object.fromEntries(Object.entries(PATHS).map(([p, r]) => [p.replace(/\//g, ''), r]).filter(([p]) => p));

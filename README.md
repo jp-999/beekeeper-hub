@@ -61,6 +61,12 @@ No framework: the page is plain HTML, CSS and JavaScript in `src/`, and `scripts
 
 The three versions differ only in where their media come from: the site loads pictures and videos from `media/`; the one-file version carries its pictures inside it and streams videos from the web; the Claude version carries its own copies of everything, with smaller copies of the long videos made by `scripts/media.sh` (into `dist/media-claude/`, not kept in the repository). Without them the build still works and the checks still pass (GitHub Actions has no copies); it notes that `dist/claude/` is missing those videos. The animated pictures (the home page's task, the phone screens) are drawn in `src/art.js`, so they cost nothing to load.
 
+## Links to a part of the hub, and the knowledge file
+
+- **Links to a part of a page:** `#page/section` opens a page at a section, for example `#troubleshooting/resetting-an-agent`. `#guide/step-N` opens a guide at a step, for example `#record/step-6`. Guidelines sections keep `#g2-section`.
+- **`kb.json`:** every build writes the hub as a knowledge file: each section with its exact link and full text, plus the project's key links. It's published beside the site at https://jp-999.github.io/beekeeper-hub/kb.json. A test checks that every link in it opens a real place in the hub.
+- **CB support:** [`support/`](support/) has the Google Form and Sheet that sort CBs' problems and draft replies from `kb.json` with Claude. See [support/README.md](support/README.md).
+
 ## Publishing
 
 `.github/workflows/deploy.yml` runs on every push to `main`: it builds and checks the hub, saves `dist/beekeeper-hub.html` when it changed, and publishes to GitHub Pages once Pages is on (**Settings > Pages > Source: GitHub Actions**). A GitHub Pages site is public.
