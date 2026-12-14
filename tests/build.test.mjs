@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { data, warnings, claudeMissing, MEDIA_BASE } = await import('../scripts/build.mjs');
 
-const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'troubleshooting', 'guidelines', 'feedback'];
+const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'troubleshooting', 'guidelines', 'feedback', 'platform'];
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 const G = (n) => data.guidelines.filter((g) => g.n === n)[0];
 

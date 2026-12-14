@@ -121,6 +121,15 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await p.reload(); await p.waitForTimeout(300);
       ok(await p.isChecked('input[data-chk="g14:0"]') && /1 of 20 ticked/.test(await p.textContent('[data-chk-count]')), L + 'a ticked line stays ticked');
 
+      /* The Outlier platform: three cards with their screenshots, and a screenshot opens full size */
+      await p.evaluate(() => { location.hash = 'platform'; }); await p.waitForTimeout(400);
+      const shots = await p.$$eval('.mdcard .md img', (im) => im.map((x) => x.complete && x.naturalWidth > 0));
+      ok(await p.locator('.mdcards.one .mdcard').count() === 3 && shots.length === 3 && shots.every(Boolean), L + `The Outlier platform: 3 cards, ${shots.filter(Boolean).length} of 3 screenshots shown`);
+      await p.locator('.mdcard .md img').last().click(); await p.waitForTimeout(250);
+      const zoomed = await p.evaluate(() => { const d = document.getElementById('zoom'); return !!(d && d.open && d.querySelector('img').naturalWidth > 1000); });
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      ok(zoomed && !(await p.evaluate(() => document.getElementById('zoom').open)), L + 'The Outlier platform: a screenshot opens full size, and Esc closes it');
+
       /* Common errors: one tickable row per error, like the checklist */
       await p.evaluate(() => { location.hash = 'common-errors'; }); await p.waitForTimeout(300);
       ok(await p.locator('.ce-row').count() === 12 && await p.locator('.ce-row input[data-chk]').count() === 12 && await p.locator('.ce-watch video').count() === 1, L + 'Common errors: 12 rows to tick, and the walkthrough above them');

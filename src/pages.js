@@ -6,7 +6,7 @@
   const guide = (id) => D.guides[id];
 
   BH.GROUPS = [
-    { id: 'start', label: 'Start', icon: 'home', pages: ['home', 'start', 'videos', 'updates'] },
+    { id: 'start', label: 'Start', icon: 'home', pages: ['home', 'start', 'platform', 'videos', 'updates'] },
     { id: 'task', label: 'Task', icon: 'task', pages: ['task', 'role', 'record'] },
     { id: 'rate', label: 'Rate', icon: 'star', pages: ['satisfaction', 'rubric', 'country-fit', 'ranking', 'tags'] },
     { id: 'check', label: 'Check', icon: 'check', pages: ['hive-tool', 'common-errors', 'checklist', 'examples', 'qc'] },
@@ -487,6 +487,12 @@
         <div class="links">${s.threads.map((t) => { const l = BH.link(t.link); return l ? BH.ext(l.url, `${I('chat', 22)}<span><b>${esc(t.title)}</b><small>${esc(t.note)}</small></span>`) : `<div class="soonbox">${I('chat', 22)}<span><b>${esc(t.title)}</b><small>${esc(t.note)} Link not published yet.</small></span></div>`; }).join('')}</div>
         <h2 class="sec-h">Which one?</h2>${md(D.md.help)}`;
     }
+  };
+
+  P.platform = {
+    title: 'The Outlier platform', nav: 'Outlier platform', group: 'start', icon: 'users',
+    summary: 'Where everything is: the Outlier dashboard, the Outlier Community and this hub.',
+    render(host) { host.innerHTML = head(this) + cards(D.md.platform).replace('<div class="mdcards">', '<div class="mdcards one">'); }
   };
 
   P.troubleshooting = {
