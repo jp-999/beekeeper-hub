@@ -8,6 +8,8 @@ A Google Form where CBs report a problem, and a Google Sheet that sorts every re
 | 🟢 **Copy & DM** | Claude answered it from the hub. | Copy **Suggested fix**, DM it to the CB on the Outlier Community, set Status to **Sent to CB**. |
 | 🟡 **QM check** | The hub doesn't cover it, or the AI couldn't answer. | A QM replies. If the hub is missing something, the note says what. |
 
+When a problem is finished, tick **Done**, the first column. The row turns grey, gets the date it was done, and puts your Google account in **Handled by** if that's empty. After 2 days, which you can change in **Settings**, it moves to the **📦 Archive** tab on its own. Untick it to open the problem again.
+
 ## Set it up (about 10 minutes)
 
 1. Create a new Google Sheet (in a shared drive, if the team has one) and name it **Beekeeper · CB Support**.
@@ -23,8 +25,9 @@ If CBs can't open the form, it's probably limited to your Google Workspace. Open
 
 - **Dashboard:** what's open in each colour, urgent problems, how many CBs asked without looking first, and the most-asked topics.
 - **🔴 Admin queue:** every open problem only an admin can fix, from both tabs, most urgent first, with what to check. It updates by itself. Change the Status in the problem's own tab.
-- **Task problems** and **Non-task problems:** one row per report. New reports and the half-hourly refresh sort them: open first, then P1 → P3, then oldest first. Finished rows turn grey and sink to the bottom.
-- **Settings:** the form links, AI on or off, the model and effort, and the last refresh.
+- **Task problems** and **Non-task problems:** one row per report, with a **Done** box. New reports and the half-hourly refresh sort them: open first, then P1 → P3, then oldest first. Finished rows turn grey and sink to the bottom until they're archived.
+- **📦 Archive:** finished problems from both tabs, with when they were done and archived, and where they came from. Something archived by mistake? Select it and choose **CB Support → Restore selected archived problems**. It goes back to its tab as New.
+- **Settings:** the form links, AI on or off, the model and effort, how many days before a finished problem is archived, and the last refresh.
 
 ## The form
 

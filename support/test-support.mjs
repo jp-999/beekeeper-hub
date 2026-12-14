@@ -16,7 +16,7 @@ function load(fakes = {}) {
   const ctx = vm.createContext({ console, JSON, Math, Date, String, Number, Array, Object, RegExp, ...fakes });
   vm.runInContext(code, ctx);
   // Top-level consts live in the script's scope, as in Apps Script; expose them to the checks.
-  vm.runInContext('Object.assign(globalThis, { CFG, ACTION, STATUS, Q, KIND, STEPS, ISSUES, COLS, ANSWER_SCHEMA })', ctx);
+  vm.runInContext('Object.assign(globalThis, { CFG, ACTION, STATUS, Q, KIND, STEPS, ISSUES, COLS, ARCHIVE_COLS, ANSWER_SCHEMA })', ctx);
   return ctx;
 }
 const S = load();
@@ -143,4 +143,25 @@ test('end to end: a problem gets a fix with links, or hub links when the AI is u
   ctx.setting_ = () => null;
   fix = ctx.suggestFix(rec);
   assert.ok(!fix.ok && /no Claude API key/.test(fix.note) && /\]\(https:\/\/jp-999/.test(fix.reply) && ctx.actionFor(rec, fix) === ctx.ACTION.qm, JSON.stringify(fix));
+});
+
+test('Done: ticking it finishes a problem, and the archive takes it after the set time', () => {
+  const now = new Date('2026-12-15T12:00:00Z'), day = 24 * 3600 * 1000;
+  let up = S.editUpdates('Done', true, 'New', now);
+  assert.ok(up.Status === 'Done' && +up['Done at'] === +now, 'ticked: Done, with the time');
+  up = S.editUpdates('Done', false, 'Done', now);
+  assert.ok(up.Status === 'New' && up['Done at'] === '', 'unticked: open again');
+  assert.equal(S.editUpdates('Status', 'Done', 'Done', now).Done, true, 'Status Done ticks the box');
+  assert.equal(S.editUpdates('Status', 'Sent to CB', 'Sent to CB', now).Done, false);
+  const cols = S.COLS.task;
+  const row = (status, doneAt, ref) => cols.map((c) => (c === 'Status' ? status : c === 'Done at' ? doneAt : c === 'Ref' ? ref : c === 'Problem' ? 'p' : ''));
+  const rows = [row('Done', new Date(+now - 3 * day), 'r1'), row('Done', new Date(+now - day), 'r2'), row('Done', '', 'r3'),
+    row('New', new Date(+now - 9 * day), 'r4'), row('Done', new Date(+now - 9 * day), '')];
+  const due = S.archiveDue(rows, cols, now, 2);
+  assert.equal(due.move.join(), '0', 'only what was done 2+ days ago moves');
+  assert.equal(due.stamp.join(), '2', 'Done without a date gets one, and waits');
+  assert.equal(S.archiveDue(rows, cols, now, 0).move.join(), '0,1', '0 days: everything done moves at the next refresh');
+  const a = S.toArchiveRow(rows[0], cols, 'Task problems', now);
+  assert.ok(a.length === S.ARCHIVE_COLS.length && a[S.ARCHIVE_COLS.indexOf('From')] === 'Task problems' && a[S.ARCHIVE_COLS.indexOf('Ref')] === 'r1');
+  for (const c of [...S.COLS.task, ...S.COLS.other]) if (!['Done', 'Order'].includes(c)) assert.ok(S.ARCHIVE_COLS.includes(c), `the archive keeps ${c}`);
 });

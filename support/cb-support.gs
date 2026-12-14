@@ -10,6 +10,9 @@
  *                    Copy "Suggested fix" and DM it to the CB on the Outlier Community.
  *   🟡 QM check      The hub doesn't cover it, or the AI couldn't answer. A QM replies.
  *
+ * Tick "Done" when a problem is finished: it turns grey, and after a while (2 days by default,
+ * in Settings) it moves to the Archive tab. CB Support → Restore brings one back.
+ *
  * The suggested fixes use only the Beekeeper Hub's own content (its knowledge file, kb.json),
  * so every answer sends the CB back to the right page, and they learn to look there first.
  *
@@ -31,8 +34,9 @@ const CFG = {
   MAX_TOKENS: 4000,
   EXCERPTS: 8,                // hub sections sent with each problem
   EXCERPT_CHARS: 1400,
-  REFRESH_MINUTES: 30,        // the sheet tidies itself this often: retries, then re-sorts
-  TABS: { task: 'Task problems', other: 'Non-task problems', dash: 'Dashboard', admin: '🔴 Admin queue', settings: 'Settings' }
+  REFRESH_MINUTES: 30,        // the sheet tidies itself this often: retries, archives, re-sorts
+  ARCHIVE_DAYS: 2,            // a problem ticked Done this long ago moves to the Archive tab
+  TABS: { task: 'Task problems', other: 'Non-task problems', dash: 'Dashboard', admin: '🔴 Admin queue', archive: '📦 Archive', settings: 'Settings' }
 };
 
 const ACTION = { admin: '🔴 Admin needed', copy: '🟢 Copy & DM', qm: '🟡 QM check' };
@@ -82,14 +86,18 @@ const ISSUES = {
 
 /* The two working tabs. Column order is what you see; the script finds columns by these names. */
 const COLS = {
-  task: ['Action', 'Priority', 'Received', 'OC username', 'Outlier ID', 'Locale', 'Device', 'Task ID',
+  task: ['Done', 'Action', 'Priority', 'Received', 'OC username', 'Outlier ID', 'Locale', 'Device', 'Task ID',
     'Where in the task', 'Model', 'Problem', 'Blocking', 'Looked first', 'Suggested fix (copy to the CB)',
-    'Hub links', 'Note for the team', 'Status', 'Handled by', 'Screenshot', 'Ref', 'Order'],
-  other: ['Action', 'Priority', 'Received', 'OC username', 'Outlier ID', 'Locale', 'Device', 'Problem type',
+    'Hub links', 'Note for the team', 'Status', 'Handled by', 'Done at', 'Screenshot', 'Ref', 'Order'],
+  other: ['Done', 'Action', 'Priority', 'Received', 'OC username', 'Outlier ID', 'Locale', 'Device', 'Problem type',
     'Problem', 'Since', 'Blocking', 'Suggested fix (copy to the CB)', 'Hub links', 'Note for the team',
-    'Status', 'Handled by', 'Screenshot', 'Ref', 'Order']
+    'Status', 'Handled by', 'Done at', 'Screenshot', 'Ref', 'Order']
 };
-const WIDTH = { Action: 150, Priority: 70, Received: 130, 'OC username': 150, 'Outlier ID': 140, Locale: 90, Device: 170,
+/* The Archive keeps both kinds of problem, so it has every column of both, and where each came from. */
+const ARCHIVE_COLS = ['Archived', 'From', 'Action', 'Priority', 'Received', 'OC username', 'Outlier ID', 'Locale', 'Device',
+  'Task ID', 'Where in the task', 'Model', 'Problem type', 'Since', 'Problem', 'Blocking', 'Looked first',
+  'Suggested fix (copy to the CB)', 'Hub links', 'Note for the team', 'Status', 'Handled by', 'Done at', 'Screenshot', 'Ref'];
+const WIDTH = { Done: 56, 'Done at': 120, Archived: 130, From: 140, Action: 150, Priority: 70, Received: 130, 'OC username': 150, 'Outlier ID': 140, Locale: 90, Device: 170,
   'Task ID': 150, 'Where in the task': 200, Model: 100, 'Problem type': 220, Problem: 340, Since: 95, Blocking: 80,
   'Looked first': 160, 'Suggested fix (copy to the CB)': 440, 'Hub links': 230, 'Note for the team': 260,
   Status: 110, 'Handled by': 110, Screenshot: 150 };
@@ -106,6 +114,7 @@ function onOpen() {
     .addItem('Suggest a fix for the selected rows', 'suggestSelected')
     .addItem('Refresh now (retry, re-sort)', 'refresh')
     .addItem('Open the form', 'openForm')
+    .addItem('Restore selected archived problems', 'restoreSelected')
     .addSeparator()
     .addItem('Add demo problems', 'addDemoProblems')
     .addItem('Remove demo problems', 'removeDemoProblems')
@@ -121,6 +130,7 @@ function setup() {
   ss.setSpreadsheetTimeZone(Session.getScriptTimeZone());
   makeWorkTab_(ss, CFG.TABS.task, COLS.task);
   makeWorkTab_(ss, CFG.TABS.other, COLS.other);
+  makeArchive_(ss);
   makeSettings_(ss);
   const form = makeForm_(ss);
   makeAdminQueue_(ss);
@@ -146,11 +156,14 @@ function makeWorkTab_(ss, name, cols) {
   sh = ss.insertSheet(name);
   sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold').setBackground('#1f1a14').setFontColor('#ffffff').setWrap(true);
   sh.setFrozenRows(1);
-  sh.setFrozenColumns(2);
+  sh.setFrozenColumns(3);
   cols.forEach((c, i) => { if (WIDTH[c]) sh.setColumnWidth(i + 1, WIDTH[c]); });
   const rows = sh.getMaxRows() - 1, col = (c) => cols.indexOf(c) + 1, letter = (c) => colLetter_(col(c));
   sh.getRange(2, 1, rows, cols.length).setVerticalAlignment('top').setWrap(true);
   sh.getRange(2, col('Received'), rows, 1).setNumberFormat('dd mmm, hh:mm');
+  sh.getRange(2, col('Done at'), rows, 1).setNumberFormat('dd mmm, hh:mm');
+  /* Checkbox validation on empty cells: they show an empty box but stay empty, so new rows still go at the end. */
+  sh.getRange(2, col('Done'), rows, 1).setDataValidation(CHECKBOX_()).setHorizontalAlignment('center');
   sh.getRange(2, col('Status'), rows, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUS, true).build());
   sh.getRange(2, col('Action'), rows, 1).setFontWeight('bold');
   sh.hideColumns(col('Ref'), 2);
@@ -172,7 +185,7 @@ function makeSettings_(ss) {
   let sh = ss.getSheetByName(CFG.TABS.settings);
   if (sh) return sh;
   sh = ss.insertSheet(CFG.TABS.settings);
-  sh.getRange(1, 1, 8, 3).setValues([
+  sh.getRange(1, 1, 9, 3).setValues([
     ['Setting', 'Value', 'What it does'],
     ['AI suggested fixes', 'On', 'Off: each problem gets the best-matching hub links only, no AI.'],
     ['Claude model', CFG.MODEL, 'The model that writes the fixes.'],
@@ -180,12 +193,14 @@ function makeSettings_(ss) {
     ['Hub knowledge file', CFG.KB_URL, 'Everything the AI may use. The hub updates it on every change.'],
     ['Form for CBs', '', 'Share this link.'],
     ['Edit the form', '', 'For the team.'],
-    ['Last refresh', '', 'The sheet retries and re-sorts every ' + CFG.REFRESH_MINUTES + ' minutes.']
+    ['Archive done problems after (days)', CFG.ARCHIVE_DAYS, 'Ticked Done this long ago → moved to the Archive tab. 0: at the next refresh.'],
+    ['Last refresh', '', 'The sheet retries, archives and re-sorts every ' + CFG.REFRESH_MINUTES + ' minutes.']
   ]);
   sh.getRange(1, 1, 1, 3).setFontWeight('bold').setBackground('#1f1a14').setFontColor('#ffffff');
   sh.setColumnWidth(1, 170); sh.setColumnWidth(2, 420); sh.setColumnWidth(3, 420);
   sh.getRange('B2').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['On', 'Off'], true).build());
   sh.getRange('B4').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['low', 'medium', 'high'], true).build());
+  sh.getRange('B8').setDataValidation(SpreadsheetApp.newDataValidation().requireNumberGreaterThanOrEqualTo(0).build());
   return sh;
 }
 
@@ -305,6 +320,8 @@ function makeDashboard_(ss) {
   const tCol = (c) => T + colLetter_(COLS.task.indexOf(c) + 1) + '2:' + colLetter_(COLS.task.indexOf(c) + 1);
   const oCol = (c) => O + colLetter_(COLS.other.indexOf(c) + 1) + '2:' + colLetter_(COLS.other.indexOf(c) + 1);
   const open = (f, v) => 'COUNTIFS(' + f('Action') + ',"' + v + '",' + f('Status') + ',"<>Done",' + f('Status') + ',"<>Sent to CB")';
+  const A = "'" + CFG.TABS.archive + "'!", aCol = (c) => A + colLetter_(ARCHIVE_COLS.indexOf(c) + 1) + '2:' + colLetter_(ARCHIVE_COLS.indexOf(c) + 1);
+  const allTask = '(COUNTA(' + tCol('Ref') + ')+COUNTIF(' + aCol('From') + ',"' + CFG.TABS.task + '"))';
   const openP = (f, v) => 'COUNTIFS(' + f('Priority') + ',"' + v + '",' + f('Status') + ',"<>Done",' + f('Status') + ',"<>Sent to CB")';
   const rows = [
     ['CB Support · at a glance', ''],
@@ -316,23 +333,24 @@ function makeDashboard_(ss) {
     ['P1 (urgent) still open', '=' + openP(tCol, 'P1') + '+' + openP(oCol, 'P1')],
     ['', ''],
     ['All time', ''],
-    ['Task problems', '=COUNTA(' + tCol('Ref') + ')'],
-    ['Non-task problems', '=COUNTA(' + oCol('Ref') + ')'],
-    ['Asked without looking first', '=IFERROR(COUNTIF(' + tCol('Looked first') + ',"*didn\'t look*")/COUNTA(' + tCol('Ref') + '),0)'],
-    ['Answered from the hub (green)', '=IFERROR(COUNTIF(' + tCol('Action') + ',"' + ACTION.copy + '")/COUNTA(' + tCol('Ref') + '),0)'],
+    ['Task problems', '=' + allTask],
+    ['Non-task problems', '=COUNTA(' + oCol('Ref') + ')+COUNTIF(' + aCol('From') + ',"' + CFG.TABS.other + '")'],
+    ['Done and archived', '=COUNTA(' + aCol('Ref') + ')'],
+    ['Asked without looking first', '=IFERROR((COUNTIF(' + tCol('Looked first') + ',"*didn\'t look*")+COUNTIF(' + aCol('Looked first') + ',"*didn\'t look*"))/' + allTask + ',0)'],
+    ['Answered from the hub (green)', '=IFERROR((COUNTIF(' + tCol('Action') + ',"' + ACTION.copy + '")+COUNTIFS(' + aCol('Action') + ',"' + ACTION.copy + '",' + aCol('From') + ',"' + CFG.TABS.task + '"))/' + allTask + ',0)'],
     ['', ''],
     ['Most asked about (task problems)', ''],
-    ['=IFERROR(QUERY({' + tCol('Where in the task') + '},"select Col1, count(Col1) where Col1 is not null group by Col1 order by count(Col1) desc label count(Col1) \'\'",0),"No task problems yet")', ''],
+    ['=IFERROR(QUERY({' + tCol('Where in the task') + ';' + aCol('Where in the task') + '},"select Col1, count(Col1) where Col1 is not null group by Col1 order by count(Col1) desc label count(Col1) \'\'",0),"No task problems yet")', ''],
   ];
   sh.getRange(1, 1, rows.length, 2).setValues(rows);
   sh.getRange('A1').setFontSize(16).setFontWeight('bold');
-  ['A3', 'A9', 'A15'].forEach((a) => sh.getRange(a).setFontWeight('bold').setFontColor('#8a5a00'));
+  ['A3', 'A9', 'A16'].forEach((a) => sh.getRange(a).setFontWeight('bold').setFontColor('#8a5a00'));
   sh.getRange('B3').setFontWeight('bold').setFontColor('#8a5a00');
   sh.getRange('A4:B4').setBackground('#fde0dc');
   sh.getRange('A5:B5').setBackground('#e2f4e4');
   sh.getRange('A6:B6').setBackground('#fff4d6');
-  sh.getRange('B12:B13').setNumberFormat('0%');
-  sh.getRange('B4:B13').setFontWeight('bold').setHorizontalAlignment('left');
+  sh.getRange('B13:B14').setNumberFormat('0%');
+  sh.getRange('B4:B14').setFontWeight('bold').setHorizontalAlignment('left');
   sh.setColumnWidth(1, 330); sh.setColumnWidth(2, 120);
   sh.getRange('D3').setValue('How it works').setFontWeight('bold').setFontColor('#8a5a00');
   sh.getRange('D4:D7').setValues([
@@ -393,10 +411,12 @@ function addAndSuggest_(ss, rec) {
       'Outlier ID': rec.outlierId, 'Locale': rec.locale, 'Device': rec.device, 'Task ID': rec.taskId,
       'Where in the task': rec.step, 'Model': rec.model, 'Problem type': rec.issue, 'Problem': rec.problem,
       'Since': rec.since, 'Blocking': rec.blocking, 'Looked first': rec.looked, 'Status': 'New',
-      'Note for the team': 'Writing a suggested fix…', 'Screenshot': rec.link, 'Ref': rec.ref, 'Order': 0
+      'Note for the team': 'Writing a suggested fix…', 'Screenshot': rec.link, 'Ref': rec.ref, 'Order': 0,
+      'Done': false, 'Done at': ''
     };
     const row = cols.map((c) => (values[c] !== undefined ? values[c] : ''));
     sh.appendRow(row);
+    sh.getRange(sh.getLastRow(), cols.indexOf('Done') + 1).setDataValidation(CHECKBOX_());
   } finally { lock.releaseLock(); }
   const fix = suggestFix(rec);
   writeFix_(sh, cols, rec.ref, fix, rec);
@@ -739,6 +759,7 @@ function refresh() {
   const ss = SpreadsheetApp.getActiveSpreadsheet(), started = Date.now();
   const keyNow = !!PropertiesService.getScriptProperties().getProperty('ANTHROPIC_API_KEY');
   const aiOn = String(setting_('AI suggested fixes') || 'On') !== 'Off';
+  archiveDone_(ss);
   [['task', CFG.TABS.task], ['other', CFG.TABS.other]].forEach((t) => {
     const sh = ss.getSheetByName(t[1]);
     if (!sh) return;
@@ -794,6 +815,134 @@ function openForm() {
   const ui = SpreadsheetApp.getUi();
   if (!url) { ui.alert('Run CB Support → Set up the form and sheet first.'); return; }
   ui.showModalDialog(HtmlService.createHtmlOutput('<p style="font-family:sans-serif">Form for CBs:<br><a href="' + url + '" target="_blank">' + url + '</a></p>').setWidth(520).setHeight(120), 'CB Support');
+}
+
+/* ======================================================================================
+   Done, and the archive
+   ====================================================================================== */
+
+function CHECKBOX_() { return SpreadsheetApp.newDataValidation().requireCheckbox().build(); }
+
+/* Ticking Done (or setting Status to Done) finishes a problem and starts the clock for the archive.
+   Unticking it opens it again. A simple trigger: it runs for every edit, so it returns early. */
+function onEdit(e) {
+  if (!e || !e.range) return;
+  const sh = e.range.getSheet(), name = sh.getName();
+  const tab = name === CFG.TABS.task ? 'task' : name === CFG.TABS.other ? 'other' : null;
+  if (!tab) return;
+  const cols = COLS[tab], cDone = cols.indexOf('Done') + 1, cStatus = cols.indexOf('Status') + 1;
+  const c0 = e.range.getColumn(), nC = e.range.getNumColumns(), touches = (c) => c >= c0 && c < c0 + nC;
+  if (!touches(cDone) && !touches(cStatus)) return;
+  let who = '';
+  try { who = Session.getActiveUser().getEmail(); } catch (err) { /* not shared with every account */ }
+  const first = Math.max(2, e.range.getRow()), last = e.range.getRow() + e.range.getNumRows() - 1;
+  for (let r = first; r <= last; r++) {
+    const row = sh.getRange(r, 1, 1, cols.length).getValues()[0];
+    if (!row[cols.indexOf('Ref')]) continue;
+    const by = touches(cDone) ? 'Done' : 'Status';
+    const up = editUpdates(by, row[(by === 'Done' ? cDone : cStatus) - 1], row[cStatus - 1], new Date());
+    Object.keys(up).forEach((k) => sh.getRange(r, cols.indexOf(k) + 1).setValue(up[k]));
+    if (up.Status === 'Done' || up.Done === true) {
+      if (who && !row[cols.indexOf('Handled by')]) sh.getRange(r, cols.indexOf('Handled by') + 1).setValue(who);
+    }
+  }
+}
+
+/* What else changes when Done or Status is edited by hand. */
+function editUpdates(by, value, status, now) {
+  if (by === 'Done') {
+    if (value === true || String(value).toUpperCase() === 'TRUE') return { Status: 'Done', 'Done at': now };
+    return status === 'Done' ? { Status: 'New', 'Done at': '' } : { 'Done at': '' };
+  }
+  if (by === 'Status') return value === 'Done' ? { Done: true, 'Done at': now } : { Done: false, 'Done at': '' };
+  return {};
+}
+
+function makeArchive_(ss) {
+  let sh = ss.getSheetByName(CFG.TABS.archive);
+  if (sh) return sh;
+  sh = ss.insertSheet(CFG.TABS.archive);
+  sh.getRange(1, 1, 1, ARCHIVE_COLS.length).setValues([ARCHIVE_COLS]).setFontWeight('bold').setBackground('#5f5a52').setFontColor('#ffffff').setWrap(true);
+  sh.setFrozenRows(1);
+  ARCHIVE_COLS.forEach((c, i) => { if (WIDTH[c]) sh.setColumnWidth(i + 1, WIDTH[c]); });
+  const rows = sh.getMaxRows() - 1, col = (c) => ARCHIVE_COLS.indexOf(c) + 1;
+  sh.getRange(2, 1, rows, ARCHIVE_COLS.length).setVerticalAlignment('top').setWrap(true).setFontColor('#55524d');
+  ['Archived', 'Received', 'Done at'].forEach((c) => sh.getRange(2, col(c), rows, 1).setNumberFormat('dd mmm yyyy, hh:mm'));
+  sh.hideColumns(col('Ref'));
+  sh.setTabColor('#8d877e');
+  return sh;
+}
+
+/* Which rows go to the archive: Done at least `days` ago. A row marked Done with no date gets one now. */
+function archiveDue(rows, cols, now, days) {
+  const out = { move: [], stamp: [] }, iS = cols.indexOf('Status'), iD = cols.indexOf('Done at'), iR = cols.indexOf('Ref');
+  rows.forEach((row, i) => {
+    if (String(row[iS]) !== 'Done' || !row[iR]) return;
+    const at = row[iD] ? new Date(row[iD]) : null;
+    if (!at || isNaN(at.getTime())) { out.stamp.push(i); return; }
+    if (now.getTime() - at.getTime() >= days * 24 * 3600 * 1000) out.move.push(i);
+  });
+  return out;
+}
+
+function toArchiveRow(row, cols, from, now) {
+  return ARCHIVE_COLS.map((c) => (c === 'Archived' ? now : c === 'From' ? from : cols.indexOf(c) >= 0 ? row[cols.indexOf(c)] : ''));
+}
+
+/* Moves finished problems to the archive, with their hub links still clickable. Returns how many moved. */
+function archiveDone_(ss) {
+  const raw = setting_('Archive done problems after (days)'), set = Number(raw);
+  const days = raw === null || raw === '' || isNaN(set) || set < 0 ? CFG.ARCHIVE_DAYS : set;   // missing or blank: the default
+  const arch = makeArchive_(ss), now = new Date();
+  let moved = 0;
+  [['task', CFG.TABS.task], ['other', CFG.TABS.other]].forEach((t) => {
+    const sh = ss.getSheetByName(t[1]), cols = COLS[t[0]];
+    if (!sh || sh.getLastRow() < 2) return;
+    const lock = LockService.getScriptLock();
+    lock.waitLock(30000);
+    try {
+      const n = sh.getLastRow() - 1, rows = sh.getRange(2, 1, n, cols.length).getValues();
+      const links = sh.getRange(2, cols.indexOf('Hub links') + 1, n, 1).getRichTextValues();
+      const due = archiveDue(rows, cols, now, days);
+      due.stamp.forEach((i) => sh.getRange(i + 2, cols.indexOf('Done at') + 1).setValue(now));
+      if (!due.move.length) return;
+      const out = due.move.map((i) => toArchiveRow(rows[i], cols, t[1], now));
+      const start = arch.getLastRow() + 1, need = start + out.length - 1 - arch.getMaxRows();
+      if (need > 0) arch.insertRowsAfter(arch.getMaxRows(), need);
+      arch.getRange(start, 1, out.length, ARCHIVE_COLS.length).setValues(out);
+      arch.getRange(start, ARCHIVE_COLS.indexOf('Hub links') + 1, out.length, 1).setRichTextValues(due.move.map((i) => [links[i][0]]));
+      if (sh.getMaxRows() - due.move.length < 2) sh.insertRowsAfter(sh.getMaxRows(), due.move.length);
+      due.move.slice().sort((a, b) => b - a).forEach((i) => sh.deleteRow(i + 2));
+      moved += out.length;
+    } finally { lock.releaseLock(); }
+  });
+  return moved;
+}
+
+/* Brings archived problems back to their own tab as New, for anything archived by mistake. */
+function restoreSelected() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getActiveSheet(), ui = SpreadsheetApp.getUi();
+  if (sh.getName() !== CFG.TABS.archive) { ui.alert('Select the problems to bring back in the "' + CFG.TABS.archive + '" tab first.'); return; }
+  const range = sh.getActiveRange(), first = Math.max(2, range.getRow()), last = range.getRow() + range.getNumRows() - 1;
+  if (last < first) return;
+  const rows = sh.getRange(first, 1, last - first + 1, ARCHIVE_COLS.length).getValues();
+  const links = sh.getRange(first, ARCHIVE_COLS.indexOf('Hub links') + 1, last - first + 1, 1).getRichTextValues();
+  let back = 0;
+  rows.forEach((row, k) => {
+    const from = String(row[ARCHIVE_COLS.indexOf('From')]), tab = from === CFG.TABS.task ? 'task' : from === CFG.TABS.other ? 'other' : null;
+    const dest = tab && ss.getSheetByName(from);
+    if (!dest) return;
+    const cols = COLS[tab];
+    dest.appendRow(cols.map((c) => (c === 'Done' ? false : c === 'Done at' ? '' : c === 'Status' ? 'New' : c === 'Order' ? 0
+      : ARCHIVE_COLS.indexOf(c) >= 0 ? row[ARCHIVE_COLS.indexOf(c)] : '')));
+    const r = dest.getLastRow();
+    dest.getRange(r, cols.indexOf('Done') + 1).setDataValidation(CHECKBOX_());
+    dest.getRange(r, cols.indexOf('Hub links') + 1).setRichTextValue(links[k][0]);
+    back++;
+  });
+  if (back) sh.deleteRows(first, last - first + 1);
+  [['task', CFG.TABS.task], ['other', CFG.TABS.other]].forEach((t) => { const d = ss.getSheetByName(t[1]); if (d) sortTab_(d, COLS[t[0]]); });
+  ss.toast('Brought back ' + back + ' problem' + (back === 1 ? '' : 's') + '.', 'CB Support');
 }
 
 /* A few realistic problems, to show the team how it works. Remove them with the menu. */
