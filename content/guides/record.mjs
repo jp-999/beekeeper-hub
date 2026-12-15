@@ -112,7 +112,7 @@ export default {
         'Don’t send the model more messages once the conversation is over.',
         'Muse: don’t write N/A. No link? Write “No share option in Muse”.'
       ],
-      visual: { kind: 'image', src: 'media/troubleshooting/muse-share-example.png', alt: 'Asking Muse to pull the whole chat into one shareable link, then approving the publish step' },
+      visual: { kind: 'image', src: 'media/troubleshooting/muse-publish-step.png', alt: 'Muse’s reply about the publish step: you approve it with one tap, and it creates a public link anyone with the link can open' },
       more: { label: 'Getting the Conversation Link', route: 'g2-getting-the-conversation-link' }
     },
     {
