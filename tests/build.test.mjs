@@ -169,6 +169,17 @@ test('Ask the QM team: the exact form link, the six real screenshots, the form\'
   assert.ok(!kb.entries.some((e) => /#ask\b/.test(e.url)) && !JSON.stringify(kb).includes(a.formUrl), 'the knowledge file is unchanged');
 });
 
+test('Muse\'s shareable link: step 2 sends the new prompt, its picture is in every build, and the old prompt is gone', () => {
+  const page = data.md.troubleshooting;
+  assert.ok(page.includes('Send one last message such as <em>&quot;can you please turn this full chat into a shareable link without changing anything?&quot;</em>'), 'step 2 sends the new prompt');
+  const pics = [...page.matchAll(/<img src="(media\/troubleshooting\/[^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(pics, ['media/troubleshooting/muse-publish-step.png'], 'one picture: Muse\'s reply about the publish step');
+  for (const p of pics) assert.ok(existsSync(join(ROOT, p)) && existsSync(join(ROOT, 'dist', p)) && existsSync(join(ROOT, 'dist/claude', p)), `${p} is in the repo and the builds`);
+  for (const f of ['dist/index.html', 'dist/beekeeper-hub.html', 'dist/claude/index.html', 'dist/kb.json'])
+    assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('pull together the full chat'), `${f}: no trace of the old prompt`);
+  assert.ok(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8').includes('can you please turn this full chat into a shareable link without changing anything?'), 'the knowledge file has the new prompt');
+});
+
 test('the old hub\'s addresses still lead to the same page', () => {
   const html = readFileSync(join(ROOT, 'dist/404.html'), 'utf8');
   const pages = JSON.parse(/var pages = (\{[^;]*\});/.exec(html)[1]);

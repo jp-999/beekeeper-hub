@@ -14,12 +14,12 @@ Muse has no Share button for a chat. To get a public link for the Conversation L
 > The page is a snapshot: it won't update if you keep chatting. Make it once every next step is done and the user goal is met.
 
 1. **Finish the conversation first** (all next steps done, user goal met).
-2. **Ask Muse for the link.** Send one last message such as *"How would you pull together the full chat into a link that I could share?"* Muse turns the full transcript into a clean, readable page.
+2. **Ask Muse for the link.** Send one last message such as *"can you please turn this full chat into a shareable link without changing anything?"* Muse turns the full transcript into a clean, readable page.
 3. **Approve the publish step.** Muse publishes the page from its **Share** menu. That needs your **one-tap approval** each time, and it creates a public link anyone with the link can open. Approve it.
 4. **Check the page.** Open the link and confirm it shows the whole conversation, every turn from Turn 1 to the end.
 5. **Paste the public link in the Conversation Link field.**
 
-![Example: ask the agent to pull the whole chat into one shareable link, then approve the publish step to get a public page](media/troubleshooting/muse-share-example.png)
+![Muse's reply about the publish step: it turns the full transcript into a clean, readable page that you publish from its Share menu. Publishing needs your one-tap approval each time and creates a public link anyone with the link can open. The page won't update if you keep chatting.](media/troubleshooting/muse-publish-step.png)
 
 A finished Muse share page is a public link like this one: [muse.ai/s/lottery-ticket-conversation…](https://muse.ai/s/lottery-ticket-conversation-ie6xqxekxoxexlxjxc/zjpE-CnRFWWILYOTHsrWqDL5y3EAzcgyUhd1z4gMEwM)
 
