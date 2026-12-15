@@ -93,7 +93,7 @@
             <h1>Your Beekeeper task, one clear step at a time.</h1>
             <p>Set up, run the chats on your phone, rate, and check, with a video, a picture or an example at every step.</p>
             <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a><a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a></div>
-            <p class="h-sub">${wr ? BH.ext(wr.url, `${I('meet', 16)} Stuck? Ask a QM live in the War Room`) : ''}</p>
+            <p class="h-sub">${D.faq && D.faq.entries.length ? `<a href="#troubleshooting">${I('search', 16)} Got a problem? Type it, get the answer</a>` : ''}${wr ? BH.ext(wr.url, `${I('meet', 16)} Stuck? Ask a QM live in the War Room`) : ''}</p>
           </div>
           <div class="h-art">${BH.art.hero()}</div>
         </section>
@@ -472,6 +472,7 @@
       const s = D.site, wr = BH.link('warRoom');
       const oh = s.officeHours || {};
       host.innerHTML = head(this) + `
+        ${D.faq && D.faq.entries.length ? `<section class="wr faq-card"><span class="ic">${I('search', 28)}</span><div><h2>Type your problem</h2><p>The Troubleshooting FAQ shows the answer as you type: ${D.faq.entries.length} answers from Common errors, the guidelines and this hub.</p></div><a class="btn pri" href="#troubleshooting">Search the FAQ</a></section>` : ''}
         <section class="wr ask-card"><span class="ic">${I('flag', 28)}</span><div><h2>Ask the QM team</h2><p>A problem the hub doesn’t solve, or a feedback dispute? Here’s how to report it.</p></div><a class="btn pri" href="#ask">Ask the QM team</a></section>
         ${wr ? `<section class="wr"><span class="ic">${I('meet', 28)}</span><div><h2>War Room</h2><p>Ask a QM live. Bring your Conversation ID.</p></div>${BH.ext(wr.url, `Join ${I('ext', 16)}`, 'btn pri')}</section>` : ''}
         <h2 class="sec-h" id="office-hours">Office hours</h2>
@@ -548,8 +549,11 @@
   };
 
   P.troubleshooting = {
-    title: 'Troubleshooting', group: 'help', icon: 'tool', summary: 'The Conversation Link, the PDF, resetting an agent, and what to do when you can’t see Agent Gemini.',
-    render(host) { host.innerHTML = head(this) + cards(D.md.troubleshooting); }
+    title: 'Troubleshooting', group: 'help', icon: 'tool', summary: 'Find the answer to a problem in your task, or follow the step-by-step fixes below: links, PDFs, resetting an agent and Agent Gemini access.',
+    render(host) {
+      host.innerHTML = head(this) + (BH.faqWidget ? '<div class="faq-host"></div><h2 class="sec-h" id="fixes">Step-by-step fixes</h2>' : '') + cards(D.md.troubleshooting);
+      if (BH.faqWidget) BH.faqWidget(BH.$('.faq-host', host));
+    }
   };
 
   P.guidelines = {

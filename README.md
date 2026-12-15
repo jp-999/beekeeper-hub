@@ -28,6 +28,8 @@ The switch at the top right turns the hub light or dark and remembers the choice
 
 Search (press `/`) covers every page, guide step, guideline section, video and QM. Ticked checklists, guide positions and your phone type are remembered in the browser only.
 
+**Troubleshooting FAQ** (`#troubleshooting`): a CB types their problem and the matching questions narrow as they type ("Gemini" shows only Gemini questions, "Gemini link" only those about its link), with the best answer shown at once under the list and a button that opens the right page of the hub. It forgives capitals, typos ("gemni lnk" says *Showing results for gemini link*), plurals, word order, words run together and filler words, so a whole question works too ("where do I find the Gemini link?"). Nothing is generated: the questions and answers are written by the team in [`content/faq.json`](content/faq.json). When the FAQ has little for the words typed, it lists the hub's pages that match; with nothing at all, it says *No results found*. Every answer has its own link (`#troubleshooting/faq-<id>`), and the hub's top search shows the best answers first, typos and all. The search code is in `src/faq.js`.
+
 **Ask the QM team** (`#ask`, or `/ask/`) opens from the home page's hero, the Help page and search. Its words, the form's link and its screenshots are in [`content/guides/ask.mjs`](content/guides/ask.mjs); the screenshots are in `media/ask/` and load only when the page is opened. Click or tap one to see it full size.
 
 ## Changing the content
@@ -45,9 +47,10 @@ Search (press `/`) covers every page, guide step, guideline section, video and Q
 | The guidelines, Common errors, Troubleshooting, Help, What's new | `content/source/*.md`, copied from the team's Beekeeper hub. `[text](section:2#evidence-rules)` links to a guidelines section, `[text](config:warRoom)` to a link in `site.json`, `- [ ]` makes a checklist line. |
 | (for reference) | `content/source/start.md` and `onboarding.md` are the team's original onboarding pages, which the Start now journey was written from. The build doesn't use them. |
 | The task walkthrough and the QC guide | `content/task-simulation.json`, `content/qc-guide.json` |
+| The Troubleshooting FAQ | `content/faq.json` → `entries`. Each entry: `id` (unique, lowercase-with-hyphens; never rename one, it is the link to the answer), `topic` (one of `topics`), `question` (how a CB would ask it, ending with `?`), `phrasings` (other ways people type the same problem), `tags` (lowercase keywords; name a model only if the entry is about it), `answer` (Markdown: `**bold**`, lists), `links` (hub addresses such as `g2-getting-the-conversation-link`, `troubleshooting/resetting-an-agent`, `record/step-6`; the first is the main *Open* button), `source` (where the answer comes from, for reviewers), and optionally `error` (the Common errors number) and `note` (for the team only, never shown). `popular`: the questions shown before anyone types. `synonyms`: groups of words that find each other, such as `["recording", "video"]`. Add, edit or remove entries without touching any code. |
 | Pictures | `media/`. Use PNG, JPEG or WebP. |
 
-Then run `npm run build` and `npm test`. The test fails on any link to a page, section or sub-section that doesn't exist, any missing picture, poster or video, a Claude version that would load anything from another site, and any decision helper that doesn't reach an answer.
+Then run `npm run build` and `npm test`. The test fails on any link to a page, section or sub-section that doesn't exist, any FAQ entry with a missing field, an unknown topic or a link to nowhere, any missing picture, poster or video, a Claude version that would load anything from another site, and any decision helper that doesn't reach an answer.
 
 ## Building
 

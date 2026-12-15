@@ -1,0 +1,310 @@
+{
+  "about": [
+    "Troubleshooting FAQ: the questions and answers CBs find by typing on the hub's Troubleshooting page. Nothing is generated: what is written here is what they see.",
+    "One entry per question. id: unique, lowercase words joined by hyphens; never reuse or rename one, it is the link to the answer. topic: one of the topics below. question: how a CB would ask it, ending with ?. phrasings: other ways people type the same problem. tags: lowercase keywords; only name a model if the entry is really about it. answer: Markdown (**bold**, `code`, numbered and bullet lists). links: hub addresses, the first is the main Open button. source: where the answer comes from, for reviewers. error: the Common errors number, if any. note: for the team only, never shown.",
+    "Hub addresses look like g2-getting-the-conversation-link, troubleshooting/resetting-an-agent, record/step-6 or common-errors/3-record-the-whole-run. npm test lists any address that does not exist and any entry that is missing a field.",
+    "synonyms: groups of words or phrases that find each other in a search. popular: the ids shown before anyone types."
+  ],
+  "topics": [
+    {
+      "id": "setup",
+      "label": "Before you start",
+      "icon": "rocket"
+    },
+    {
+      "id": "conversation",
+      "label": "The conversation",
+      "icon": "chat"
+    },
+    {
+      "id": "recording",
+      "label": "Recording",
+      "icon": "record"
+    },
+    {
+      "id": "evidence",
+      "label": "Links, PDFs & files",
+      "icon": "copy"
+    },
+    {
+      "id": "rating",
+      "label": "Satisfaction & issues",
+      "icon": "star"
+    },
+    {
+      "id": "tags",
+      "label": "Tags",
+      "icon": "tags"
+    },
+    {
+      "id": "rubric",
+      "label": "Rubric",
+      "icon": "rubric"
+    },
+    {
+      "id": "country-fit",
+      "label": "Country fit",
+      "icon": "fit"
+    },
+    {
+      "id": "ranking",
+      "label": "Ranking & SxS",
+      "icon": "ranking"
+    },
+    {
+      "id": "feedback",
+      "label": "Send-backs & feedback",
+      "icon": "redo"
+    },
+    {
+      "id": "help",
+      "label": "Help & contacts",
+      "icon": "help"
+    }
+  ],
+  "popular": [
+    "dev-gemini-link",
+    "dev-muse-link",
+    "dev-turn1"
+  ],
+  "synonyms": [
+    [
+      "link",
+      "url",
+      "sharelink"
+    ],
+    [
+      "recording",
+      "video",
+      "screen recording",
+      "screen record",
+      "screenrecording",
+      "screen capture"
+    ],
+    [
+      "pdf",
+      "transcript",
+      "trajectory"
+    ],
+    [
+      "sent back",
+      "send back",
+      "sendback",
+      "rejected",
+      "returned",
+      "bounced",
+      "rework"
+    ],
+    [
+      "sxs",
+      "side by side",
+      "sxsxs"
+    ],
+    [
+      "n/a",
+      "not applicable"
+    ],
+    [
+      "n/r",
+      "not relevant"
+    ],
+    [
+      "turn 1",
+      "first turn",
+      "first message",
+      "first prompt",
+      "opening prompt",
+      "pre-seeded prompt",
+      "preseeded prompt",
+      "turn one"
+    ],
+    [
+      "phone",
+      "mobile",
+      "smartphone",
+      "cellphone"
+    ],
+    [
+      "rubric",
+      "criteria",
+      "criterion"
+    ],
+    [
+      "war room",
+      "warroom",
+      "google meet",
+      "live help"
+    ],
+    [
+      "oc",
+      "outlier community",
+      "discourse"
+    ],
+    [
+      "dm",
+      "direct message",
+      "private message",
+      "pm"
+    ],
+    [
+      "dispute",
+      "disagree",
+      "appeal",
+      "contest",
+      "challenge"
+    ],
+    [
+      "pay",
+      "payment",
+      "paying",
+      "paid",
+      "purchase",
+      "buy",
+      "charge"
+    ],
+    [
+      "notification",
+      "notifications",
+      "popup",
+      "pop up",
+      "banner"
+    ],
+    [
+      "do not disturb",
+      "dnd",
+      "focus mode",
+      "silent mode"
+    ],
+    [
+      "cut off",
+      "cutoff",
+      "truncated",
+      "incomplete",
+      "missing turns"
+    ],
+    [
+      "log in",
+      "login",
+      "sign in",
+      "signin",
+      "credentials"
+    ],
+    [
+      "refuse",
+      "refused",
+      "refusal",
+      "declined",
+      "wont do"
+    ],
+    [
+      "typo",
+      "misspelled",
+      "misspelt",
+      "spelling mistake"
+    ],
+    [
+      "delete",
+      "remove",
+      "clear",
+      "wipe"
+    ],
+    [
+      "model a",
+      "agent gemini"
+    ],
+    [
+      "model b",
+      "muse"
+    ],
+    [
+      "model c",
+      "dots"
+    ]
+  ],
+  "entries": [
+    {
+      "id": "dev-gemini-link",
+      "topic": "evidence",
+      "question": "Where do I find the Agent Gemini share link?",
+      "phrasings": [
+        "gemini share link",
+        "gemini conversation link",
+        "gemini link not available"
+      ],
+      "tags": [
+        "agent gemini",
+        "gemini",
+        "conversation link",
+        "n/a"
+      ],
+      "answer": "Agent Gemini has **no share option**, so there is no link to find. Write **N/A** in the Conversation Link field.\n\nYour recording must still show the agent selection and the whole conversation.",
+      "links": [
+        "troubleshooting/agent-gemini-and-dots-no-share-option",
+        "g2-getting-the-conversation-link"
+      ],
+      "source": "dev",
+      "error": 7
+    },
+    {
+      "id": "dev-muse-link",
+      "topic": "evidence",
+      "question": "How do I get a shareable link from Muse?",
+      "phrasings": [
+        "muse share link",
+        "muse link",
+        "muse conversation link"
+      ],
+      "tags": [
+        "muse",
+        "conversation link",
+        "share link"
+      ],
+      "answer": "1. Finish the conversation first.\n2. Send one last message such as *\"can you please turn this full chat into a shareable link without changing anything?\"*\n3. Approve the publish step.\n4. Check the page.\n5. Paste the public link in the Conversation Link field.",
+      "links": [
+        "troubleshooting/muse-get-a-shareable-link"
+      ],
+      "source": "dev"
+    },
+    {
+      "id": "dev-pdf-cut",
+      "topic": "evidence",
+      "question": "My PDF is cut off or missing turns. What do I do?",
+      "phrasings": [
+        "pdf cut off",
+        "pdf incomplete",
+        "pdf missing turns"
+      ],
+      "tags": [
+        "trajectory pdf",
+        "pdf"
+      ],
+      "answer": "Ask the agent to create it again, then check every message and reply is there in full before you upload.",
+      "links": [
+        "troubleshooting/sharing-your-chats-as-a-pdf"
+      ],
+      "source": "dev",
+      "error": 9
+    },
+    {
+      "id": "dev-turn1",
+      "topic": "conversation",
+      "question": "Can I retype Turn 1 instead of pasting it?",
+      "phrasings": [
+        "turn 1 typo",
+        "retyped turn 1",
+        "dictated turn 1"
+      ],
+      "tags": [
+        "turn 1",
+        "prompt"
+      ],
+      "answer": "No. **Copy the pre-seeded prompt word for word.** Retyping or dictating changes words, and that invalidates the conversation.",
+      "links": [
+        "common-errors/5-send-turn-1-exactly-as-given",
+        "record/step-3"
+      ],
+      "source": "dev",
+      "error": 5
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 // Content and link checks: npm test
 // Builds the hub, then checks that every page, section link, anchor, picture and video it uses exists.
 import { test } from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -178,6 +179,55 @@ test('Muse\'s shareable link: step 2 sends the new prompt, its picture is in eve
   for (const f of ['dist/index.html', 'dist/beekeeper-hub.html', 'dist/claude/index.html', 'dist/kb.json'])
     assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('pull together the full chat'), `${f}: no trace of the old prompt`);
   assert.ok(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8').includes('can you please turn this full chat into a shareable link without changing anything?'), 'the knowledge file has the new prompt');
+});
+
+/* The FAQ's search, run exactly as the page runs it (src/faq.js), on the real data. */
+const faqWin = { BH: { data, esc: (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), icon: () => '' } };
+vm.runInNewContext(readFileSync(join(ROOT, 'src/faq.js'), 'utf8'), { window: faqWin });
+const ENG = faqWin.BH.faqEngine, FAQ = faqWin.BH.faq;
+
+test('the FAQ search: capitals, typos, filler words, plurals, word order and synonyms; it narrows as you type', () => {
+  const docs = [
+    { id: 'g', t: 'Where do I find the Agent Gemini share link?' }, { id: 'm', t: 'How do I get a shareable link from Muse?' },
+    { id: 'p', t: 'My PDF is cut off. What do I do?' }, { id: 'r', t: 'When do I start the screen recording?' },
+    { id: 'd', t: 'Where is the Dot tab in ChatGPT?' }, { id: 's', t: 'Gemini (New) is missing from the sidebar' },
+    { id: 'x', t: 'How do I rank the models side by side?' }
+  ];
+  const ix = ENG.makeIndex(docs, (d, bag) => { bag(d.t, 3); return ENG.fold(d.t); });
+  const run = (q) => ENG.find(ix, q);
+  const ids = (q) => run(q).items.map((d) => d.id).sort().join(',');
+  const top = (q) => (run(q).items[0] || {}).id;
+  assert.equal(ids('Gemini'), 'g,s', 'only the Gemini questions');
+  assert.equal(ids('gemini link'), 'g', 'a second word narrows the list');
+  assert.equal(ids('GEMINI LINK'), 'g', 'capitals don’t matter');
+  assert.equal(ids('link gemini'), 'g', 'word order doesn’t matter');
+  assert.equal(top('Where can I find the Gemini share link please?'), 'g', 'a whole question finds it');
+  assert.equal(ids('gemni lnk'), 'g', 'typos are forgiven');
+  assert.equal(run('gemni lnk').fixes.map((f) => f[1]).join(' '), 'gemini link', 'and the search says what it used');
+  assert.equal(ids('gem'), 'g,s', 'a word being typed already matches');
+  assert.ok(ids('links').includes('g') && ids('links').includes('m'), 'plurals');
+  assert.ok(ids('recorded').includes('r'), 'other forms of a word');
+  assert.ok(ids('video').includes('r') && ids('url').includes('g'), 'synonyms from the data file');
+  assert.equal(ids('pdf cutoff'), 'p', 'words written together or apart');
+  assert.equal(ids('sxs'), 'x', 'a phrase and its short form');
+  assert.equal(ids('dots tab'), 'd');
+  assert.equal(run('xyzzy quux').mode, 'none', 'nothing found is said so');
+  assert.equal(run('how do I').mode, 'empty', 'filler words alone are not a search');
+  assert.ok(ENG.mark('Where is the Agent Gemini link?', run('gemni link').means).includes('<mark>Gemini</mark>'), 'matched words are highlighted, typos included');
+});
+
+test('the FAQ data: every entry complete and linked, every Common error answered, contributor guidance only', () => {
+  const F = data.faq;
+  assert.ok(F.entries.length >= 4, `FAQ entries: ${F.entries.length}`);
+  const topics = new Set(F.topics.map((t) => t.id));
+  for (const e of F.entries) {
+    assert.ok(topics.has(e.topic) && /\?$/.test(e.q) && e.ph.length >= 3 && e.tags.length >= 2 && e.html.length > 20 && e.links.length, `${e.id} is complete`);
+    for (const l of e.links) { const m = /^#([\w-]+?)(?:\/(.+))?$/.exec(l.h); assert.ok(m && !resolves(m[1], m[2]) && l.l, `${e.id}: ${l.h} opens a real place`); }
+    assert.ok(!/\b(spreadsheet|triage|claude|admin queue)\b/i.test(e.q + ' ' + e.html), `${e.id}: contributor guidance only`);
+  }
+  for (const id of F.popular) assert.ok(F.entries.some((e) => e.id === id), `popular: ${id}`);
+  const kb = readFileSync(join(ROOT, 'dist/kb.json'), 'utf8');
+  assert.ok(!kb.includes('faq-'), 'the knowledge file is unchanged');
 });
 
 test('the old hub\'s addresses still lead to the same page', () => {

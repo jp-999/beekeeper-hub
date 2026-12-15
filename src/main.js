@@ -132,16 +132,25 @@
     const from = Math.max(0, i - 50);
     return (from ? '…' : '') + x.slice(from, from + 150) + (x.length > from + 150 ? '…' : '');
   }
+  /* The FAQ's answers come first, then the hub's pages. Both forgive typos and filler words when the FAQ
+     script is there; without it, the plain word search above. */
+  const topicOf = (e) => ((D.faq && D.faq.topics.filter((t) => t.id === e.topic)[0]) || {}).label || '';
   function show() {
     const text = q.value.trim();
-    hits = find(text); sel = -1;
     const words = norm(text).split(/\s+/).filter(Boolean);
-    if (!text) { sr.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
-    sr.innerHTML = hits.length ? hits.map((e, i) => `<a href="#${esc(e.r)}" role="option" data-i="${i}"${e.a ? ` data-anchor="${esc(e.a)}"` : ''}><b>${mark(e.t, words)}</b><small>${esc(e.p || navName(e.r))}</small>${e.x ? `<span>${mark(snippet(e.x, words), words)}</span>` : ''}</a>`).join('') : `<p>Nothing found for “${esc(text)}”. Try fewer or other words.</p>`;
+    if (!text) { hits = []; sel = -1; sr.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    const fa = BH.faqTop ? BH.faqTop(text, 3) : null;
+    const pr = BH.faq ? BH.faq.hub(text) : null;
+    const answers = fa ? fa.items.map((e) => ({ r: 'troubleshooting', a: 'faq-' + e.id, t: e.q, x: e.x, p: 'Answer · ' + topicOf(e), faq: e })) : [];
+    const pages = pr ? (pr.mode === 'none' ? [] : pr.items) : find(text);
+    hits = answers.concat(pages.slice(0, 12 - answers.length)); sel = -1;
+    const hl = (s, e) => (e.faq && fa ? BH.faq.mark(s, fa.r.means) : pr ? BH.faq.mark(s, pr.means) : mark(s, words));
+    sr.innerHTML = hits.length ? hits.map((e, i) => `<a href="#${esc(e.r)}" role="option" data-i="${i}"${e.a ? ` data-anchor="${esc(e.a)}"` : ''}${e.faq ? ' class="sr-faq"' : ''}><b>${hl(e.t, e)}</b><small>${e.faq ? I('bulb', 12) + ' ' : ''}${esc(e.p || navName(e.r))}</small>${e.x ? `<span>${e.faq ? esc(e.x.slice(0, 150)) + (e.x.length > 150 ? '…' : '') : mark(snippet(e.x, words), words)}</span>` : ''}</a>`).join('') : `<p>Nothing found for “${esc(text)}”. Try fewer or other words.</p>`;
     sr.hidden = false; q.setAttribute('aria-expanded', 'true');
   }
   function open(i) {
     const e = hits[i]; if (!e) return;
+    if (e.faq && BH.faqMemo) { BH.faqMemo.pin = e.faq.id; BH.faqMemo.q = ''; BH.faqMemo.topic = ''; }
     if (typeof e.s === 'number') { BH.state.pos[e.r] = e.s; BH.state.pref.all = false; BH.save(); }
     if (e.a) pendingAnchor = e.a;
     close();
