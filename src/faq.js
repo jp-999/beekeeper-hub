@@ -70,10 +70,11 @@
   /* ---------- an index: one per list of things to find ---------- */
   /* Synonyms are groups of words or phrases that mean the same thing in a search (content/faq.json → synonyms).
      A phrase becomes one word, so "side by side" and "SxS" find each other. */
-  const SYN = new Map(), PHRASES = [];
+  const SYN = new Map(), PHRASES = [], CANON = new Set();
   for (const group of (F && F.synonyms) || []) {
     const forms = group.map(fold).filter(Boolean);
     const canon = forms[0].replace(/ /g, '');
+    CANON.add(canon);
     const all = new Set();
     for (const f of forms) {
       const joined = f.replace(/ /g, '');
@@ -110,13 +111,14 @@
 
   /* The words of a query, without filler words. The last one may still be being typed. */
   function parse(q) {
+    /* A phrase that became one word was typed in full: it is not a word still being typed. */
     const typing = !/[\s.,!?;:)]$/.test(String(q));
     const ws = asWord(fold(q)).split(' ').filter(Boolean);
     const seen = new Set(), terms = [];
     ws.forEach((w, i) => {
       if (STOP.has(w) || seen.has(w)) return;
       seen.add(w);
-      terms.push({ w, soft: SOFT.has(w), typing: typing && i === ws.length - 1 });
+      terms.push({ w, soft: SOFT.has(w), typing: typing && i === ws.length - 1 && !CANON.has(w) });
     });
     if (terms.length && terms.every((t) => t.soft)) terms.forEach((t) => { t.soft = false; });
     return terms;
@@ -132,6 +134,8 @@
     const add = (w, q) => { if (ix.DF.has(w) && !(m.set.get(w) >= q)) m.set.set(w, q); };
     variants(t.w).forEach((v, i) => add(v, i ? 0.97 : 1));
     for (const v of variants(t.w)) for (const s of SYN.get(v) || []) add(s, 0.9);
+    /* A synonym's own word ("modela" for "model a") matches only itself and its group: never the start of other words. */
+    if (CANON.has(t.w)) { ix.cache.set(key, m); return m; }
     if (t.w.length >= (t.typing ? 1 : 3)) {
       let lo = 0, hi = ix.vocab.length;
       while (lo < hi) { const mid = (lo + hi) >> 1; if (ix.vocab[mid] < t.w) lo = mid + 1; else hi = mid; }
