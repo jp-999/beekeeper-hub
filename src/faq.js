@@ -84,7 +84,9 @@
     for (const w of all) { const s = SYN.get(w) || new Set(); all.forEach((x) => s.add(x)); SYN.set(w, s); }
   }
   PHRASES.sort((a, b) => b.text.length - a.text.length);
+  /* In what people search, a phrase becomes its one word; in what we wrote, it is added beside the phrase. */
   const phrased = (f) => { let s = ' ' + f + ' '; for (const p of PHRASES) if (s.indexOf(' ' + p.text + ' ') >= 0) s += p.canon + ' '; return s.trim(); };
+  const asWord = (f) => { let s = ' ' + f + ' '; for (const p of PHRASES) s = s.split(' ' + p.text + ' ').join(' ' + p.canon + ' '); return s.trim(); };
 
   function makeIndex(items, fill) {
     const DF = new Map();
@@ -100,7 +102,7 @@
       };
       const flat = fill(item, bag);
       for (const w of map.keys()) DF.set(w, (DF.get(w) || 0) + 1);
-      return { item, map, flat: ' ' + flat + ' ' };
+      return { item, map, flat: ' ' + flat + ' ', core: ' ' + flat.split(' ').filter((w) => !STOP.has(w)).join(' ') + ' ' };
     });
     const vocab = [...DF.keys()].sort();
     return { docs, DF, vocab, N: docs.length, cache: new Map() };
@@ -109,7 +111,7 @@
   /* The words of a query, without filler words. The last one may still be being typed. */
   function parse(q) {
     const typing = !/[\s.,!?;:)]$/.test(String(q));
-    const ws = phrased(fold(q)).split(' ').filter(Boolean);
+    const ws = asWord(fold(q)).split(' ').filter(Boolean);
     const seen = new Set(), terms = [];
     ws.forEach((w, i) => {
       if (STOP.has(w) || seen.has(w)) return;
@@ -162,6 +164,8 @@
     const means = terms.map((t) => meaning(ix, t));
     const need = terms.filter((t) => !t.soft).length;
     const phrase = ' ' + terms.filter((t) => !t.soft).map((t) => t.w).join(' ');
+    /* The whole query as typed, and its meaningful words in order: a phrasing that says the same wins. */
+    const whole = ' ' + fold(q) + ' ', core = ' ' + terms.map((t) => t.w).join(' ') + ' ';
     const idf = (w) => Math.log(1 + ix.N / (ix.DF.get(w) || ix.N));
     const scored = [];
     for (const d of ix.docs) {
@@ -176,6 +180,8 @@
       }
       if (!hit) continue;
       if (need > 1 && d.flat.indexOf(phrase + ' ') >= 0) s += 4;
+      if (terms.length > 1 && d.core.indexOf(core) >= 0) s += 4;
+      if (whole.length > 8 && d.flat.indexOf(whole) >= 0) s += 6;
       if (need && inTitle === need) s += 1.5;
       if (o.boost) s += o.boost(d.item);
       scored.push({ d, s, hit });
@@ -211,7 +217,6 @@
     bag(e.q, 3);
     e.ph.forEach((p) => bag(p, 2.4));
     e.tags.forEach((t) => bag(t, 2.2));
-    bag((TOPICS.get(e.topic) || {}).label, 1);
     return [e.q, ...e.ph].map((x) => phrased(fold(x))).join(' | ');
   });
   /* Answers to the send-back reasons the QMs listed first rank a little higher; then shorter questions. */

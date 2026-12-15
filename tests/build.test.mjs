@@ -222,7 +222,8 @@ test('the FAQ data: every entry complete and linked, every Common error answered
   const topics = new Set(F.topics.map((t) => t.id));
   for (const e of F.entries) {
     assert.ok(topics.has(e.topic) && /\?$/.test(e.q) && e.ph.length >= 3 && e.tags.length >= 2 && e.html.length > 20 && e.links.length, `${e.id} is complete`);
-    for (const l of e.links) { const m = /^#([\w-]+?)(?:\/(.+))?$/.exec(l.h); assert.ok(m && !resolves(m[1], m[2]) && l.l, `${e.id}: ${l.h} opens a real place`); }
+    /* A place is real if the router finds it, or the hub's own search lists it (sections a page draws itself, such as Get help's QM list). */
+    for (const l of e.links) { const m = /^#([\w-]+?)(?:\/(.+))?$/.exec(l.h); assert.ok(m && l.l && (!resolves(m[1], m[2]) || data.search.some((x) => x.r === m[1] && x.a === m[2])), `${e.id}: ${l.h} opens a real place`); }
     assert.ok(!/\b(spreadsheet|triage|claude|admin queue)\b/i.test(e.q + ' ' + e.html), `${e.id}: contributor guidance only`);
   }
   for (const id of F.popular) assert.ok(F.entries.some((e) => e.id === id), `popular: ${id}`);

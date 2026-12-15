@@ -176,14 +176,14 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(250);
       await p.fill('#q', 'support form'); await p.waitForTimeout(250);
       const hitText = await p.evaluate(() => [...document.querySelectorAll('#sr a')].slice(0, 3).map((a) => a.textContent).join(' | '));
-      await p.locator('#sr a', { hasText: 'Ask the QM team' }).first().click(); await p.waitForTimeout(400);
+      await p.locator('#sr a:not(.sr-faq)', { hasText: 'Ask the QM team' }).first().click(); await p.waitForTimeout(400);
       ok(/Ask the QM team/.test(hitText) && /^#ask/.test(await p.evaluate(() => location.hash)), L + 'Ask the QM team: search finds it and opens the guide', hitText.slice(0, 120));
 
       /* Troubleshooting FAQ: type a problem, the matching questions narrow as you type, the answer shows at once */
       await p.evaluate(() => { BH.faqMemo.q = ''; BH.faqMemo.pin = ''; BH.faqMemo.topic = ''; location.hash = 'troubleshooting'; }); await p.waitForTimeout(350);
       const f0 = await p.evaluate(() => { const r = document.querySelector('#faq-q').getBoundingClientRect(); return { box: r.bottom <= innerHeight, font: parseFloat(getComputedStyle(document.querySelector('#faq-q')).fontSize), popular: document.querySelectorAll('#faq-list li').length, topics: document.querySelectorAll('.faq-t').length, cap: document.querySelector('#faq-cap').textContent }; });
       ok(f0.box && f0.font >= 16 && f0.popular >= 3 && f0.topics === 11 && f0.cap === 'Most asked', L + 'FAQ: the search box is on the first screen, with the most asked questions and 11 topics', f0);
-      const about = (word) => (li) => { const e = BH.faq.byId(li.getAttribute('data-id')); return JSON.stringify([e.q, e.ph, e.tags, e.topic]).toLowerCase().includes(word); };
+      const about = (word) => (li) => { const e = BH.faq.byId(li.getAttribute('data-id')); return JSON.stringify([e.q, e.ph, e.tags]).toLowerCase().includes(word); };
       const faqState = () => p.evaluate((src) => { const about = eval(src); const lis = [...document.querySelectorAll('#faq-list li')]; return { n: +((document.querySelector('.faq-n') || {}).textContent || 0), shown: lis.length, gem: lis.every(about('gemini')), link: lis.every(about('link')), top: lis[0] && lis[0].getAttribute('data-id'), ans: (document.querySelector('.faq-ans:not([hidden]) h3') || {}).textContent || '', status: document.querySelector('#faq-status').textContent, empty: !document.querySelector('.faq-empty').hidden }; }, about.toString());
       await p.click('#faq-q'); await p.keyboard.type('Gemini', { delay: 25 }); await p.waitForTimeout(250);
       const g1 = await faqState();
