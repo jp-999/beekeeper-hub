@@ -139,6 +139,46 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await p.evaluate(() => { location.hash = 'record'; }); await p.waitForTimeout(200);
       await p.evaluate(() => { BH.state.pos.record = 0; BH.save(); });
 
+      /* Ask the QM team: the home and Help buttons open the guide, whose first action is the support form */
+      const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYu3n2uqVEV6b4ev-2yfLgqFAjzPxu8y4i0NQ-cXuBiV2i9Q/viewform';
+      await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(300);
+      const shotsOnHome = await p.evaluate(() => document.querySelectorAll('img[src*="media/ask/"]').length + performance.getEntriesByType('resource').filter((r) => /media\/ask\//.test(r.name)).length);
+      await p.click('.h-cta a[href="#ask"]'); await p.waitForTimeout(400);
+      const ask = await p.evaluate(() => {
+        const page = document.querySelector('#view .page'), go = [...page.querySelectorAll('a.ask-go')], r = go[0].getBoundingClientRect();
+        const first = page.querySelector('header.ph ~ * a, header.ph ~ * button, header.ph ~ a, header.ph ~ button');
+        return { hash: location.hash, h1: page.querySelector('h1').textContent, n: go.length, first: first === go[0], href: go[0].getAttribute('href'),
+          last: go[go.length - 1].getAttribute('href'), target: go[0].target, rel: go[0].rel, bottom: Math.round(r.bottom), vh: innerHeight,
+          noGlyph: go.every((x) => !/[\u2197\u2196\u2198\u2199]/.test(x.textContent)), newTab: go.every((x) => /\(opens in a new tab\)/.test(x.textContent)),
+          noQC: !/\bQC\b/.test(document.querySelector('#view').innerText), label: document.querySelector('#view').innerText.includes('Task feedback or a send-back'),
+          blur: (document.querySelector('#view').innerText.match(/crop or blur/gi) || []).length, gemini: document.querySelector('#view').innerText.includes('Gemini (New) is missing from the sidebar') };
+      });
+      ok(shotsOnHome === 0 && ask.hash === '#ask' && ask.h1 === 'Ask the QM team', L + 'Ask the QM team: the home button opens the guide; the home page loads none of its screenshots', shotsOnHome);
+      ok(ask.noGlyph && ask.newTab && ask.noQC && ask.label, L + 'Ask the QM team: no arrow glyph on the form buttons (new-tab text kept), the form\'s label "Task feedback or a send-back", and no QC', ask);
+      ok(ask.blur === 1 && ask.gemini, L + 'Ask the QM team: one privacy sentence for screenshots, and the Agent Gemini demo-account example', { blur: ask.blur, gemini: ask.gemini });
+      ok(ask.first && ask.n === 2 && ask.href === FORM && ask.last === FORM && ask.target === '_blank' && /noopener/.test(ask.rel) && /noreferrer/.test(ask.rel) && ask.bottom <= ask.vh,
+        L + `Ask the QM team: the first action is the support form, in a new tab, safely, above the fold (bottom ${ask.bottom}px of ${ask.vh}), and again at the end`, ask);
+      await p.goBack(); await p.waitForTimeout(400);
+      ok(await p.evaluate(() => !!document.querySelector('#view .hero2') && /^#?(home)?$/.test(location.hash)), L + 'Ask the QM team: Back returns to the home page');
+      await p.evaluate(() => { location.hash = 'help'; }); await p.waitForTimeout(300);
+      await p.click('.ask-card a[href="#ask"]'); await p.waitForTimeout(400);
+      ok((await p.evaluate(() => location.hash)) === '#ask', L + 'Ask the QM team: the Help card opens the guide');
+      const figs = await p.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); }
+        await new Promise((r) => setTimeout(r, 400));
+        return [...document.querySelectorAll('.ask-shot img')].map((i) => ({ lazy: i.loading === 'lazy', w: i.naturalWidth, alt: i.alt.length, fit: i.getBoundingClientRect().width <= innerWidth }));
+      });
+      ok(figs.length === 6 && figs.every((f) => f.lazy && f.w === 660 && f.alt > 60 && f.fit), L + 'Ask the QM team: six real form screenshots, lazy-loaded, with alt text, inside the screen', figs);
+      await p.locator('.ask-zoom').first().click(); await p.waitForTimeout(250);
+      const zoomW = await p.evaluate(() => { const d = document.getElementById('zoom'); return d && d.open ? d.querySelector('img').naturalWidth : 0; });
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      ok(zoomW === 660 && !(await p.evaluate(() => document.getElementById('zoom').open)), L + 'Ask the QM team: a screenshot opens full size, and Esc closes it');
+      await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(250);
+      await p.fill('#q', 'support form'); await p.waitForTimeout(250);
+      const hitText = await p.evaluate(() => [...document.querySelectorAll('#sr a')].slice(0, 3).map((a) => a.textContent).join(' | '));
+      await p.locator('#sr a', { hasText: 'Ask the QM team' }).first().click(); await p.waitForTimeout(400);
+      ok(/Ask the QM team/.test(hitText) && /^#ask/.test(await p.evaluate(() => location.hash)), L + 'Ask the QM team: search finds it and opens the guide', hitText.slice(0, 120));
+
       /* Common errors: one tickable row per error, like the checklist */
       await p.evaluate(() => { location.hash = 'common-errors'; }); await p.waitForTimeout(300);
       ok(await p.locator('.ce-row').count() === 12 && await p.locator('.ce-row input[data-chk]').count() === 12 && await p.locator('.ce-watch video').count() === 1, L + 'Common errors: 12 rows to tick, and the walkthrough above them');

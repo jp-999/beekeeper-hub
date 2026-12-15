@@ -164,7 +164,8 @@
   doc.addEventListener('click', (e) => { if (!e.target.closest('.top-search')) sr.hidden = true; });
   /* A screenshot in a page opens full size on a click, so its small print can be read. Esc or a click closes it. */
   doc.addEventListener('click', (e) => {
-    const img = e.target.closest && e.target.closest('.md img, figure.shot img');
+    const zb = e.target.closest && e.target.closest('[data-zoom]');
+    const img = zb ? zb.querySelector('img') : e.target.closest && e.target.closest('.md img, figure.shot img');
     if (!img || img.closest('a')) return;
     let d = doc.getElementById('zoom');
     if (!d) { d = doc.createElement('dialog'); d.id = 'zoom'; d.className = 'zoom'; d.addEventListener('click', () => d.close()); doc.body.appendChild(d); }

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { data, warnings, claudeMissing, MEDIA_BASE } = await import('../scripts/build.mjs');
 
-const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'troubleshooting', 'guidelines', 'feedback', 'platform'];
+const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'ask', 'troubleshooting', 'guidelines', 'feedback', 'platform'];
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 const G = (n) => data.guidelines.filter((g) => g.n === n)[0];
 
@@ -138,6 +138,35 @@ test('the knowledge file for the CB support sheet: every link opens a real place
       : false;
     assert.ok(ok, `${e.url} opens a real section`);
   }
+});
+
+test('Ask the QM team: the exact form link, the six real screenshots, the form\'s own wording, guidance only', () => {
+  const a = data.ask;
+  assert.equal(a.formUrl, 'https://docs.google.com/forms/d/e/1FAIpQLSfYu3n2uqVEV6b4ev-2yfLgqFAjzPxu8y4i0NQ-cXuBiV2i9Q/viewform');
+  const shots = [...a.steps.map((s) => s.shot), ...a.routes.flatMap((r) => r.parts.map((x) => x.shot))];
+  assert.equal(shots.length, 6, 'six screenshots');
+  for (const s of shots) {
+    assert.ok(existsSync(join(ROOT, s.src)) && existsSync(join(ROOT, 'dist', s.src)), `${s.src} is in the repo and the build`);
+    assert.ok(s.alt.length > 60 && s.caption && s.w === 660 && s.h > 300, `${s.src} has alt text, a caption and its size`);
+  }
+  const qs = [...a.steps, ...a.routes.flatMap((r) => r.parts)].flatMap((x) => x.fields).map((f) => f.q);
+  for (const q of ['Outlier Community username (Discourse)', 'Outlier ID', 'Locale', 'Phone', 'Phone model and system version', 'Is it stopping you from working right now?',
+    'Screenshots (optional)', 'What is it about?', 'Task ID', 'Where in the task?', 'Which model?', "What's the problem?", 'Where did you look before asking?', 'What kind of problem?', 'Describe the problem'])
+    assert.ok(qs.includes(q), `the form's question "${q}"`);
+  assert.deepEqual(a.routes.map((r) => r.title), ["A task I'm working on", 'Something else: my account, access, payments or tools'], 'the two routes, as the form words them');
+  const all = JSON.stringify(a);
+  assert.ok(!/\b(sheet|spreadsheet|triage|claude|priority|admin queue)\b/i.test(all) && !/\bAI\b/.test(all), 'contributor actions and guidance only');
+  const askSearch = JSON.stringify(data.search.filter((e) => e.r === 'ask'));
+  for (const [where, text] of [['the guide', all], ['its search entries', askSearch], ['Get help', data.md.help]])
+    assert.ok(text.includes('Task feedback or a send-back') && !/\bQC feedback\b/.test(text), `${where}: the form's label "Task feedback or a send-back"`);
+  assert.ok(!/\bQC\b/.test(all + askSearch), 'the guide never says QC');
+  assert.equal(a.routes[1].examples[0].lines.find((l) => l[0] === 'Describe the problem')[1],
+    'Since this morning, Gemini (New) is missing from the sidebar in the Gemini app on my iPhone 15. I updated the app, restarted my phone and tried both assigned demo accounts. I still can’t start my task.', 'Route 2 example: the Agent Gemini demo account');
+  const shotsField = a.steps.find((s) => s.id === 'ask-report').fields[0], privacy = shotsField.hint + ' ' + shotsField.tip;
+  assert.ok((privacy.match(/crop or blur/gi) || []).length === 1 && /names, email addresses, notifications, login details and any other personal data/.test(shotsField.tip) && !/hide names/i.test(privacy), 'one privacy sentence for screenshots');
+  assert.ok(data.search.some((e) => e.r === 'ask' && e.t === 'Ask the QM team') && data.search.filter((e) => e.r === 'ask').length >= 6, 'the page and its sections are in search');
+  const kb = JSON.parse(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8'));
+  assert.ok(!kb.entries.some((e) => /#ask\b/.test(e.url)) && !JSON.stringify(kb).includes(a.formUrl), 'the knowledge file is unchanged');
 });
 
 test('the old hub\'s addresses still lead to the same page', () => {

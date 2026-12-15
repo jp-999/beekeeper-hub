@@ -27,12 +27,13 @@ const load = async (id) => (await import(pathToFileURL(join(ROOT, 'content/guide
 const guides = {};
 for (const id of GUIDE_IDS) guides[id] = await load(id);
 const start = await load('start');
+const ask = await load('ask');
 
 /* Old hub addresses, as used in the Markdown, and the page each one is now. */
 const PATHS = {
   '/': 'home', '/start/': 'start', '/onboarding/': 'videos', '/updates/': 'updates', '/guidelines/': 'guidelines',
   '/taxonomy/': 'tags', '/task-simulation/': 'task', '/examples/': 'examples', '/easy-fixes/': 'g13',
-  '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help',
+  '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help', '/ask/': 'ask',
   '/platform/': 'platform'
 };
 
@@ -144,6 +145,13 @@ const search = [];
 const add = (route, title, body, extra) => search.push(Object.assign({ r: route, t: title, x: text(body || '').slice(0, 600) }, extra || {}));
 add('start', start.title, start.summary + ' ' + start.journey.map((s) => s.title + '. ' + s.text).join(' '), { p: 'Start' });
 for (const s of start.journey) add('start', s.title, [s.text, s.warn || ''].join(' '), { p: 'Start now', a: 'j-' + s.id });
+/* Ask the QM team: the page, and each of its sections, words a contributor might search for included. */
+const askFields = (fields) => fields.map((f) => [f.q, f.hint, ...(f.options || []), f.tip].filter(Boolean).join(' ')).join(' ');
+add('ask', ask.title, [ask.summary, ask.when.text, 'Support form: report a problem, get help, escalate, feedback dispute, send-back, DM from a QM.'].join(' '), { p: 'Help' });
+add('ask', ask.when.title, [ask.when.text, ...ask.when.rules.map((r) => r.text)].join(' '), { p: ask.title, a: ask.when.id });
+for (const st of ask.steps) add('ask', st.title, askFields(st.fields), { p: ask.title, a: st.id });
+for (const r of ask.routes) add('ask', r.title, [r.lead, ...r.parts.map((x) => askFields(x.fields)), r.dispute || '', ...r.examples.map((e) => e.lines.map((l) => l.join(': ')).join(' '))].join(' '), { p: ask.title + ' · ' + r.label, a: r.id });
+add('ask', ask.after.title, ask.after.items.map((i) => i.text).join(' '), { p: ask.title, a: ask.after.id });
 for (const m of start.models) add('start', m.name + ': what you need', [m.app, m.need, ...m.facts].join('. '), { p: 'Start now', a: 'j-models' });
 for (const g of Object.values(guides)) {
   add(g.id, g.title, g.summary + ' ' + (g.inShort || []).join(' '));
@@ -215,7 +223,7 @@ const kbLinks = [
 export const kbJson = { hub: HUB_URL, updated: site.updated, links: kbLinks, entries: kb };
 
 /* ---------- assemble ---------- */
-const data = { site, start, guides, guidelines, intro, updates, md, sim, qc, search, built: site.updated };
+const data = { site, start, ask, guides, guidelines, intro, updates, md, sim, qc, search, built: site.updated };
 
 const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 const IMG = /media\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg)/g;
