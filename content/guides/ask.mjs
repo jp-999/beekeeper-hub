@@ -50,7 +50,7 @@ export default {
       id: 'ask-report',
       title: 'Screenshots, and what it’s about',
       fields: [
-        { q: 'Screenshots (optional)', hint: 'Add up to 5 screenshots (10 MB each). Crop or blur names, email addresses, notifications and login details first. You can also paste a link in the next section.', tip: 'Hide names, email addresses, notifications, passwords and any other personal data before you upload.' },
+        { q: 'Screenshots (optional)', hint: 'Add up to 5 screenshots (10 MB each). You can also paste a link in the next section.', tip: 'Crop or blur names, email addresses, notifications, login details and any other personal data before you upload.' },
         { q: 'What is it about?', options: ["A task I'm working on", 'Something else: my account, access, payments or tools'], tip: 'Your answer opens one of the two routes below.' }
       ],
       shot: shot('02-report', 660, 404, 'Screenshots, and the two routes',
@@ -121,7 +121,7 @@ export default {
           title: 'Example',
           lines: [
             ['What kind of problem?', 'Demo account or model app access (Agent Gemini, Muse, Dots)'],
-            ['Describe the problem', 'Since this morning, Muse won’t sign me in with my demo account. It says “Something went wrong. Try again later.” I tried twice and restarted my phone.']
+            ['Describe the problem', 'Since this morning, Gemini (New) is missing from the sidebar in the Gemini app on my iPhone 15. I updated the app, restarted my phone and tried both assigned demo accounts. I still can’t start my task.']
           ]
         }
       ]

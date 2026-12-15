@@ -160,6 +160,10 @@ test('Ask the QM team: the exact form link, the six real screenshots, the form\'
   for (const [where, text] of [['the guide', all], ['its search entries', askSearch], ['Get help', data.md.help]])
     assert.ok(text.includes('Task feedback or a send-back') && !/\bQC feedback\b/.test(text), `${where}: the form's label "Task feedback or a send-back"`);
   assert.ok(!/\bQC\b/.test(all + askSearch), 'the guide never says QC');
+  assert.equal(a.routes[1].examples[0].lines.find((l) => l[0] === 'Describe the problem')[1],
+    'Since this morning, Gemini (New) is missing from the sidebar in the Gemini app on my iPhone 15. I updated the app, restarted my phone and tried both assigned demo accounts. I still can’t start my task.', 'Route 2 example: the Agent Gemini demo account');
+  const shotsField = a.steps.find((s) => s.id === 'ask-report').fields[0], privacy = shotsField.hint + ' ' + shotsField.tip;
+  assert.ok((privacy.match(/crop or blur/gi) || []).length === 1 && /names, email addresses, notifications, login details and any other personal data/.test(shotsField.tip) && !/hide names/i.test(privacy), 'one privacy sentence for screenshots');
   assert.ok(data.search.some((e) => e.r === 'ask' && e.t === 'Ask the QM team') && data.search.filter((e) => e.r === 'ask').length >= 6, 'the page and its sections are in search');
   const kb = JSON.parse(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8'));
   assert.ok(!kb.entries.some((e) => /#ask\b/.test(e.url)) && !JSON.stringify(kb).includes(a.formUrl), 'the knowledge file is unchanged');
