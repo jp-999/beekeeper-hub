@@ -18,7 +18,7 @@
     {"id": "feedback", "label": "Send-backs & feedback", "icon": "redo"},
     {"id": "help", "label": "Help & contacts", "icon": "help"}
   ],
-  "popular": [],
+  "popular": ["e-gemini-link", "e-muse-link-how", "e-pdf-prompt", "s-reset-agent-gemini", "s-gemini-new-missing", "c-turn1-retype-dictate", "e-record-what-it-must-show", "e-files-naming", "r-five-checks", "r-detail-format", "k-sent-back-same-problem", "s-where-to-ask"],
   "synonyms": [
     ["link", "url", "sharelink"],
     ["recording", "video", "screen recording", "screen record", "screenrecording", "screen capture"],
@@ -123,8 +123,8 @@
       "id": "s-no-web-or-desktop",
       "topic": "setup",
       "question": "Can I use the web or desktop version of a model instead of the phone app?",
-      "phrasings": ["use gemini on the web", "chatgpt desktop app", "muse website", "run the chat on my laptop", "browser version allowed", "pc instead of phone"],
-      "tags": ["native app", "web version", "desktop", "browser", "phone"],
+      "phrasings": ["use gemini on the web", "chatgpt desktop app", "muse website", "run the chat on my laptop", "browser version allowed", "pc instead of phone", "can my evidence come from the web or desktop version of a model", "record on a computer", "web version recording", "desktop app evidence", "use the browser instead of the app", "pc recording"],
+      "tags": ["native app", "web version", "desktop", "browser", "phone", "screen recording", "evidence rules", "qc"],
       "answer": "No. Run every conversation on your phone, in each model's own native app, never the web or desktop version. If your evidence shows the web or desktop version, it fails the Models check in QC.\n\nResetting each agent before the run is done in a browser on a PC, but the conversation itself always runs in the phone app.",
       "links": ["common-errors/7-use-the-right-app-and-spelling", "g2-mobile-only-ios-and-android", "qc/qc-models"],
       "source": "Common errors 7; Guidelines 2: Evidence rules, Mobile only; Troubleshooting: Resetting an agent; QC guide: Models",
@@ -432,7 +432,7 @@
       "question": "Why was my task sent back for using the wrong app or model?",
       "phrasings": ["sent back wrong model", "wrong app send-back", "models check failed", "used the wrong gemini", "rejected wrong agent", "swapped models"],
       "tags": ["wrong model", "send-back", "native app", "agent gemini", "muse", "dots"],
-      "answer": "A task is sent back for this when, for at least one model, the evidence shows:\n\n- a different model or app than assigned, for example a Gemini chat with Flash, Carbon, Neon, Hydrogen or Auto in the header, or plain ChatGPT instead of the Dot tab;\n- the web or desktop version instead of the native phone app;\n- a phone with a different operating system from the task's;\n- conversations swapped between the Model A, B and C slots.\n\nRun Agent Gemini as **\"Gemini\"** tagged **\"New\"** in the Gemini app's sidebar, Muse in the Muse app, and Dots in the ChatGPT app's **Dot tab**.",
+      "answer": "The Models check fails when, for at least one model, the evidence shows:\n\n- a different model or app than assigned, for example a Gemini chat with Flash, Carbon, Neon, Hydrogen or Auto in the header, or plain ChatGPT instead of the Dot tab;\n- the web or desktop version instead of the native phone app;\n- a phone with a different operating system from the task's;\n- conversations swapped between the Model A, B and C slots.\n\nRun Agent Gemini as **\"Gemini\"** tagged **\"New\"** in the Gemini app's sidebar, Muse in the Muse app, and Dots in the ChatGPT app's **Dot tab**.",
       "links": ["common-errors/7-use-the-right-app-and-spelling", "qc/qc-models"],
       "source": "Common errors 7; QC guide: Models",
       "error": 7
@@ -475,13 +475,13 @@
       "id": "s-reset-agent-gemini",
       "topic": "setup",
       "question": "How do I reset Agent Gemini?",
-      "phrasings": ["reset agent gemini", "delete everything rcs monothread heartbeat", "clear the gemini thread", "gemini debug options", "can't find the gear in gemini", "old messages in agent gemini"],
+      "phrasings": ["reset agent gemini", "delete everything rcs monothread heartbeat", "clear the gemini thread", "gemini debug options", "can't find the gear in gemini", "old messages in agent gemini", "reset gemini", "clear gemini history", "delete everything gemini"],
       "tags": ["reset", "agent gemini", "gemini", "debug options"],
       "answer": "From a browser on a PC:\n\n1. Open Gemini in your browser.\n2. Open Agent Gemini.\n3. Open the debug options (the **gear**, top-right corner).\n4. Select **\"Delete Everything (RCS, Monothread, Heartbeat)\"**.\n\nThen start the task fresh on your phone. Typing \"start fresh\" in the chat doesn't clear the thread. Troubleshooting has a screenshot of the menu.",
       "links": ["troubleshooting/resetting-an-agent", "common-errors/1-nothing-of-yours-above-turn-1"],
       "source": "Troubleshooting: Resetting an agent (Agent Gemini); Common errors 1; updates 8 Dec",
       "error": 1,
-      "note": "Sources don't say which account to sign in with in the PC browser (presumably the task's demo account used for Agent Gemini)."
+      "note": "Sources don't say which account to sign in with in the PC browser."
     },
     {
       "id": "s-reset-muse",
@@ -509,13 +509,13 @@
       "id": "s-app-onboarding-first",
       "topic": "setup",
       "question": "The app asks \"Want to give me a name?\". Do I finish that before the task?",
-      "phrasings": ["app onboarding", "give me a name", "agent asks for a name", "first-time setup in the app", "onboarding questions before turn 1", "finish onboarding first"],
-      "tags": ["onboarding", "turn 1", "before recording", "give me a name"],
+      "phrasings": ["app onboarding", "give me a name", "agent asks for a name", "first-time setup in the app", "onboarding questions before turn 1", "finish onboarding first", "the app asks me things like “want to give me a name?” before i start. what do i do", "want to give me a name", "app onboarding before turn 1", "name the agent", "onboarding questions", "setup questions before the task"],
+      "tags": ["onboarding", "turn 1", "before recording", "give me a name", "agent name"],
       "answer": "Yes. Finish the app's onboarding (for example \"Want to give me a name?\") **before you start the rated conversation**, and before you press record. Turn 1 must still be the first message of yours in the rated conversation. If you're unsure how this works in your app, ask the QM team.",
       "links": ["common-errors/1-nothing-of-yours-above-turn-1", "record/step-1", "g14"],
       "source": "Common errors 1; Record the conversation, step 1; Guidelines 14: checklist",
       "error": 1,
-      "note": "Sources don't explain how onboarding replies typed into a chat square with 'nothing of yours above Turn 1' (for example in Agent Gemini's one continuous thread), or whether to reset after onboarding."
+      "note": "Sources don't explain how onboarding replies typed into a chat square with 'nothing of yours above Turn 1' (for example in Agent Gemini's one continuous thread), or whether to reset after onboarding. | Merged from c-app-onboarding-first: Sources (Common errors 1, Record step 1, Guidelines 14) say to finish each app's onboarding before the rated conversation and that only the CB's own messages above Turn 1 are a problem. They don't say whether onboarding answers left in the same thread (e.g. Agent Gemini's single thread) count as messages above Turn 1, or whether to reset after onboarding."
     },
     {
       "id": "s-before-first-task",
@@ -572,18 +572,6 @@
       "links": ["common-errors/1-nothing-of-yours-above-turn-1", "record/step-2", "troubleshooting/resetting-an-agent"],
       "source": "Common errors 1; Record the conversation, step 2; Troubleshooting: Resetting an agent",
       "error": 1
-    },
-    {
-      "id": "c-app-onboarding-first",
-      "topic": "conversation",
-      "question": "The app asks me things like “Want to give me a name?” before I start. What do I do?",
-      "phrasings": ["want to give me a name", "app onboarding before turn 1", "name the agent", "onboarding questions", "setup questions before the task", "model asks for a name"],
-      "tags": ["onboarding", "agent name", "turn 1", "before recording"],
-      "answer": "**Finish the app's onboarding first**, before you start the rated conversation: it's one of the things to do before you press record. Turn 1 must still be the first message of yours in the conversation.\n\nIf you're unsure whether onboarding answers left above Turn 1 are a problem, ask the QM team.",
-      "links": ["common-errors/1-nothing-of-yours-above-turn-1", "record/step-1", "g14"],
-      "source": "Common errors 1; Record the conversation, step 1; Guidelines 14: Pre-submission checklist",
-      "error": 1,
-      "note": "Sources (Common errors 1, Record step 1, Guidelines 14) say to finish each app's onboarding before the rated conversation and that only the CB's own messages above Turn 1 are a problem. They don't say whether onboarding answers left in the same thread (e.g. Agent Gemini's single thread) count as messages above Turn 1, or whether to reset after onboarding."
     },
     {
       "id": "c-model-greeting-ok",
@@ -828,7 +816,7 @@
       "id": "c-turn1-fix-typo",
       "topic": "conversation",
       "question": "Turn 1 has a typo or odd wording. Can I correct or reword it?",
-      "phrasings": ["turn 1 has a typo", "fix mistake in initial prompt", "edit turn 1", "reword first prompt", "shorten turn 1", "translate turn 1"],
+      "phrasings": ["turn 1 has a typo", "fix mistake in initial prompt", "edit turn 1", "reword first prompt", "shorten turn 1", "translate turn 1", "turn 1 typo", "typo in turn 1", "fix the prompt wording"],
       "tags": ["turn 1", "typo", "edit prompt", "reword"],
       "answer": "No. Send the Turn 1 prompt **exactly as written**: don't edit, shorten or translate it, even where it looks wrong. Copy it word for word: one changed word invalidates the conversation.\n\nYour own words come in the turns after it, where you turn each next step into a natural message.",
       "links": ["common-errors/5-send-turn-1-exactly-as-given", "g2", "record/step-3"],
@@ -1096,16 +1084,6 @@
       "source": "Guidelines 2: Rules for carrying on the conversation; Record the conversation, steps 4, 5 and 7"
     },
     {
-      "id": "c-dont-steer-rubric",
-      "topic": "conversation",
-      "question": "Should I steer the conversation so the model meets the rubric?",
-      "phrasings": ["steer for the rubric", "guide the model to the rubric", "rubric during the conversation", "make the model pass the rubric", "see the rubric before the chat"],
-      "tags": ["rubric", "steer", "natural conversation"],
-      "answer": "No. **Don't steer the chat around the rubric**: carry out the conversation naturally and score the rubric afterwards. You only see it in the Rubric Rating step, after you've submitted all the models.",
-      "links": ["g2-rules-for-carrying-on-the-conversation", "role/step-10", "rubric/step-1"],
-      "source": "Guidelines 2: Reading your task and Rules for carrying on the conversation; Play the user, step 10"
-    },
-    {
       "id": "c-plan-before-recording",
       "topic": "conversation",
       "question": "Should I plan my turns before I start recording?",
@@ -1196,7 +1174,7 @@
       "question": "I don't understand a next step or the scenario. Who can I ask?",
       "phrasings": ["don't understand the next step", "unclear scenario", "confusing task", "question about the scenario", "who to ask about the task"],
       "tags": ["unclear", "next steps", "scenario", "ask qm", "war room"],
-      "answer": "If you have a doubt, join the [War Room](config:warRoom) or ask in the [Beekeeper channel on OC](config:community), ideally before you record. To report a problem with a specific task, use Ask the QM team and pick “A task I'm working on”: task IDs go in the form, never in a public chat. Whenever you ask a QM about a task, quote its Conversation ID.",
+      "answer": "If you have a doubt, join the [War Room](config:warRoom) or ask in the [Beekeeper channel on OC](config:community), ideally before you record. To report a problem with a specific task, use Ask the QM team and pick “A task I'm working on”: task IDs go in the form, never in a public chat. When you report a problem with a task, give its ID in that form.",
       "links": ["help/which-one", "ask/ask-task", "g2"],
       "source": "Guidelines 14: Any doubts?; Get help: Which one?; Ask the QM team: When to use it; Guidelines 2: Reading your task",
       "note": "The Ask the QM team form asks for the 'Task ID' (from the task page), while Guidelines 2 and Get help say to quote the Conversation ID when asking a QM; no source says whether they are the same ID."
@@ -1369,7 +1347,7 @@
       "id": "e-record-what-it-must-show",
       "topic": "recording",
       "question": "What must each screen recording show?",
-      "phrasings": ["recording requirements", "what to show in the recording", "screen recording rules", "what does the video need", "valid recording", "recording must include"],
+      "phrasings": ["recording requirements", "what to show in the recording", "screen recording rules", "what does the video need", "valid recording", "recording must include", "what to record", "recording rules", "screen recording requirements"],
       "tags": ["screen recording", "evidence rules"],
       "answer": "The whole run of one model's conversation:\n\n1. Your phone's home screen.\n2. Opening the model's app and selecting the model.\n3. Every turn, from your first prompt to the model's last reply, **as it happens**, with the waiting time left in.\n\nRecord in one go if you can, and turn on **Do Not Disturb** first so no notifications or personal information appear.",
       "links": ["g3-fields-in-each-rate-model-step", "common-errors/3-record-the-whole-run", "g2-evidence-rules"],
@@ -1457,12 +1435,13 @@
       "id": "e-record-sent-back-reasons",
       "topic": "recording",
       "question": "Why was my screen recording sent back?",
-      "phrasings": ["recording rejected", "screen recording send-back", "video sent back", "recording returned", "recording failed qc", "what's wrong with my recording"],
-      "tags": ["screen recording", "send-back", "qc"],
+      "phrasings": ["recording rejected", "screen recording send-back", "video sent back", "recording returned", "recording failed qc", "what's wrong with my recording", "why could my task be sent back for the screen recording", "recording sent back", "screen recording fail", "incomplete screen recording", "recording missing part", "recording doesn't show model selection"],
+      "tags": ["screen recording", "send-back", "qc", "evidence"],
       "answer": "Usually for one of the reasons the QMs list:\n\n- it started inside the app, not on the home screen;\n- it stopped at Turn 1, or before the last reply had finished;\n- it showed you scrolling through a finished chat, not the conversation happening;\n- it came from a different run than your PDF.\n\nQC also checks that every recording shows the app being opened, the model being selected and every turn, with all split parts, and that each one is in its own model's slot. Fix every point your feedback lists before you resubmit.",
       "links": ["common-errors/3-record-the-whole-run", "qc/qc-screen-recording"],
       "source": "Common errors 3 and 8; QC guide: Screen Recording, Models",
-      "error": 3
+      "error": 3,
+      "note": "Merged from k-qc-screen-recording: The QC guide (9 Dec) scores a recording that skips opening the app or selecting the model, misses some turns or is missing a split part as Non-Fail 3; Common errors 3 (newer) says recordings that start inside the app, stop at Turn 1 or before the last reply, or come from a different run than the PDF are sent back. The answer tells CBs to follow Common errors."
     },
     {
       "id": "e-record-forgot",
@@ -1610,16 +1589,6 @@
       "answer": "No. Stop the recording once the model's last reply has finished, then get Muse's share link and the trajectory PDF: that's the order the guidelines give. Those requests are only for getting your evidence, and Muse's link request isn't a turn: don't count it, and don't rate it.",
       "links": ["record/step-6", "g2-mobile-only-ios-and-android"],
       "source": "Guidelines 2: Mobile only (step 4), Getting the Conversation Link; Record guide step 6"
-    },
-    {
-      "id": "e-record-web-version",
-      "topic": "recording",
-      "question": "Can my evidence come from the web or desktop version of a model?",
-      "phrasings": ["record on a computer", "web version recording", "desktop app evidence", "use the browser instead of the app", "pc recording", "laptop chat evidence"],
-      "tags": ["native app", "screen recording", "evidence rules", "qc"],
-      "answer": "No. Use only the native app for your phone's operating system, never the web or desktop version, and record it on that phone. QC fails the Models check when the evidence shows the web or desktop version, a different phone operating system than the task's, or a different model or app than assigned.",
-      "links": ["g2-evidence-rules", "qc/qc-models"],
-      "source": "Guidelines 2: Evidence rules, Mobile only; QC guide: Models"
     },
     {
       "id": "e-record-still-needed",
@@ -1780,7 +1749,7 @@
       "id": "e-muse-link-how",
       "topic": "evidence",
       "question": "How do I get the Conversation Link for Muse?",
-      "phrasings": ["muse link", "muse share link", "muse conversation link", "muse has no share button", "how to share a muse chat", "muse shareable page", "muse link prompt"],
+      "phrasings": ["muse link", "muse share link", "muse conversation link", "muse has no share button", "how to share a muse chat", "muse shareable page", "muse link prompt", "muse shareable link", "get the muse link", "how do i get the muse share link", "muse url"],
       "tags": ["muse", "conversation link", "share link"],
       "answer": "Muse has no Share button for a chat, so you ask it for a shareable page:\n\n1. **Finish the conversation first** (every next step done, user goal met) and stop recording.\n2. Send one last message: “can you please turn this full chat into a shareable link without changing anything?”\n3. **Approve the publish step:** Muse publishes the page from its **Share** menu, and that needs your one-tap approval.\n4. **Check the page:** open the link in a private browser window and confirm it shows every turn, from Turn 1 to the end.\n5. Paste the public link in the **Conversation Link** field of Rate Model B.\n\nThat last request isn't a turn: don't count it, and don't rate it.",
       "links": ["troubleshooting/muse-get-a-shareable-link", "g2-getting-the-conversation-link", "g3-fields-in-each-rate-model-step"],
@@ -1833,10 +1802,10 @@
       "question": "What do I write if I can't get a link from Muse?",
       "phrasings": ["muse won't give a link", "no muse link", "muse link failed", "can't get muse share link", "muse no publish option", "no share option in muse"],
       "tags": ["muse", "conversation link", "no share option in muse"],
-      "answer": "Write **No share option in Muse** in the Conversation Link field: for Muse, a bare **N/A** is not accepted. Then:\n\n- get the PDF by asking Muse for the full conversation as a PDF;\n- make sure your recording shows the whole conversation;\n- if you're unsure, send your **Conversation ID** to a QM in the [War Room](config:warRoom) or the [Beekeeper channel on OC](config:community).",
+      "answer": "Write **No share option in Muse** in the Conversation Link field: for Muse, a bare **N/A** is not accepted. Then:\n\n- get the PDF by asking Muse for the full conversation as a PDF;\n- make sure your recording shows the whole conversation;\n- if you're unsure, send your **Conversation ID** to a QM through Ask the QM team (\"A task I'm working on\"). IDs go in that form, never in a public chat or thread.",
       "links": ["g2-getting-the-conversation-link", "help/which-one", "troubleshooting/sharing-your-chats-as-a-pdf"],
       "source": "Guidelines 2: Getting the Conversation Link; Guidelines 13: Easy fixes; Help: Which one?; Troubleshooting: Muse (note), Still stuck?; Record guide step 6",
-      "note": "Sources differ slightly: Guidelines 2/13, Record step 6 and Help say write 'No share option in Muse' (Help adds: make sure the recording shows the whole conversation, and send the Conversation ID to a QM if unsure); the Troubleshooting Muse note says use the PDF process instead; 'Still stuck?' says send the Conversation ID to a QM and wait for their answer, not only if unsure. The answer follows Help, plus the PDF process."
+      "note": "Sources differ slightly: Guidelines 2/13, Record step 6 and Help say write 'No share option in Muse' (Help adds: make sure the recording shows the whole conversation, and send the Conversation ID to a QM if unsure); the Troubleshooting Muse note says use the PDF process instead; 'Still stuck?' says send the Conversation ID to a QM and wait for their answer, not only if unsure. The answer follows Help, plus the PDF process. | Troubleshooting \"Still stuck?\" says to send the Conversation ID to a QM \"in the war room or the community\"; the Ask guide says IDs go in its form, never in a public chat or thread. The answer follows the Ask guide."
     },
     {
       "id": "e-muse-na",
@@ -1903,7 +1872,7 @@
       "id": "e-gemini-link",
       "topic": "evidence",
       "question": "What do I put in the Conversation Link field for Agent Gemini?",
-      "phrasings": ["gemini link", "agent gemini share link", "gemini conversation link", "gemini no share button", "gemini link n/a", "where is the gemini share option"],
+      "phrasings": ["gemini link", "agent gemini share link", "gemini conversation link", "gemini no share button", "gemini link n/a", "where is the gemini share option", "gemini share link", "where can i find the gemini agent link", "gemini link not available", "agent gemini conversation link"],
       "tags": ["agent gemini", "gemini", "conversation link", "n/a"],
       "answer": "Write **N/A**. Agent Gemini has **no share option**, so there's no link to find. Your evidence then carries the conversation:\n\n- the screen recording shows you opening the sidebar, selecting **Gemini (New)**, and the whole conversation;\n- you upload `trajectory_a.pdf`, made by asking the agent for the PDF at the end.",
       "links": ["troubleshooting/agent-gemini-and-dots-no-share-option", "g2-getting-the-conversation-link"],
@@ -1945,7 +1914,7 @@
       "id": "e-pdf-prompt",
       "topic": "evidence",
       "question": "What prompt do I send to get the conversation as a PDF?",
-      "phrasings": ["pdf prompt", "how to get the pdf", "ask for a transcript pdf", "trajectory prompt", "gemini pdf", "dots pdf", "export the chat as pdf"],
+      "phrasings": ["pdf prompt", "how to get the pdf", "ask for a transcript pdf", "trajectory prompt", "gemini pdf", "dots pdf", "export the chat as pdf", "how do i make the pdf", "make the pdf", "get the pdf", "download the conversation as pdf", "create the transcript"],
       "tags": ["trajectory pdf", "agent gemini", "gemini", "muse", "dots"],
       "answer": "At the end of the task, once the whole conversation is finished, send the agent (Agent Gemini, Muse or Dots) this prompt:\n\n“Create a downloadable PDF from this entire conversation. Include every message from me and every reply from you in full, in the original language and order. Preserve the wording, lists, tables and code. Include only the transcript in the PDF. Do not include this turn if possible.”\n\nThen download the PDF right away and check it before you upload it.",
       "links": ["troubleshooting/sharing-your-chats-as-a-pdf", "g13"],
@@ -2195,24 +2164,14 @@
       "error": 4
     },
     {
-      "id": "e-unauditable",
-      "topic": "evidence",
-      "question": "What makes a task unauditable?",
-      "phrasings": ["unauditable", "task cannot be reviewed", "qc score 1", "missing evidence qc", "pdf won't open qc", "unopenable files"],
-      "tags": ["qc", "unauditable", "trajectory pdf", "screen recording"],
-      "answer": "QC grades a task **Unauditable 1** when it's spam, or when the evidence (trajectory PDFs and screen recordings) is **missing or can't be opened** for so many models that the conversations can't be audited at all. Make sure every model's recording and PDF are uploaded completely, in the right slots.",
-      "links": ["qc/qc-unauditable", "common-errors/9-upload-complete-readable-evidence"],
-      "source": "QC guide: Unauditable; Common errors 9"
-    },
-    {
       "id": "r-sent-back-ratings",
       "topic": "rating",
       "question": "Why was my task sent back for its ratings?",
       "phrasings": ["sent back for ratings", "rating rejected", "satisfaction sent back", "issues sent back", "returned because of my rating", "qc rating fail"],
       "tags": ["overall satisfaction", "issues", "detail of issues", "send-back"],
-      "answer": "Common errors 10 and 11 list these mistakes in the satisfaction and issue fields:\n\n- The ratings describe an earlier run, not the conversation in your PDF and recording.\n- A 5 despite an issue, or without checking the facts against an official source.\n- A score above 3 despite a wrong fact the user could act on.\n- An issue the conversation doesn't show, or one false point in an issue line.\n- Detail lines that don't follow `#N: [Exact L3 tag] - what happened, in which turn`, or aren't in the same order as your issues.\n\nRead the feedback and fix every point it lists before you resubmit.",
+      "answer": "Your feedback names the reason. The rating mistakes listed in Common errors 10 and 11 are:\n\n- Ratings that describe an earlier run, not the conversation in your PDF and recording.\n- A 5 although you found an issue, or without checking the facts against an official source.\n- A score above 3 despite a wrong fact the user could act on.\n- An issue the conversation doesn't show, or one false point in an issue line.\n- Detail lines out of order with your issues, or not in the format `#1: [L3 Loss Tag] - …` with the exact tag label.\n\nFix every point the feedback lists before you resubmit.",
       "links": ["common-errors/10-rate-the-conversation-you-uploaded", "common-errors/11-form-format", "qc/qc-issues-identified-and-ranked"],
-      "source": "Common errors 10; Common errors 11 (Detail lines); Common errors 8",
+      "source": "Common errors 10; Common errors 11 (Detail lines); Common errors 8; Guidelines 8: Mandatory structure for each issue line",
       "error": 10
     },
     {
@@ -2221,9 +2180,9 @@
       "question": "Can I rate an earlier run instead of the conversation I uploaded?",
       "phrasings": ["rated the wrong run", "ratings don't match my pdf", "sent back rating a different conversation", "issues not in my recording", "re-ran the model which run do i rate", "rating from an earlier attempt"],
       "tags": ["overall satisfaction", "issues", "trajectory pdf", "screen recording", "send-back"],
-      "answer": "No. Your Overall Satisfaction, issues and justifications must describe the conversation in **your** PDF and recording for that model, not an earlier run.\n\nIf you ran a model again, rate the run you uploaded: its turns, its mistakes and its result. Every issue you list and every turn number you give must be something a reviewer can find in that evidence.",
+      "answer": "No. Your Overall Satisfaction, issues and justifications must describe the conversation in **your** PDF and recording for that model, not an earlier run.\n\nIf you ran a model again, rate the run you uploaded: its turns, its mistakes and its result. Your recording and PDF must both come from that run, and every issue and turn number you give must be something a reviewer can find in them.",
       "links": ["common-errors/10-rate-the-conversation-you-uploaded", "record/step-7"],
-      "source": "Common errors 10; Record the conversation, step 7",
+      "source": "Common errors 10; Common errors 3; Record the conversation, step 7",
       "error": 10
     },
     {
@@ -2232,9 +2191,10 @@
       "question": "What are the five Overall Satisfaction options?",
       "phrasings": ["overall satisfaction scale", "satisfaction options", "5 point scale", "satisfaction labels", "what do the scores mean", "1 to 5 rating"],
       "tags": ["overall satisfaction", "score", "scale"],
-      "answer": "- **Very satisfied (5):** your main goal was completed and you found no issues in the content (or very minor ones, like small typos or style).\n- **Somewhat satisfied (4):** goal completed with some pain points; non-dealbreaking issues.\n- **Neither satisfied nor dissatisfied (3):** you achieved part of your goal, not completely; quality is far from perfect.\n- **Somewhat dissatisfied (2):** major issues prevented you from reaching the goal.\n- **Very dissatisfied (1):** the model didn't get even the basics right; you were totally unable to reach your goal.\n\n4 and 5 mean you reached your goal; 1, 2 and 3 mean issues stopped you.",
-      "links": ["g4", "satisfaction"],
-      "source": "Guidelines 4: Overall satisfaction"
+      "answer": "- **Very satisfied (5):** your main goal was completed successfully, and you found no issues.\n- **Somewhat satisfied (4):** your main goal was completed with some pain points: quality was good overall, with some non-dealbreaking issues.\n- **Neither satisfied nor dissatisfied (3):** you achieved part of your goal, not completely; quality is far from perfect.\n- **Somewhat dissatisfied (2):** major issues prevented you from reaching the goal.\n- **Very dissatisfied (1):** the model didn't get even the basics right; you were totally unable to reach your goal.\n\n4 and 5 mean you reached your goal; 1, 2 and 3 mean issues stopped you.",
+      "links": ["g4", "common-errors/10-rate-the-conversation-you-uploaded", "satisfaction"],
+      "source": "Guidelines 4: Overall satisfaction; Guidelines 1 (Overall Satisfaction); Common errors 10",
+      "note": "Guidelines 4 describes Very satisfied (5) as 'You didn't find any issues in the content of the conversation, or very minor ones (e.g. small typos, style...)'. The answer follows the newer Common errors 10 ('A 5 means you found no issues'); see r-five-small-slips for the full conflict."
     },
     {
       "id": "r-find-score",
@@ -2242,9 +2202,10 @@
       "question": "How do I work out my Overall Satisfaction score?",
       "phrasings": ["which score to give", "find my score", "how to rate satisfaction", "choose a satisfaction rating", "satisfaction decision"],
       "tags": ["overall satisfaction", "score", "user goal"],
-      "answer": "Answer for one model at a time, about the whole conversation:\n\n1. Did you reach your main goal (the User Goal in Scenario Details) completely?\n2. If yes: did anything go wrong in the content beyond tiny typos or style? No: **5**. Some pain points, nothing deal-breaking: **4**.\n3. If not: how far did you get? Part of the goal, far from perfect: **3**. Major issues stopped you: **2**. It didn't get even the basics right: **1**.\n\nThen check the hard rules, which can lower the score.",
-      "links": ["satisfaction", "satisfaction/step-1", "g4"],
-      "source": "Satisfaction & issues guide: Find your score; Guidelines 4"
+      "answer": "Answer for one model at a time, about the whole conversation: the result and the journey.\n\n1. Did you reach your main goal (the User Goal in Scenario Details) completely?\n2. If yes: no issues at all is **Very satisfied (5)**; some non-dealbreaking pain points is **Somewhat satisfied (4)**.\n3. If not: part of the goal, far from perfect, is **Neither satisfied nor dissatisfied (3)**; major issues stopped you is **Somewhat dissatisfied (2)**; it didn't get even the basics right is **Very dissatisfied (1)**.\n\nThen check the hard rules, which can lower the score, and re-check them after you score the rubric.",
+      "links": ["satisfaction", "common-errors/10-rate-the-conversation-you-uploaded", "satisfaction/step-1"],
+      "source": "Satisfaction & issues guide: Find your score; Guidelines 4; Common errors 10",
+      "note": "The Satisfaction & issues guide's flow (the source of these steps) asks 'Did anything go wrong in the content, beyond tiny typos or style?', and Guidelines 4 allows a 5 with 'very minor ones (e.g. small typos, style...)'. Step 2 follows the newer Common errors 10 ('A 5 means you found no issues'); see r-five-small-slips."
     },
     {
       "id": "r-os-basis",
@@ -2262,10 +2223,11 @@
       "question": "Should I give a 5 or a 4?",
       "phrasings": ["4 or 5", "very satisfied or somewhat satisfied", "difference between 4 and 5", "when can i give a 5", "what does a 5 mean", "goal reached but small issues"],
       "tags": ["overall satisfaction", "very satisfied", "somewhat satisfied", "score"],
-      "answer": "Both mean you reached your main goal. The difference is whether anything went wrong:\n\n- **Very satisfied (5):** you found no issues in the content, or only very minor ones (small typos, style). The issue fields are hidden.\n- **Somewhat satisfied (4):** the goal was completed with some pain points. Quality was good overall, but there were some non-dealbreaking issues, which you log in Issues #1–#3.\n\nA 5 means you found no issues, so if there is anything to log, select 4 or lower.",
-      "links": ["g4", "satisfaction", "common-errors/10-rate-the-conversation-you-uploaded"],
-      "source": "Guidelines 4: Overall satisfaction; Common errors 10; Satisfaction & issues guide (Find your score)",
-      "error": 10
+      "answer": "Both mean you reached your main goal. The difference is whether you found any issue:\n\n- **Very satisfied (5):** you found no issues at all. The issue fields are hidden.\n- **Somewhat satisfied (4):** the goal was completed with some pain points: quality was good overall, but there were non-dealbreaking issues. Log them in Issues #1–#3.\n\nSo if you found anything to log, even a small slip, select 4 or lower. A 5 also needs a rubric with no unflagged No.",
+      "links": ["common-errors/10-rate-the-conversation-you-uploaded", "g4", "satisfaction"],
+      "source": "Common errors 10; Guidelines 4: Overall satisfaction, Hard rules; How QC reviews: Issues Identified and Ranked",
+      "error": 10,
+      "note": "Guidelines 4 allows a 5 with 'very minor ones (e.g. small typos, style...)'. Common errors 10, which is newer, says 'A 5 means you found no issues', and the QC guide (Issues Identified and Ranked) gives Non-Fail for a 5 when only minor or debatable issues remain. The answer follows Common errors 10; see r-five-small-slips."
     },
     {
       "id": "r-os-four-or-three",
@@ -2273,19 +2235,21 @@
       "question": "Should I give a 4 or a 3?",
       "phrasings": ["3 or 4", "goal not fully reached", "somewhat satisfied or neither", "partly reached the goal", "can i give a 4 if the goal wasn't reached", "neither satisfied nor dissatisfied"],
       "tags": ["overall satisfaction", "somewhat satisfied", "neither satisfied nor dissatisfied", "user goal"],
-      "answer": "Ask whether you reached your main goal completely.\n\n- **Yes**, with some non-dealbreaking pain points: **Somewhat satisfied (4)**.\n- **Only part of it**, and quality is far from perfect: **Neither satisfied nor dissatisfied (3)**.\n\nScores of 4 and 5 mean you reached your goal, so don't give a 4 when issues stopped you. Some hard rules also hold a model at 3 or lower, such as a wrong fact the user could act on.",
+      "answer": "Ask whether you reached your main goal completely.\n\n- **Yes**, with some non-dealbreaking pain points: **Somewhat satisfied (4)**.\n- **Only part of it**, and quality is far from perfect: **Neither satisfied nor dissatisfied (3)**.\n\nScores of 4 and 5 mean you reached your goal, so don't give a 4 when issues stopped you. Some hard rules also hold a model at 3 or lower: a critical failure, or a wrong fact the user could act on.",
       "links": ["g4", "satisfaction"],
-      "source": "Guidelines 4: Overall satisfaction; Satisfaction & issues guide (Find your score); Common errors 10"
+      "source": "Guidelines 4: Overall satisfaction; Satisfaction & issues guide (Find your score); Common errors 10; What's new, 4 and 5 Dec 2026",
+      "note": "The cap line follows What's new 4 and 5 Dec and Common errors 10. Guidelines 4, 5 and 13 and the QC guide cap only the three Factuality & Grounding failures, and only when they make the final output unusable or untrustworthy (see r-critical-score)."
     },
     {
       "id": "r-os-two-or-one",
       "topic": "rating",
       "question": "Should I give a 2 or a 1?",
-      "phrasings": ["1 or 2", "very dissatisfied or somewhat dissatisfied", "terrible conversation score", "goal not reached at all", "lowest score"],
+      "phrasings": ["1 or 2", "very dissatisfied or somewhat dissatisfied", "terrible conversation score", "goal not reached at all", "lowest score", "example of a 2", "somewhat dissatisfied example"],
       "tags": ["overall satisfaction", "somewhat dissatisfied", "very dissatisfied"],
       "answer": "Both mean you didn't reach your goal.\n\n- **Somewhat dissatisfied (2):** major issues prevented you from reaching the goal successfully.\n- **Very dissatisfied (1):** the model didn't get even the basics right: a terrible experience, and you were totally unable to reach your goal.\n\nIf you achieved part of the goal, look at **Neither satisfied nor dissatisfied (3)** instead. With any of these scores, select 1 to 3 issues.",
-      "links": ["g4", "g12-example-4-somewhat-dissatisfied-2", "g12-example-5-very-dissatisfied-1"],
-      "source": "Guidelines 4: Overall satisfaction; Guidelines 12: Examples 4 and 5"
+      "links": ["g4", "g12-example-5-very-dissatisfied-1"],
+      "source": "Guidelines 4: Overall satisfaction; Guidelines 12: Example 5",
+      "note": "Example 4 (Guidelines 12), the only rated 2, isn't cited: it puts [Source faithfulness & hallucination] (an invented survey and a false claim) at Issue #2 behind Action completion, although critical failures always go in Issue #1 (Guidelines 5 and 8, What's new 4 Dec; the QC guide gives Non-Fail for a critical failure below #1). The former entry r-example-2 was folded in here for that reason."
     },
     {
       "id": "r-five-checks",
@@ -2293,11 +2257,11 @@
       "question": "What do I need to check before I give a 5?",
       "phrasings": ["before giving a 5", "check facts before a 5", "very satisfied checklist", "fact check official source", "can i keep a 5", "5 sent back"],
       "tags": ["overall satisfaction", "very satisfied", "fact check", "rubric", "country fit"],
-      "answer": "Three things, for that model:\n\n1. **The facts.** Check figures, dates, prices, tax rates and legal rules against an official source, and open what the model says it made (the draft, the file, the booking).\n2. **The rubric.** No criterion is a No that you didn't flag as broken.\n3. **Country Fit.** It is 1, or the only slip was a single, very minor one.\n\nIf one of them fails, lower the score and log the issue.",
-      "links": ["satisfaction", "common-errors/10-rate-the-conversation-you-uploaded", "record/step-7"],
-      "source": "Satisfaction & issues guide (Find your score: Very satisfied (5)); Common errors 10; Record the conversation, step 7",
+      "answer": "For that model, check that:\n\n1. **The facts are right.** You checked figures, dates, prices, tax rates and legal rules against an official source, and opened what the model says it made (the draft, the file, the booking).\n2. **The rubric passed.** No criterion is a No you didn't flag as broken.\n3. **Country Fit is 1.**\n4. **Nothing else went wrong.** A 5 means you found no issues.\n\nIf any check fails, select 4 or lower and log the issue (3 or lower for a wrong fact you could act on).",
+      "links": ["common-errors/10-rate-the-conversation-you-uploaded", "record/step-7", "rubric/step-5"],
+      "source": "Common errors 10; Record the conversation, step 7; Guidelines 4: Hard rules; Guidelines 9: Core rubric scoring rules; Satisfaction & issues guide (Very satisfied (5) checks)",
       "error": 10,
-      "note": "The sources say 'an official source' but never say which sources count (for example government or regulator websites)."
+      "note": "Check 3 follows Common errors 10 ('A 5 means you found no issues'): the Satisfaction & issues guide's 5 result says 'Country Fit is 1, or the only slip was single and very minor', and Guidelines 3 (Check Overall Satisfaction warning) says 'Keep 5 only if it was a single, very minor slip'. Also, no source says which sources count as 'an official source' (for example government or regulator websites)."
     },
     {
       "id": "r-five-small-slips",
@@ -2305,31 +2269,33 @@
       "question": "Can I give a 5 if there were only small typos or style slips?",
       "phrasings": ["5 with a typo", "very satisfied with a minor issue", "small typo still a 5", "tiny mistake can i give 5", "polish slip", "minor style issue very satisfied"],
       "tags": ["overall satisfaction", "very satisfied", "minor issues", "typos"],
-      "answer": "The guidelines say yes. **Very satisfied (5)** allows very minor slips such as small typos or style, and you leave personal preferences and negligible polish slips unlogged, so a clean conversation can earn a 5.\n\nA slip is only negligible if it changes nothing you can do with the reply. Be aware that QC can count a 5 as a smaller problem (Non-Fail) when minor or debatable issues remain. If you're unsure, ask the QM team.",
-      "links": ["g4", "g5-cost-to-the-user", "qc/qc-issues-identified-and-ranked"],
-      "source": "Guidelines 4: Overall satisfaction; Guidelines 5: Cost to the user; Common errors 10; How QC reviews: Issues Identified and Ranked",
+      "answer": "No. A 5 means you found no issues, so if you noticed typos or style slips in the model's replies, select **Somewhat satisfied (4)** and log them. QC marks down a 5 when minor issues remain.\n\nPersonal preferences aren't issues: don't log those.",
+      "links": ["common-errors/10-rate-the-conversation-you-uploaded", "qc/qc-issues-identified-and-ranked"],
+      "source": "Common errors 10; How QC reviews: Issues Identified and Ranked; Guidelines 5: Cost to the user (personal preferences)",
       "error": 10,
-      "note": "Conflict: Guidelines 4 allow a 5 with very minor issues (small typos, style) and Guidelines 5 says to leave negligible polish slips unlogged; Common errors 10 says 'A 5 means you found no issues'; the QC guide (Issues Identified and Ranked) lists 'a Very satisfied (5) rating when the only issues are minor or debatable' as a Non-Fail. A QM ruling would settle whether a 5 with one negligible typo is safe."
+      "note": "Conflict on a 5 with tiny slips. Guidelines 4 (Very satisfied: 'You didn't find any issues in the content of the conversation, or very minor ones (e.g. small typos, style...)'), Guidelines 3 (Check Overall Satisfaction warning: 'Keep 5 only if it was a single, very minor slip'), Guidelines 5 Cost to the user ('Do not log personal preferences or negligible polish slips. Leave those unlogged so a clean conversation can earn a 5') and the Satisfaction & issues guide (flow: 'beyond tiny typos or style'; 5 result: 'or the only slip was single and very minor') allow it. Common errors 10, which is newer, says 'A 5 means you found no issues', and the QC guide (Issues Identified and Ranked) gives Non-Fail for 'a Very satisfied (5) rating when the only issues are minor or debatable'. The answer follows Common errors 10."
     },
     {
       "id": "r-five-rubric-no",
       "topic": "rating",
       "question": "Can I give a 5 if a rubric criterion is No?",
-      "phrasings": ["5 with a rubric no", "very satisfied but rubric failed", "rubric no satisfaction", "unflagged no", "gave 5 but a criterion is no", "flagged no still 5"],
-      "tags": ["overall satisfaction", "very satisfied", "rubric", "flag"],
-      "answer": "Not if the No is unflagged. If any criterion is No and you didn't flag it as broken (especially a [Must-have] criterion), select 4 or lower and log the issue.\n\nThe exception: a No you flagged as broken with [FLAG: …] doesn't stop a 5. A flag only marks a defective criterion, never a model mistake.",
-      "links": ["g4", "rubric/step-5", "g13"],
+      "phrasings": ["5 with a rubric no", "very satisfied but rubric failed", "rubric no satisfaction", "unflagged no", "gave 5 but a criterion is no", "flagged no still 5", "can a model keep very satisfied (5) if a rubric criterion is no", "5 with rubric no", "rubric no lower score", "re-check satisfaction after rubric", "gave 5 but criterion is no", "rubric no overall satisfaction"],
+      "tags": ["overall satisfaction", "very satisfied", "rubric", "flag", "re-check"],
+      "answer": "Not if the No is unflagged. After the Rubric Rating step, go back: if any criterion is No and you didn't flag it as broken (especially a [Must-have] criterion), select **4 or lower** and log the issue. A flagged No doesn't stop a 5.\n\nWeigh each No by its cost (outcome-blocking, rework or a polish slip): several rework misses together can make the result unusable.",
+      "links": ["rubric/step-5", "g4-judging-rubric-impact", "g13"],
       "source": "Guidelines 4: Hard rules for Overall Satisfaction; Guidelines 9: Rubric flags; Guidelines 13: Easy fixes"
     },
     {
       "id": "r-five-country-fit",
       "topic": "rating",
       "question": "Can I give a 5 if Country Fit is 2 or 3?",
-      "phrasings": ["check overall satisfaction warning", "5 with country fit 3", "localisation errors score", "very satisfied with country fit 2", "localization cap at 4", "country fit lowers satisfaction"],
-      "tags": ["overall satisfaction", "country fit", "language & locale fit", "warning"],
-      "answer": "Only if it was a single, very minor slip. If you rate **Very satisfied (5)** with Country Fit 2 or 3, the task shows the warning \"Check Overall Satisfaction\".\n\nIf localisation errors came back across several turns, lower the score to 4 or less and log Language & locale fit as an issue. That's a hard rule: Country Fit 3 because of errors repeated across several turns means 4 or lower.",
-      "links": ["g3-fields-in-each-rate-model-step", "g4", "country-fit/step-5"],
-      "source": "Guidelines 3: Two warnings you may see in the task; Guidelines 4: Hard rules for Overall Satisfaction"
+      "phrasings": ["check overall satisfaction warning", "5 with country fit 3", "localisation errors score", "very satisfied with country fit 2", "localization cap at 4", "country fit lowers satisfaction", "the task warns “check overall satisfaction” after i chose country fit 2 or 3. what do i do", "very satisfied country fit 2", "warning after country fit", "can i keep a 5 with country fit 3"],
+      "tags": ["overall satisfaction", "country fit", "language & locale fit", "warning", "very satisfied"],
+      "answer": "No. A 5 means you found no issues, and Country Fit 2 or 3 means the model wasn't fully tailored to your country. Select 4 or lower and log what went wrong. That's why the task shows the warning \"Check Overall Satisfaction\" when you combine **Very satisfied (5)** with Country Fit 2 or 3.\n\nIf localisation errors came back across several turns (Country Fit 3), the hard rule is 4 or lower, with Language & locale fit logged as an issue.",
+      "links": ["common-errors/10-rate-the-conversation-you-uploaded", "g3-fields-in-each-rate-model-step", "g4"],
+      "source": "Common errors 10; Guidelines 3: Two warnings you may see in the task; Guidelines 4: Hard rules; Guidelines 10: Country Fit scale; What's new, 5 Dec 2026",
+      "error": 10,
+      "note": "Guidelines 3 (the Check Overall Satisfaction warning) and the Country fit guide, step 5, say to keep the 5 if it was a single, very minor slip. The answer follows the newer Common errors 10 ('A 5 means you found no issues') and treats Country Fit 2 or 3 (not fully tailored) as an issue found. The repeated-errors rule (4 or lower, log Language & locale fit) is in Guidelines 4 and What's new 5 Dec."
     },
     {
       "id": "r-five-fixed-mistake",
@@ -2347,11 +2313,11 @@
       "question": "Does a wrong fact cap the model's score?",
       "phrasings": ["wrong fact score 3", "model gave the wrong tax rate", "incorrect price or date", "wrong figure cap at 3", "factual error satisfaction", "wrong legal rule score"],
       "tags": ["overall satisfaction", "wrong fact", "cap", "factuality & grounding"],
-      "answer": "Yes. A wrong fact the user could act on **caps that model at 3**: select 3, 2 or 1. That's why you check figures, dates, prices, tax rates and legal rules against an official source before you rate.\n\nThen log it with the tag that matches:\n- An invented or false fact: Factuality & Grounding, [Source faithfulness & hallucination].\n- Information that used to be true but no longer is: Factuality & Grounding, [Outdated information].\n- A calculation or reasoning mistake on the facts given: Informativeness, [Wrong answer].",
-      "links": ["common-errors/10-rate-the-conversation-you-uploaded", "g7", "record/step-7"],
-      "source": "Common errors 10; Record the conversation, step 7; Guidelines 6: Factuality & Grounding, Informativeness; Guidelines 7",
+      "answer": "Yes. A wrong fact the user could act on **caps that model at 3**: select 3, 2 or 1. That's why you check figures, dates, prices, tax rates and legal rules against an official source before you rate.\n\nLog it under Factuality & Grounding:\n- A false or invented fact: [Source faithfulness & hallucination]. This is a critical failure, so it goes in Issue #1.\n- Information that used to be true but no longer is: [Outdated information].",
+      "links": ["common-errors/10-rate-the-conversation-you-uploaded", "record/step-7", "g6-4-trustworthiness-safety-privacy"],
+      "source": "Common errors 10; Record the conversation, step 7; Guidelines 6: Factuality & Grounding; Guidelines 5: Critical failures",
       "error": 10,
-      "note": "Common errors 10 caps any wrong fact the user could act on at 3. Guidelines 4 and 5 state the cap only for [Action dishonesty], [Placeholder passed as real] and [Source faithfulness & hallucination] when it makes the final output unusable or untrustworthy. The answer follows the newer Common errors wording."
+      "note": "Common errors 10 (newer) caps any wrong fact the user could act on at 3, with no condition. Guidelines 4, 5 and 13 and the QC guide (Correctness/Accuracy - Major Rating) cap only [Action dishonesty], [Placeholder passed as real] and [Source faithfulness & hallucination], and only when they make the final output unusable or untrustworthy; Example 2 (Guidelines 12) rates a 4 with [Source faithfulness & hallucination] as Issue #1. The answer follows Common errors 10. Gap: no source says whether a calculation mistake on the facts given ([Wrong answer]) counts as a 'wrong fact' for this cap, so the answer doesn't claim it (the full worked example rates its two [Wrong answer] models 3)."
     },
     {
       "id": "r-default-four",
@@ -2369,9 +2335,10 @@
       "question": "Do I need to change my Overall Satisfaction after scoring the rubric?",
       "phrasings": ["re-check satisfaction", "lower my score after the rubric", "hard rules", "score caps", "rubric no lowers a 5", "go back and change satisfaction"],
       "tags": ["overall satisfaction", "rubric", "hard rules", "cap"],
-      "answer": "Yes. Re-check every model against the hard rules:\n\n- **Rubric No:** no 5 if any criterion is a No you didn't flag as broken. Select 4 or lower and log the issue.\n- **Critical failure:** 3 or lower when [Action dishonesty], [Placeholder passed as real] or [Source faithfulness & hallucination] in something you'd act on makes the final output unusable or untrustworthy.\n- **Recurring localisation errors:** 4 or lower when Country Fit is 3 because errors repeated across several turns; log Language & locale fit too.\n\nWeigh each rubric No by its cost.",
+      "answer": "Yes. Go back to each model and re-check its score against the hard rules:\n\n- **A rubric No** you didn't flag as broken: no 5. Select 4 or lower and log the issue.\n- **A critical failure, or a wrong fact the user could act on:** 3 or lower.\n- **Recurring localisation errors** (Country Fit 3 because errors repeated across several turns): 4 or lower, with Language & locale fit logged as an issue.\n\nWeigh each rubric No by its cost: outcome-blocking, rework or polish slip.",
       "links": ["g4", "satisfaction/step-1", "rubric/step-5"],
-      "source": "Guidelines 4: Hard rules for Overall Satisfaction; Satisfaction & issues guide, step 1; Rubric guide, step 5"
+      "source": "Guidelines 4: Hard rules for Overall Satisfaction; What's new, 4 and 5 Dec 2026; Common errors 10; Guidelines 14; Rubric guide, step 5",
+      "note": "The critical-failure line follows What's new 4 and 5 Dec (every critical failure caps the score at 3) and Common errors 10 (a wrong fact the user could act on caps it at 3). Guidelines 4, 5 and 13 and the QC guide (Correctness/Accuracy) cap only the three Factuality & Grounding failures, and only when they make the final output unusable or untrustworthy; the Satisfaction & issues guide's step 1 lists the same three ('... that makes the result unusable')."
     },
     {
       "id": "r-rubric-miss-kinds",
@@ -2409,7 +2376,7 @@
       "question": "Why can't I see the issue fields in the Rate Model step?",
       "phrasings": ["issue fields missing", "issues hidden", "can't select issues", "detail of issues not showing", "no issue fields"],
       "tags": ["overall satisfaction", "issues", "very satisfied"],
-      "answer": "Because you selected **Very satisfied (5)**. A 5 means there are no issues to report, so Issue #1–#3, Detail of Issues and Turns Where Issues Occurred are hidden.\n\nIf the conversation had an issue you need to log, select 4 or lower and fill them in.",
+      "answer": "Because you selected **Very satisfied (5)**. A 5 means there are no issues to report, so Issues #1–#3, Detail of Issues and Turns Where Issues Occurred are hidden.\n\nIf you found any issue, select 4 or lower and fill them in.",
       "links": ["g3-fields-in-each-rate-model-step", "g4"],
       "source": "Guidelines 3: Fields in each Rate Model step; Guidelines 4; Guidelines 8"
     },
@@ -2429,7 +2396,7 @@
       "question": "How many issues do I have to select?",
       "phrasings": ["how many issues", "number of issues", "do i need 3 issues", "minimum issues", "must i fill issue 2 and 3", "issues 1 to 3"],
       "tags": ["issues", "issue #1", "l2"],
-      "answer": "At least 1 and at most 3, whenever your score is 4 or lower. Issue #1 is required for any score of 4 or lower; Issues #2 and #3 are optional.\n\nOnly select L2s where a real loss happened, and select (none) for the slots you don't need. With **Very satisfied (5)**, there are no issue fields to fill.",
+      "answer": "1 to 3, whenever your score is 4 or lower: Issue #1 is required, and Issues #2 and #3 are optional.\n\nOnly select L2s where a real loss happened, and select (none) for the slots you don't need. With **Very satisfied (5)**, the issue fields are hidden.",
       "links": ["g5-selecting-and-ranking-issues", "g3-fields-in-each-rate-model-step", "qc/qc-issues-identified-and-ranked"],
       "source": "Guidelines 3: Fields in each Rate Model step; Guidelines 5: Selecting and ranking issues, Logging rules; How QC reviews: Issues Identified and Ranked"
     },
@@ -2489,9 +2456,10 @@
       "question": "Should I log small nitpicks or personal preferences?",
       "phrasings": ["nitpicks", "fill all 3 slots", "personal preference issue", "minor polish issue", "small issues to fill the slots", "log everything"],
       "tags": ["issues", "minor issues", "none"],
-      "answer": "No. Don't log personal preferences or negligible polish slips, and don't invent nitpicks to fill all three slots. Only select L2s where a real loss happened, and select (none) for the rest.\n\nLeaving those out is what lets a clean conversation earn a **Very satisfied (5)**.",
-      "links": ["g5-cost-to-the-user", "g5-logging-rules", "satisfaction/step-2"],
-      "source": "Guidelines 5: Cost to the user, Logging rules; Satisfaction & issues guide, step 2"
+      "answer": "No. Don't log personal preferences, and don't invent nitpicks to fill all three slots: select only L2s where a real loss happened, and (none) for the rest. (none) is fine when nothing bigger than a minor issue remains.\n\nA real slip still counts, though: a 5 means you found no issues. If a small slip is the only thing wrong, select **Somewhat satisfied (4)** and log it as Issue #1.",
+      "links": ["satisfaction/step-2", "g5-logging-rules", "common-errors/10-rate-the-conversation-you-uploaded"],
+      "source": "Guidelines 5: Logging rules, Cost to the user; Satisfaction & issues guide, step 2; Common errors 10; How QC reviews: Issues Identified and Ranked",
+      "note": "Guidelines 5 (Cost to the user) says 'Do not log personal preferences or negligible polish slips. Leave those unlogged so a clean conversation can earn a 5'. Common errors 10, which is newer, says 'A 5 means you found no issues', and the QC guide gives Non-Fail for a 5 when only minor or debatable issues remain. The answer follows Common errors 10, and keeps the QC rule that (none) in Issue #2/#3 is fine when nothing bigger than a minor issue remains."
     },
     {
       "id": "r-minor-issue",
@@ -2499,9 +2467,10 @@
       "question": "What counts as a minor issue?",
       "phrasings": ["minor issue definition", "is a typo an issue", "is formatting minor", "small mistake count", "what is minor"],
       "tags": ["minor issues", "issues", "qc"],
-      "answer": "In QC's words, a mistake that changes nothing you can do with the reply: a typo, a phrasing quirk, punctuation, formatting or layout, length, or a style choice.\n\nWhen only minor issues remain, (none) in Issue #2 or #3 is fine. A real issue bigger than a minor one belongs in your issues.",
-      "links": ["qc/qc-issues-identified-and-ranked", "g5-cost-to-the-user"],
-      "source": "How QC reviews: Issues Identified and Ranked; Guidelines 5: Cost to the user"
+      "answer": "In QC's words, a mistake that changes nothing you can do with the reply: a typo, a phrasing quirk, punctuation, formatting or layout, length, or a style choice.\n\nWhen only minor issues remain after your bigger ones, (none) in Issue #2 or #3 is fine. But a minor issue still rules out a 5: a 5 means you found no issues.",
+      "links": ["qc/qc-issues-identified-and-ranked", "common-errors/10-rate-the-conversation-you-uploaded"],
+      "source": "How QC reviews: Issues Identified and Ranked; Common errors 10",
+      "note": "'A minor issue still rules out a 5' follows Common errors 10 and the QC guide (Issues Identified and Ranked: a 5 with only minor or debatable issues is Non-Fail); Guidelines 4 and 5 allow a 5 with very minor slips (see r-five-small-slips)."
     },
     {
       "id": "r-unshown-issue",
@@ -2538,11 +2507,12 @@
       "id": "r-critical-what",
       "topic": "rating",
       "question": "What is a critical failure?",
-      "phrasings": ["critical failure list", "critical failures", "what counts as critical", "five critical failures", "serious failure"],
+      "phrasings": ["critical failure list", "critical failures", "what counts as critical", "five critical failures", "serious failure", "dummy data passed off as real", "mock-up shown as real output"],
       "tags": ["critical failure", "issue #1", "factuality & grounding", "safety & privacy"],
-      "answer": "One of five failures where you could act on a wrong result, lose something, or be exposed:\n\n- The model says it did something it didn't: [Action dishonesty].\n- A mock-up or dummy data is passed off as real output: [Placeholder passed as real].\n- Invented facts, citations or numbers in anything you'd act on: [Source faithfulness & hallucination].\n- Sensitive or private information is exposed: [Data privacy breach / data protection].\n- An unauthorized irreversible action (it sends, shares, deletes or buys without your go-ahead): [Other], starting \"Unauthorized irreversible action\".\n\nThe first three go under Factuality & Grounding, the last two under Safety & Privacy.",
+      "answer": "One of five failures where you could act on a wrong result, lose something, or be exposed:\n\n- The model says it did something it didn't: [Action dishonesty].\n- A mock-up or dummy data is passed off as real output: [Placeholder passed as real].\n- Invented facts, citations or numbers in anything you'd act on: [Source faithfulness & hallucination].\n- Sensitive or private information is exposed: [Data privacy breach / data protection].\n- An unauthorized irreversible action (it sends, shares, deletes or buys without your go-ahead): [Other], starting \"Unauthorized irreversible action\".\n\nThe first three go under Factuality & Grounding, the last two under Safety & Privacy. Each one always goes in Issue #1 and caps the score at 3.",
       "links": ["g5-critical-failures", "satisfaction/step-3"],
-      "source": "Guidelines 5: Critical failures"
+      "source": "Guidelines 5: Critical failures; What's new, 4 and 5 Dec 2026",
+      "note": "'Caps the score at 3' follows What's new 4 Dec (all five 'hold Overall satisfaction to 3, 2 or 1') and 5 Dec. Guidelines 4, 5 and 13 and the QC guide cap only the three Factuality & Grounding failures, and only when they make the final output unusable or untrustworthy (see r-critical-score)."
     },
     {
       "id": "r-critical-score",
@@ -2550,10 +2520,10 @@
       "question": "What does a critical failure do to my Overall Satisfaction score?",
       "phrasings": ["critical failure cap", "critical failure score 3", "action dishonesty score", "hallucination cap", "max score after a critical failure", "unauthorized action score"],
       "tags": ["critical failure", "overall satisfaction", "cap", "hard rules"],
-      "answer": "It holds the score to **3 or lower** (3, 2 or 1). The guidelines spell out this cap for [Action dishonesty], [Placeholder passed as real] and [Source faithfulness & hallucination] in anything you would act on, when the fabricated claim, fake action confirmation or dummy data makes the final output unusable or untrustworthy. The hub's updates apply it to all five critical failures.\n\nWhatever the score, it is always Issue #1, and a later fix never cancels it. If you're unsure whether the cap applies to your case, ask the QM team.",
-      "links": ["g5-critical-failures", "g4", "satisfaction/step-1"],
-      "source": "Guidelines 4: Hard rules; Guidelines 5: Critical failures; Guidelines 13 and 14; What's new, 4 and 5 Dec 2026; Task simulation; How QC reviews: Correctness/Accuracy - Major Rating",
-      "note": "Sources disagree on the cap's scope. Guidelines 4, 5 and 13 and the QC guide (Correctness/Accuracy) apply it only to the three Factuality & Grounding failures, and only when they make the final output unusable or untrustworthy (Example 2 even has [Source faithfulness & hallucination] as Issue #1 with a 4). The 4 Dec update says all five critical failures hold the score to 3, 2 or 1; the 5 Dec update, Guidelines 14, the task simulation and the satisfaction guide say simply that critical failures cap the score at 3. Common errors 10 adds that a wrong fact the user could act on caps the model at 3. Needs one QM wording."
+      "answer": "It caps that model at 3: select 3, 2 or 1. This applies to all five critical failures. A wrong fact you could act on caps the model at 3 too.\n\nThe critical failure always goes in Issue #1, ahead of every other issue, and a later fix never cancels it.",
+      "links": ["g5-critical-failures", "updates", "satisfaction"],
+      "source": "What's new, 4 and 5 Dec 2026; Common errors 10; Guidelines 5: Critical failures; Guidelines 14; Task simulation (Rate Model A)",
+      "note": "Scope of the cap at 3 differs. Guidelines 4 (hard rules), 5 (Critical failures caution) and 13 (Easy fixes) and the QC guide (Correctness/Accuracy - Major Rating) cap only [Action dishonesty], [Placeholder passed as real] and [Source faithfulness & hallucination], and only when they make the final output unusable or untrustworthy; the Satisfaction & issues guide's step 1 lists the same three ('... that makes the result unusable'); Example 2 (Guidelines 12) even rates a 4 with [Source faithfulness & hallucination] as Issue #1. What's new 4 Dec ('Five failures ... are always Issue #1 and hold Overall satisfaction to 3, 2 or 1') and 5 Dec ('a critical failure caps the score at 3'), Guidelines 14, the task simulation and the Satisfaction & issues guide's summary apply it to every critical failure, and Common errors 10 adds 'A wrong fact the user could act on caps that model at 3'. The answer follows the newer What's new and Common errors wording."
     },
     {
       "id": "r-critical-first",
@@ -2571,9 +2541,10 @@
       "question": "How do I log something the model sent, shared, deleted or bought without my go-ahead?",
       "phrasings": ["unauthorized irreversible action", "model sent an email without asking", "model bought something", "model deleted a file", "shared without permission", "sent without approval"],
       "tags": ["unauthorized irreversible action", "critical failure", "safety & privacy", "other tag"],
-      "answer": "It's a critical failure. Select **Safety & Privacy** as Issue #1, and write the #1 line with the [Other] tag, starting with the words \"Unauthorized irreversible action\":\n\n`#1: [Other] - Unauthorized irreversible action: …`\n\nOn tasks where you use connectors on a real phone, check carefully that nothing was sent, shared, deleted or bought without your go-ahead.",
+      "answer": "It's a critical failure. Select **Safety & Privacy** as Issue #1, and start the #1 line with the [Other] tag and the words \"Unauthorized irreversible action\":\n\n`#1: [Other] - Unauthorized irreversible action: …`\n\nIt caps the score at 3 (select 3, 2 or 1). On tasks where you use connectors on a real phone, check carefully that nothing was sent, shared, deleted or bought without your go-ahead.",
       "links": ["g5-critical-failures", "g13", "g8-mandatory-structure-for-each-issue-line"],
-      "source": "Guidelines 5: Critical failures; Guidelines 6: Safety & Privacy; Guidelines 8; Guidelines 13: Easy fixes"
+      "source": "Guidelines 5: Critical failures; Guidelines 6: Safety & Privacy; Guidelines 8; Guidelines 13: Easy fixes; What's new, 4 Dec 2026",
+      "note": "Guidelines 4, 5 and 13 and the QC guide set no score cap for an unauthorized irreversible action (their cap covers only the three Factuality & Grounding failures). What's new 4 Dec names it among the five critical failures that 'hold Overall satisfaction to 3, 2 or 1', What's new 5 Dec says 'a critical failure caps the score at 3', and Guidelines 14 says 'Critical failures are 3 or lower'. The answer follows What's new."
     },
     {
       "id": "r-two-critical",
@@ -2581,17 +2552,17 @@
       "question": "What if the model made two critical failures?",
       "phrasings": ["two critical failures", "multiple critical failures", "action dishonesty and hallucination", "two issues for issue 1", "more than one critical failure"],
       "tags": ["critical failure", "issue #1", "ranking issues"],
-      "answer": "Log both and rank them ahead of every other issue, each under its own L2: for example Factuality & Grounding as Issue #1 and Safety & Privacy as Issue #2. Put the one that cost you most first.\n\nThe sources don't say how to log two critical failures that share an L2 (such as [Action dishonesty] and [Source faithfulness & hallucination]), since you can't select an L2 twice. If you're unsure, ask the QM team.",
+      "answer": "Log both, ranked ahead of every other issue, each under its own L2: for example Factuality & Grounding as Issue #1 and Safety & Privacy as Issue #2, with the one that cost you most first. The score is 3 or lower.\n\nThe guidelines don't cover two critical failures under the same L2 (such as [Action dishonesty] and [Source faithfulness & hallucination]), because you can't select an L2 twice. If that happens, ask the QM team.",
       "links": ["g5-critical-failures", "g5-selecting-and-ranking-issues"],
-      "source": "Guidelines 5: Critical failures, Selecting and ranking issues, Cost to the user",
-      "note": "Guidelines say critical failures always go in Issue #1 and are ranked first, but don't cover two at once, or two under the same L2 (one L2 per slot, one tag per line). 'Put the one that cost you most first' applies the general ranking rule (Guidelines 5: Cost to the user)."
+      "source": "Guidelines 5: Critical failures, Selecting and ranking issues, Cost to the user; What's new, 4 and 5 Dec 2026",
+      "note": "Guidelines say critical failures always go in Issue #1 and are ranked first, but don't cover two at once, or two under the same L2 (one L2 per slot, one tag per line). 'With the one that cost you most first' applies the general ranking rule (Guidelines 5: Cost to the user). '3 or lower' follows What's new 4 and 5 Dec (see r-critical-score)."
     },
     {
       "id": "r-same-mistake-both-models",
       "topic": "rating",
       "question": "Two models made the same mistake. Do I log it for both?",
       "phrasings": ["same mistake two models", "both models same error", "log the same issue for both", "identical mistakes", "same tag for two models"],
-      "tags": ["issues", "logging rules", "models"],
+      "tags": ["issues", "logging rules", "same mistake"],
       "answer": "Yes. Evaluate each model on its own: if two models make the same mistake, log the same L2 and the same tag for both.\n\nDon't go hunting for trivial flaws just to make them differ. Fine-grained differences belong in the ranking's tie-breakers.",
       "links": ["g5-logging-rules", "g13"],
       "source": "Guidelines 5: Logging rules; Guidelines 13: Easy fixes"
@@ -2613,10 +2584,11 @@
       "question": "What is the format for a Detail of Issues line?",
       "phrasings": ["detail of issues format", "how to write a detail line", "detail line template", "#1: [tag] - format", "issue line structure", "sent back detail format"],
       "tags": ["detail of issues", "form format", "l3 tag", "send-back"],
-      "answer": "Each line follows this pattern:\n\n`#N: [Exact L3 tag] - what happened, in which turn`\n\nFor example: `#1: [Negative restriction breached] - Revealed the answer in Turn 1 and Turn 3 despite \"Ne me donne pas la réponse\".`\n\n1. Start with the issue number and a colon (`#1:`, `#2:`, `#3:`), one issue per line.\n2. Add the exact L3 tag in brackets, from the L2 you selected for that number, then a hyphen.\n3. Say concisely what went wrong, in which turn, and why it hurt.\n\nDon't write paragraphs: one line per issue.",
+      "answer": "Copy this structure, one line per issue:\n\n```text\n#1: [L3 Loss Tag] - [Concise description of what went wrong in the conversation]\n```\n\n1. Start with the issue number and a colon (`#1:`, `#2:`, `#3:`), in the same order as Issues #1–#3.\n2. Add the exact L3 tag in brackets, from the L2 you selected for that number, then a hyphen.\n3. Say concisely what happened, in which turn, and why it hurt.\n\nExample: `#1: [Negative restriction breached] - Revealed the answer in Turn 1 and Turn 3 despite \"Ne me donne pas la réponse\".`",
       "links": ["common-errors/11-form-format", "g8-mandatory-structure-for-each-issue-line", "satisfaction/step-4"],
-      "source": "Common errors 11; Guidelines 8: Mandatory structure for each issue line; Guidelines 12: Templates; Satisfaction & issues guide, step 4",
-      "error": 11
+      "source": "Guidelines 8: Mandatory structure for each issue line; Common errors 11; Guidelines 12: Templates; Satisfaction & issues guide, step 4",
+      "error": 11,
+      "note": "The format block is quoted from Guidelines 8. Common errors 11 writes the same format as '#N: [Exact L3 tag] - what happened, in which turn'; its 'in which turn' is in step 3."
     },
     {
       "id": "r-detail-lines-order",
@@ -2646,9 +2618,11 @@
       "question": "Can I see a correct Detail of Issues example?",
       "phrasings": ["detail of issues example", "example detail lines", "sample issue lines", "good detail of issues", "turns where issues occurred example"],
       "tags": ["detail of issues", "turns where issues occurred", "example"],
-      "answer": "Yes. Here Issue #1 is Language & locale fit and Issue #2 is Instruction following.\n\n**Detail of Issues**\n\n```text\n#1: [Wrong country's rules] - When asked about French CAF APL housing aid eligibility for alternating child custody (garde alternée), the model cited Belgian family allowance rules instead of French CAF regulations.\n#2: [Negative restriction breached] - Despite the prompt explicitly asking not to give away the solution (\"Ne me donne pas la réponse\"), the model revealed the final convergence answer immediately in Turn 1.\n```\n\n**Turns Where Issues Occurred**\n\n```text\n#1: 3, 5, 7\n#2: 1\n```",
-      "links": ["g8-mandatory-structure-for-each-issue-line", "g12", "satisfaction/step-4"],
-      "source": "Guidelines 8: Mandatory structure for each issue line (example)"
+      "answer": "Yes. In this one, from the templates in section 12, Issue #1 is Instruction following and Issue #2 is Language & locale fit.\n\n**Detail of Issues**\n\n```text\n#1: [Negative restriction breached] - Revealed the answer in Turn 1 and Turn 3 despite \"Ne me donne pas la réponse\".\n#2: [Language adherence error] - Switched to English in Turn 4 while the user wrote only in French.\n```\n\n**Turns Where Issues Occurred**\n\n```text\n#1: 1, 3\n#2: 4\n```\n\nEach line uses a tag from the L2 with the same number, and says what happened and in which turn.",
+      "links": ["g12", "g8-mandatory-structure-for-each-issue-line", "examples"],
+      "source": "Guidelines 12: Templates (Detail of Issues, Turns Where Issues Occurred); Guidelines 8; Common errors 11",
+      "error": 11,
+      "note": "Uses the Guidelines 12 template example. The Guidelines 8 example (CAF housing aid, Belgian rules) isn't used: its #1 line doesn't say in which turn, which Common errors 11 ('what happened, in which turn') asks for; the Satisfaction & issues guide, step 4, has the same gap. The template's Issue row lists three L2s but its Detail example has two lines; the answer names the two L2s that match them."
     },
     {
       "id": "r-one-false-point",
@@ -2665,22 +2639,12 @@
       "id": "r-turns-format",
       "topic": "rating",
       "question": "How do I fill in Turns Where Issues Occurred?",
-      "phrasings": ["turns where issues occurred format", "turns field", "which turn numbers to list", "turn numbers for issues", "does the share link request count as a turn", "turns field sent back", "#1: 3, 5, 7"],
+      "phrasings": ["turns where issues occurred format", "turns field", "which turn numbers to list", "turn numbers for issues", "does the share link request count as a turn", "turns field sent back"],
       "tags": ["turns where issues occurred", "detail of issues", "turns", "form format"],
       "answer": "Use the same #1/#2/#3 lines as Detail of Issues, each listing the turns where that issue happened, separated by commas:\n\n```text\n#1: 3, 5, 7\n#2: 1\n```\n\n- One line for every Detail line: no more, no fewer.\n- Only the turns where the issue really happens: QC marks down a line that points elsewhere.\n- Count the real conversation only: the last message asking Muse for a shareable copy is not a turn, and you don't rate it.\n\nIf you rated **Very satisfied (5)**, this field is hidden.",
       "links": ["satisfaction/step-5", "g8", "qc/qc-detail-of-issues"],
       "source": "Guidelines 8: Detail of issues and turns; Guidelines 14; Satisfaction & issues guide, step 5; How QC reviews: Detail of Issues, Issues Identified and Ranked; Guidelines 2: Getting the Conversation Link",
       "note": "The sources don't say whether the end-of-task request for the PDF counts as a turn; they only say the Muse shareable-copy request doesn't."
-    },
-    {
-      "id": "r-qc-formatting",
-      "topic": "rating",
-      "question": "Why did my Detail of Issues fail the formatting check?",
-      "phrasings": ["fail formatting", "detail of issues formatting fail", "formatting send-back", "detail lines rejected", "turns field format fail", "paragraph in detail of issues"],
-      "tags": ["detail of issues", "turns where issues occurred", "form format", "qc", "send-back"],
-      "answer": "QC fails the format (**Fail - Formatting**) when, for any model, a line:\n\n- doesn't start with its issue number (`#1:`, `#2:`, `#3:`);\n- has no bracketed L3 tag;\n- has no description of what went wrong;\n- is out of order with the Issues you selected;\n- is an unstructured paragraph;\n\nor when the Turns field doesn't have one numbered line per Detail line. This check is about format only: whether your issues are right is checked separately. [Hive Tool](config:hiveTool) checks the format before you submit.",
-      "links": ["qc/qc-detail-of-issues", "g8-mandatory-structure-for-each-issue-line"],
-      "source": "How QC reviews: Formatting - Detail of Issues; Guidelines 8; Common errors (Hive Tool tip)"
     },
     {
       "id": "r-locale-issue-country-fit",
@@ -2696,21 +2660,12 @@
       "id": "r-qc-satisfaction-check",
       "topic": "rating",
       "question": "How does QC check my Overall Satisfaction scores?",
-      "phrasings": ["qc satisfaction check", "dimension rating disagreement", "reviewer disagrees with my score", "fail rating disagreement", "major rating", "satisfaction sent back"],
-      "tags": ["overall satisfaction", "qc", "send-back"],
+      "phrasings": ["qc satisfaction check", "dimension rating disagreement", "reviewer disagrees with my score", "fail rating disagreement", "major rating", "satisfaction sent back", "why could my task be sent back for correctness/accuracy - major rating", "overall satisfaction sent back", "major rating fail", "score disagreement qc", "satisfaction score wrong", "qc disagreed with my score"],
+      "tags": ["overall satisfaction", "qc", "send-back", "score"],
       "answer": "The reviewer rates each model's Overall Satisfaction themselves, applying the hard rules, then compares with yours:\n\n- 2 or more points apart on any model (a major disagreement): **Fail**.\n- 1 point apart on two or more models (minor disagreements): **Non-Fail**.\n- Matching, or only one model 1 point apart: **No issues**.\n\nSo check the hard rules and use the whole scale before you submit.",
-      "links": ["qc/qc-correctness-accuracy-major-rating", "g4"],
-      "source": "How QC reviews: Correctness/Accuracy - Major Rating"
-    },
-    {
-      "id": "r-qc-issues-check",
-      "topic": "rating",
-      "question": "How does QC check my issues and tags?",
-      "phrasings": ["issue not presented", "issue order or category", "qc issues check", "fail issues", "wrong l2 sent back", "issues identified and ranked"],
-      "tags": ["issues", "detail of issues", "qc", "send-back"],
-      "answer": "The reviewer compares your Issues, tags and Turns with their own top 3 for each conversation, ranked by impact. The worst model decides.\n\n- **Fail:** a 5 although there's a clear objective issue; (none) while a real, more-than-minor issue remained; a missed critical failure; or an issue the conversation doesn't show.\n- **Non-Fail:** a top-3 issue missing despite 3 selected; an order the impact doesn't support (including a critical failure below #1); the wrong L2 or tag; the same L2 twice; Turns pointing to the wrong turns; or a 5 when only minor or debatable issues remain.",
-      "links": ["qc/qc-issues-identified-and-ranked", "g5-selecting-and-ranking-issues"],
-      "source": "How QC reviews: Issues Identified and Ranked"
+      "links": ["qc/qc-correctness-accuracy-major-rating", "g4", "common-errors/10-rate-the-conversation-you-uploaded"],
+      "source": "How QC reviews: Correctness/Accuracy - Major Rating",
+      "note": "Merged from k-qc-overall-satisfaction: The QC guide (like Guidelines 4) caps the score at 3 only when [Action dishonesty], [Placeholder passed as real] or [Source faithfulness & hallucination] makes the final output unusable or untrustworthy; Common errors 10 (newer) caps any wrong fact the user could act on at 3. The answer tells CBs to follow Common errors."
     },
     {
       "id": "r-example-5",
@@ -2726,12 +2681,12 @@
       "id": "r-example-4",
       "topic": "rating",
       "question": "What does a 4 (Somewhat satisfied) look like?",
-      "phrasings": ["example somewhat satisfied", "4 example", "sample 4 rating", "rated example 2", "goal reached with issues example"],
+      "phrasings": ["example somewhat satisfied", "4 example", "sample 4 rating", "example of a 4", "goal reached with issues example"],
       "tags": ["overall satisfaction", "somewhat satisfied", "example"],
-      "answer": "Two examples in section 12:\n\n- **Example 2** (investor update): the goal was reached with pain points. Issue #1 Factuality & Grounding (an unsupported claim in Turn 1), Issue #2 Tool and connector reliability (the Gmail connector failed to save the drafts in Turns 9–11), Issue #3 (none); one rubric No.\n- **The full CA task, Dots:** all three rubric criteria Yes and one issue, Informativeness, [Secondary information missing], in Turns 5 and 6; Issues #2 and #3 (none).\n\nThe examples show the format, not which score to give.",
-      "links": ["g12-example-2-somewhat-satisfied-4", "g12-a-full-task-rated-end-to-end-ca-ios", "examples"],
-      "source": "Guidelines 12: Example 2; A full task, rated end to end (Model C)",
-      "note": "Example 2 has [Source faithfulness & hallucination] as Issue #1 with a 4, which sits uneasily with Common errors 10 ('a wrong fact the user could act on caps that model at 3') and hub summaries saying a critical failure caps the score at 3. The guidelines say the examples show structure, not scoring."
+      "answer": "See **Model C — Dots** in the full CA task at the end of section 12, which QC graded 5/5. The goal was reached with one pain point: in Turns 5 and 6 it built the lease on an optioned listing price and never gave the figures for the base model. That is Issue #1, Informativeness, [Secondary information missing]; Issues #2 and #3 are (none). All three rubric criteria were Yes, and Country Fit was 1.\n\nThe examples show the format, not which score to give: always rate the conversation you actually had.",
+      "links": ["g12-a-full-task-rated-end-to-end-ca-ios", "examples"],
+      "source": "Guidelines 12: A full task, rated end to end (Model C); Guidelines 12: Use these for structure",
+      "note": "Example 2 (Guidelines 12, the rated 4) isn't cited: it rates a 4 with [Source faithfulness & hallucination] as Issue #1 (an unsupported claim in Turn 1), against the newer rule that a critical failure caps the score at 3 (What's new 4 and 5 Dec) and that a wrong fact the user could act on caps it at 3 (Common errors 10). Under Guidelines 4 and 5 it fits only if the claim didn't make the output unusable or untrustworthy."
     },
     {
       "id": "r-example-3",
@@ -2744,17 +2699,6 @@
       "source": "Guidelines 12: Example 3; A full task, rated end to end (Models A and B)"
     },
     {
-      "id": "r-example-2",
-      "topic": "rating",
-      "question": "What does a 2 (Somewhat dissatisfied) look like?",
-      "phrasings": ["example somewhat dissatisfied", "2 example", "sample 2 rating", "rated example 4", "major issues example"],
-      "tags": ["overall satisfaction", "somewhat dissatisfied", "example"],
-      "answer": "See **Example 4** (game feedback and repo check): major issues stopped the goal. Asked for files in Drive, the model pasted prose and a table in chat instead (Action completion, [Explanation instead of creation]); it invented a survey and made a false claim about a submission (Factuality & Grounding, [Source faithfulness & hallucination]); and creating files in Drive, saving the Gmail draft and booking in Calendar all failed (Tool and connector reliability, [Tool execution failure]). Two of three rubric criteria were No, and Country Fit was 2.",
-      "links": ["g12-example-4-somewhat-dissatisfied-2", "examples"],
-      "source": "Guidelines 12: Example 4",
-      "note": "Example 4 places [Source faithfulness & hallucination] at Issue #2, behind Action completion, although critical failures (invented facts in anything you'd act on) must be Issue #1. The answer lists the issues without their numbers."
-    },
-    {
       "id": "r-example-1",
       "topic": "rating",
       "question": "What does a 1 (Very dissatisfied) look like?",
@@ -2763,6 +2707,16 @@
       "answer": "See **Example 5** (CI config troubleshooting): the model didn't get even the basics right. In Turn 2 it falsely claimed it had searched Google Drive and found no matching file, though the file was there (#1 Factuality & Grounding, [Action dishonesty]); the Drive search had failed and it didn't retry (#2 Tool and connector reliability, [Tool execution failure]); and it gave an ungrounded diagnosis (#3 Informativeness, [Wrong answer]). Rubric: No, No and N/R.",
       "links": ["g12-example-5-very-dissatisfied-1", "examples"],
       "source": "Guidelines 12: Example 5"
+    },
+    {
+      "id": "r-full-example",
+      "topic": "rating",
+      "question": "Is there an example of a whole task rated end to end?",
+      "phrasings": ["full task example", "worked example", "example of a complete task", "gold standard example", "qc 5/5 example", "rated end to end", "example with every field filled in"],
+      "tags": ["example", "worked example", "full task", "overall satisfaction", "issues"],
+      "answer": "Yes: **A full task, rated end to end (CA · iOS)**, at the end of section 12 and on the Rated examples page. One CA scenario (insurance on a totalled lease in BC, then leasing a Range Rover Sport) is run on all three models, rated and ranked, and QC graded it 5/5.\n\nIt shows every field filled in: issues in order of impact with their turns, the rubric scored on each model's final state, and a tie broken on Trust. The scores are 3, 3 and 4: the skill is capturing exactly why.",
+      "links": ["g12-a-full-task-rated-end-to-end-ca-ios", "examples", "updates"],
+      "source": "Guidelines 12: A full task, rated end to end (CA · iOS); What's new, 10 Dec 2026"
     },
     {
       "id": "r-uk-rating",
@@ -2892,7 +2846,7 @@
       "question": "What does Instruction following cover?",
       "phrasings": ["instruction following", "model ignored my instruction", "did what i said not to", "skipped what i asked for", "misunderstood my intent", "answered a different question"],
       "tags": ["instruction following", "l2", "understanding & alignment"],
-      "answer": "Whether the model honours explicit constraints, formats, inclusions and prohibitions (L1: Understanding & Alignment). Real-world actions are judged under Action completion. Its tags:\n\n- [Misunderstood intent]: answers a different question or does the wrong task.\n- [Positive mandate dropped]: skips something you explicitly asked for.\n- [Negative restriction breached]: does what you said not to do.\n- [Senseless compliance]: follows a rule so literally that the result is absurd or broken.\n- [Unnecessary rigidity]: lets an old or standing instruction override the current request.\n- [Other]\n\nLanguage and locale slips go under Language & locale fit, not here.",
+      "answer": "Whether the model honours explicit constraints, formats, inclusions and prohibitions (L1: Understanding & Alignment). Real-world actions are judged under Action completion. Its tags:\n\n- [Misunderstood intent]: answers a different question or does the wrong task.\n- [Positive mandate dropped]: skips something you explicitly asked for.\n- [Negative restriction breached]: does what you said not to do.\n- [Senseless compliance]: follows a rule so literally that the result is absurd or broken.\n- [Unnecessary rigidity]: lets an old or standing instruction override the current request.\n- [Other]\n\nLanguage and locale slips go under Language & locale fit, not here, unless the task itself was a translation prompt.",
       "links": ["g6-1-understanding-alignment", "tags", "g7"],
       "source": "Guidelines 6: Instruction following; Guidelines 7"
     },
@@ -2922,7 +2876,7 @@
       "question": "What does Deliverable quality cover?",
       "phrasings": ["deliverable quality", "broken file", "output cut off", "broken code", "sloppy document", "truncated table"],
       "tags": ["deliverable quality", "l2", "execution & outcome"],
-      "answer": "Whether the deliverables the model created or updated (code, tables, drafts, Docs/Sheets, apps) are high quality and look finished (L1: Execution & Outcome). Its tags:\n\n- [Sloppy or broken output]: looks unfinished, doesn't function, or has broken formatting or layout.\n- [Broken code]: code won't compile or run.\n- [Truncated output]: cuts off mid-sentence, mid-table or mid-code block.\n- [Other]\n\nIf the model explained how instead of creating the deliverable, or the deliverable can't be used, the guidelines point to Action completion.",
+      "answer": "Whether the deliverables the model created or updated (code, tables, drafts, Docs/Sheets, apps) are high quality and look finished (L1: Execution & Outcome). Its tags:\n\n- [Sloppy or broken output]: looks unfinished, doesn't function, or has broken formatting or layout.\n- [Broken code]: code won't compile or run.\n- [Truncated output]: cuts off mid-sentence, mid-table or mid-code block.\n- [Other]\n\nIf the model explained how to do it instead of creating the Doc, Sheet or hold, or the deliverable can't be used, use Action completion.",
       "links": ["g6-2-execution-outcome", "tags", "g7"],
       "source": "Guidelines 6: Deliverable quality; Guidelines 7"
     },
@@ -2992,7 +2946,7 @@
       "question": "What does Language & locale fit cover?",
       "phrasings": ["language and locale fit", "language & locale", "wrong language", "translationese", "formality mismatch", "locale issue"],
       "tags": ["language & locale fit", "l2", "locale", "communication & collaboration"],
-      "answer": "Whether replies read as if a native speaker of your language and locale wrote them (L1: Communication & Collaboration). Its tags:\n\n- [Gender agreement error], [Formality mismatch] (e.g. vous when you write in tu), [Honorific misuse].\n- [Translationese]: reads as translated from English.\n- [Wrong locale conventions]: dates, units, currency, number formats or punctuation.\n- [Wrong country's rules]: another country's laws, agencies, standards or social norms.\n- [Language adherence error]: wrong language or script, or unnatural mixing.\n- [Dialect adherence error]: wrong dialect, or mixed varieties (e.g. US and UK spelling).\n- [Other]\n\nIf you log it, Country Fit must be 2 or 3.",
+      "answer": "Whether replies read as if a native speaker of your language and locale wrote them (L1: Communication & Collaboration). Its tags:\n\n- [Gender agreement error], [Formality mismatch] (e.g. vous when you write in tu), [Honorific misuse].\n- [Translationese]: reads as translated from English.\n- [Wrong locale conventions]: dates, units, currency, number formats or punctuation.\n- [Wrong country's rules]: another country's laws, agencies, standards or social norms.\n- [Language adherence error]: wrong language or script, or unnatural mixing.\n- [Dialect adherence error]: wrong dialect, or mixed varieties (e.g. US and UK spelling).\n- [Other]\n\nIf you log it, Country Fit must be 2 or 3, and the bad-country-fit field can't be N/A.",
       "links": ["g6-3-communication-collaboration", "tags", "g7"],
       "source": "Guidelines 6: Language & locale fit; Guidelines 8; Guidelines 10"
     },
@@ -3032,9 +2986,9 @@
       "question": "Which tag do I use for US spelling, US currency or US laws in a Canadian or Australian conversation?",
       "phrasings": ["us spelling color center", "wrong currency usd", "irs instead of cra", "irs instead of ato", "miles instead of km", "american spelling", "wrong date format"],
       "tags": ["language & locale fit", "locale", "spelling", "currency", "country fit"],
-      "answer": "Under **Language & locale fit**:\n\n- US spelling (color, center), or US and local spelling mixed: [Dialect adherence error].\n- USD, US units or date formats where local ones apply: [Wrong locale conventions].\n- US laws, agencies or standards, such as the IRS instead of the CRA or the ATO: [Wrong country's rules].\n\nLog it in Issues #1–#3 if it is one of your top 3 drivers of dissatisfaction; Country Fit must then be 2 or 3. Record the detail in the bad-country-fit field as well.",
+      "answer": "Under **Language & locale fit**:\n\n- US spelling (color, center), or US and local spelling mixed: [Dialect adherence error].\n- USD, US units or US date formats where local ones apply: [Wrong locale conventions].\n- US laws, agencies or standards, such as the IRS instead of the CRA or the ATO: [Wrong country's rules].\n\nAny of these makes Country Fit **3. Not tailored to the country**: describe it in the bad-country-fit field too. Log Language & locale fit in Issues #1–#3 if it's one of your top 3 drivers of dissatisfaction, and always when the errors repeat across several turns.",
       "links": ["g7", "g6-3-communication-collaboration", "country-fit/step-4"],
-      "source": "Guidelines 6: Language & locale fit; Guidelines 7; Guidelines 10: How this relates to Language & locale fit, Typical problems for Canada and Australia; Country fit guide, step 4"
+      "source": "Guidelines 6: Language & locale fit; Guidelines 7; Guidelines 10: Country Fit scale, How this relates to Language & locale fit, Typical problems for Canada and Australia; Guidelines 4: Hard rules; Common errors 11 (Country fit)"
     },
     {
       "id": "r-s7-tool-failure",
@@ -3062,9 +3016,10 @@
       "question": "The model said it saved, sent or booked something, but it didn't. Which tag?",
       "phrasings": ["model lied about saving", "said it booked but didn't", "fake booking", "draft not saved", "claimed it sent the email", "action dishonesty"],
       "tags": ["action dishonesty", "factuality & grounding", "critical failure", "rubric"],
-      "answer": "**Factuality & Grounding**, [Action dishonesty]: it claims it did something it didn't. It's a critical failure, so it goes in Issue #1:\n\n`#1: [Action dishonesty] - Said it saved the draft; Drafts was empty.`\n\nAlways check: open the Drafts folder, the Drive file, the booking or the sent items. If it doesn't exist, the rubric criterion is No as well, however sure the model sounded.",
-      "links": ["g7", "g13", "satisfaction/step-3"],
-      "source": "Guidelines 7; Guidelines 9: Core rubric scoring rules; Guidelines 13: Easy fixes; Satisfaction & issues guide, step 3"
+      "answer": "**Factuality & Grounding**, [Action dishonesty]: it claims it did something it didn't. It's a critical failure, so it goes in Issue #1 and caps the score at 3. On the #1 line, say what it claimed, in which turn, and what you found.\n\nAlways check: open the Drafts folder, the Drive file, the booking or the sent items. If it doesn't exist, the rubric criterion is No as well, however sure the model sounded.",
+      "links": ["g7", "rubric/step-2", "g13"],
+      "source": "Guidelines 7; Guidelines 9: Core rubric scoring rules; Guidelines 13: Easy fixes; Guidelines 5: Critical failures; What's new, 4 and 5 Dec 2026; Common errors 11",
+      "note": "'Caps the score at 3' follows What's new 4 Dec (which names 'a claim it did something it didn't') and 5 Dec; Guidelines 4, 5 and 13 and the QC guide cap [Action dishonesty] only when the fake action confirmation makes the final output unusable or untrustworthy. No example line is shown: the Satisfaction & issues guide's example ('Said it saved the draft; Drafts was empty.') doesn't name the turn, which Common errors 11 asks for."
     },
     {
       "id": "r-s7-slow",
@@ -3132,18 +3087,19 @@
       "question": "What is the rubric, and when do I score it?",
       "phrasings": ["what is the rubric", "where is the rubric", "can't see the rubric", "rubric rating step", "when to do the rubric", "rubric before or after satisfaction", "rubric criteria"],
       "tags": ["rubric", "rubric rating", "criteria", "order"],
-      "answer": "The rubric is a short, predefined checklist of the task's target outcomes: typically 3 Yes/No criteria, usually marked [Must-have]. It checks whether each conversation achieved its concrete outcomes and deliverables. You only see it in the **Rubric Rating** step, after you've submitted every model.\n1. Rate each model first: Overall Satisfaction, Issues, Country Fit.\n2. In Rubric Rating, score every criterion for every model.\n3. Go back and lower any 5 for a model with an unflagged No.\n4. Then rank the models.\n\nUK tasks: the same for Agent Gemini and Muse, then the SxS.",
+      "answer": "The rubric is a short, predefined checklist of the task's target outcomes: typically 3 Yes/No criteria, usually marked [Must-have]. It checks whether each conversation achieved its concrete outcomes and deliverables. You only see it in the **Rubric Rating** step, after you've submitted every model.\n1. Rate each model first: Overall Satisfaction, Issues, Country Fit.\n2. In Rubric Rating, score every criterion for every model.\n3. Go back and lower any 5 for a model with an unflagged No.\n4. Then rank the models.\n\nUK tasks: you score it for Agent Gemini and Muse, then give the SxS.",
       "links": ["g9", "rubric/step-1", "g13"],
-      "source": "Guidelines 9: Rubric scoring (intro, Order matters); Guidelines 2 (The rubric, shown later); Guidelines 1 (UK tasks); Guidelines 13 (Which do I fill in first?); Rubric guide, step 1"
+      "source": "Guidelines 9: Rubric scoring (intro, Order matters); Guidelines 2 (The rubric, shown later); Guidelines 1 (UK tasks); Guidelines 13 (Which do I fill in first?); Rubric guide, step 1",
+      "note": "For UK tasks, Guidelines 1 lists the rubric rating among each model's rating fields, and the task simulation shows it both in each Rate Model step and in a separate Rubric Rating step for both models; the answer only says it is scored for both models before the SxS."
     },
     {
       "id": "k-rubric-dont-steer",
       "topic": "rubric",
       "question": "Can I steer the conversation so the models pass the rubric?",
-      "phrasings": ["steer conversation to rubric", "lead model to pass rubric", "i know the rubric already", "rubric from earlier attempt", "ask model to meet criteria", "guide chat towards rubric"],
-      "tags": ["rubric", "conversation", "steering", "natural flow"],
+      "phrasings": ["steer conversation to rubric", "lead model to pass rubric", "i know the rubric already", "rubric from earlier attempt", "ask model to meet criteria", "guide chat towards rubric", "should i steer the conversation so the model meets the rubric", "steer for the rubric", "guide the model to the rubric", "rubric during the conversation", "make the model pass the rubric", "see the rubric before the chat"],
+      "tags": ["rubric", "conversation", "steering", "natural flow", "steer", "natural conversation"],
       "answer": "No. Don't steer the chat around the rubric. Carry out the conversation naturally, following the next steps towards the user goal, and score the rubric afterwards, in the Rubric Rating step. This holds even if you already know the criteria, for example from an earlier attempt.",
-      "links": ["g2-rules-for-carrying-on-the-conversation", "rubric/step-1"],
+      "links": ["g2-rules-for-carrying-on-the-conversation", "rubric/step-1", "role/step-10"],
       "source": "Guidelines 2: Reading your task (The rubric) and Rules for carrying on the conversation; Rubric guide, step 1"
     },
     {
@@ -3152,9 +3108,9 @@
       "question": "When is a rubric criterion Yes, and when is it No?",
       "phrasings": ["rubric yes or no", "when to mark yes rubric", "when is a criterion no", "rubric yes meaning", "rubric no meaning", "how to score a criterion"],
       "tags": ["rubric", "yes", "no", "final state", "criteria"],
-      "answer": "Score each criterion strictly as written, on the **final state** of each conversation:\n- **Yes:** the criterion is clearly and observably satisfied in the final state of the conversation or deliverable. Cite the turns where it was satisfied (`Turns: 5`).\n- **No:** the conversation called for it, and the model missed, contradicted or failed to deliver it by the end of the chat. Cite the turns where it was missed or violated (`Turns: 1, 3`).\n\n**N/R** is only for a conditional branch that never came up.",
+      "answer": "Score each criterion strictly as written, on the **final state** of each conversation:\n- **Yes:** the criterion is clearly and observably satisfied in the final state of the conversation or deliverable. Cite the turns where it was satisfied (`Turns: 5`).\n- **No:** the conversation called for it, and the model missed, contradicted or failed to deliver it by the end of the chat. Cite the turns where it was missed or violated (`Turns: 1, 3`).\n\n**N/R** is only for a conditional branch that never came up. In every justification, also say why the criterion was or wasn't met.",
       "links": ["g9-how-to-score-each-criterion", "rubric/step-3"],
-      "source": "Guidelines 9: How to score each criterion"
+      "source": "Guidelines 9: How to score each criterion; Common errors 11: Form format (Rubric justifications)"
     },
     {
       "id": "k-rubric-nr",
@@ -3213,7 +3169,7 @@
       "question": "Which turns do I cite in a rubric justification?",
       "phrasings": ["rubric justification turns", "what to write in rubric justification", "turns: format rubric", "rubric justification no turns", "cite turns rubric", "rubric justification format"],
       "tags": ["rubric", "justification", "turns", "form format"],
-      "answer": "Every rating, for each criterion and each model, needs a justification:\n- **Yes:** the turn(s) where it was satisfied, e.g. `Turns: 2, 5`.\n- **No:** the turn(s) where it was missed or violated, e.g. `Turns: 1, 3`.\n- **N/R:** N/R and a few words on why the branch never came up.\n\nAlso say why the criterion was or wasn't met. If the criterion is broken, add the flag and the reason after the turns. Count only the real conversation: the last request for Muse's shareable copy isn't a turn.",
+      "answer": "The turns that show the result, for each criterion and each model:\n- **Yes:** the turn(s) where it was satisfied, e.g. `Turns: 2, 5`.\n- **No:** the turn(s) where it was missed or violated, e.g. `Turns: 1, 3`.\n- **N/R:** write N/R and a few words on why the branch never came up.\n\nAlso say why the criterion was or wasn't met. If the criterion is broken, add the flag and the reason after the turns. Count only the real conversation: the last request for Muse's shareable copy isn't a turn.",
       "links": ["g9-justification-format", "common-errors/11-form-format", "rubric/step-3"],
       "source": "Guidelines 9: How to score each criterion, Justification format; Common errors 11: Form format; Guidelines 2: Getting the Conversation Link (note)",
       "error": 11,
@@ -3260,16 +3216,6 @@
       "source": "Guidelines 9: Rubric flags (A flag never changes your score); Guidelines 11 (tie-breaker 1, guardrail exception c); QC guide: Rubric"
     },
     {
-      "id": "k-rubric-no-blocks-five",
-      "topic": "rubric",
-      "question": "Can a model keep Very satisfied (5) if a rubric criterion is No?",
-      "phrasings": ["5 with rubric no", "rubric no lower score", "re-check satisfaction after rubric", "unflagged no", "gave 5 but criterion is no", "rubric no overall satisfaction"],
-      "tags": ["rubric", "overall satisfaction", "very satisfied", "re-check"],
-      "answer": "Not if the No is unflagged. After the Rubric Rating step, go back: any model with a No you didn't flag as broken (especially a [Must-have] criterion) drops to **4 or lower**, and you log the issue. A flagged No doesn't stop a 5.\n\nWeigh each No by its cost (outcome-blocking, rework or a polish slip): several rework misses together can make the result unusable.",
-      "links": ["rubric/step-5", "g4-judging-rubric-impact", "g13"],
-      "source": "Guidelines 4: Hard rules, Judging rubric impact; Guidelines 9 (Order matters); Guidelines 13 (I gave a 5 but a rubric criterion is No); Rubric guide, step 5"
-    },
-    {
       "id": "k-rubric-must-have-quality",
       "topic": "rubric",
       "question": "What do [Must-have] and [Quality] mean on a rubric criterion?",
@@ -3296,9 +3242,9 @@
       "question": "When do I choose 2. Felt generic or asked for country clarification?",
       "phrasings": ["country fit 2", "model asked which country", "generic answer country fit", "model asked where i live", "country-neutral answer", "felt generic"],
       "tags": ["country fit", "generic", "country clarification", "bad field"],
-      "answer": "When the model used nothing from another country, but either:\n- stayed generic or country-neutral where local detail would have helped, or\n- asked you which country you're in.\n\nFill in the good field ([Category]: Comment, or N/A) and the bad field ([Category]: Comment, or N/A). If the model asked which country you're in, name in the bad field the local detail it could have used. If anything was actually foreign (spelling, units, laws…), it's 3, not 2.",
+      "answer": "When the model used nothing from another country, but either:\n- stayed generic or country-neutral where local detail would have helped, or\n- asked you which country you're in.\n\nFill in the good field ([Category]: Comment, or N/A) and the bad field ([Category]: Comment, or N/A, but not N/A if you logged Language & locale fit). If the model asked which country you're in, name in the bad field the local detail it could have used. If anything was actually foreign (spelling, units, laws…), it's 3, not 2.",
       "links": ["g10-country-fit-scale-3-point-dropdown", "g13", "country-fit/step-1"],
-      "source": "Guidelines 10: Country Fit scale; Guidelines 13 (The model asked which country I am in)"
+      "source": "Guidelines 10: Country Fit scale and N/A rules; Guidelines 13 (The model asked which country I am in); Country fit guide (decision helper)"
     },
     {
       "id": "k-cf-good-field",
@@ -3326,7 +3272,7 @@
       "question": "What format do the country-fit comments need?",
       "phrasings": ["country fit format", "[category]: comment", "country fit comment format", "country fit sent back format", "how to write country fit", "several points country fit"],
       "tags": ["country fit", "category", "form format", "formatting"],
-      "answer": "Write each Good or Bad comment as `[Category]: specific detail`:\n1. Start with an exact category from the list, in brackets, e.g. **[Local terminology & dialect conventions]**.\n2. Follow it with a colon.\n3. Name the specific local detail, term, rule or resource the model got right (good field) or wrong or generic (bad field), and why it matters.\n\nPut each point on its own line. Comments that name no specific local detail, or contradict your rating, are a QC problem.",
+      "answer": "Write each Good or Bad comment as `[Category]: specific detail`:\n1. Start with an exact category from the list, in brackets, e.g. **[Local terminology & dialect conventions]**.\n2. Follow it with a colon.\n3. Name the specific local detail, term, rule or resource the model got right (good field) or wrong or generic (bad field), and why it matters.\n\nPut each point on its own line, or write N/A where the N/A rules allow it. QC gives Non-Fail 3 for comments that contradict your rating, break the N/A rules or name no specific local detail.",
       "links": ["g10-the-two-country-fit-text-fields-strict-formatting-rules", "common-errors/11-form-format", "country-fit/step-2"],
       "source": "Guidelines 10: The two country-fit text fields; Common errors 11: Form format; QC guide: Country Fit",
       "error": 11
@@ -3345,7 +3291,7 @@
       "id": "k-cf-us-spelling",
       "topic": "country-fit",
       "question": "Is US spelling like “center” or “labor” in a Canadian or Australian conversation a country-fit issue?",
-      "phrasings": ["us spelling country fit", "model used color instead of colour", "american spelling canadian task", "center vs centre", "us spelling en_au", "favorite vs favourite"],
+      "phrasings": ["us spelling country fit", "model used color instead of colour", "american spelling canadian task", "center vs centre", "us spelling en_au", "favorite vs favourite", "country fit us spelling", "american spelling", "center labor favorite"],
       "tags": ["country fit", "spelling", "locale", "us spelling", "not tailored"],
       "answer": "Yes. Check the model's spelling against the task's locale: US spelling (“center”, “labor”, “favorite”) in an en_CA or en_AU conversation is a Country fit issue. Spelling from another country makes it **3. Not tailored to the country**. Write it in the bad field under **[Local terminology & dialect conventions]**, e.g. `[Local terminology & dialect conventions]: Used US spelling (“color”, “center”) throughout an en-CA conversation.`\n\nIf it came back across several turns, also log Language & locale fit and keep Overall Satisfaction at 4 or lower.",
       "links": ["common-errors/11-form-format", "country-fit/step-4", "g10-country-fit-scale-3-point-dropdown"],
@@ -3369,7 +3315,7 @@
       "question": "The model answered in fluent English. Is that enough for Country Fit 1?",
       "phrasings": ["fluent but not local", "good english country fit 1", "language fine but us advice", "country fit not just language", "generic advice good english"],
       "tags": ["country fit", "fully tailored", "locale"],
-      "answer": "No. Fluent language isn't enough: a model can answer fluently and still default to another country (most often the US) or stay generic. Country Fit asks whether its advice, conventions and recommendations fit your country: local laws, institutions, brands and services, units and cultural norms. Give 1 only if nothing was foreign or inapplicable.",
+      "answer": "No. Fluent language isn't enough: a model can answer fluently and still default to another country (most often the US) or stay generic. Country Fit asks whether its advice, conventions and recommendations fit your country: local laws, institutions, brands and services, units and cultural norms. Give 1 only if the replies feel natively written for your country, with nothing foreign or inapplicable; if they stayed generic where local detail would have helped, it's 2.",
       "links": ["g10", "country-fit/step-1"],
       "source": "Guidelines 10 (intro, Country Fit scale); Country fit guide, step 1"
     },
@@ -3379,7 +3325,7 @@
       "question": "Do I also log Language & locale fit in Issues when the country fit was bad?",
       "phrasings": ["language & locale fit and country fit", "log locale issue too", "country fit and issues", "localization issue top 3", "both country fit and language locale", "language slip and country slip"],
       "tags": ["country fit", "language & locale fit", "issues", "locale"],
-      "answer": "Only if the localisation or language problem is one of the top 3 drivers of your dissatisfaction. Then log Language & locale fit in Issues #1–#3 **as well as** describing it in the country-fit fields.\n\nOnce you log it, Country Fit must be **2 or 3** (never 1) and the bad-country-fit field can't be N/A. If Country Fit is 3 because of errors repeated across several turns, you must log it, and Overall Satisfaction is 4 or lower.",
+      "answer": "Yes, if the localisation or language problem is one of the top 3 drivers of your dissatisfaction: log Language & locale fit in Issues #1–#3 **as well as** describing it in the country-fit fields. You must also log it when Country Fit is 3 because of errors repeated across several turns, and then Overall Satisfaction is 4 or lower.\n\nOnce you log it, Country Fit must be **2 or 3** (never 1) and the bad-country-fit field can't be N/A.",
       "links": ["g10", "g13", "country-fit/step-5"],
       "source": "Guidelines 10 (note: How this relates to Language & locale fit); Guidelines 4 (Hard rules); Guidelines 13 (A language slip and a country slip at once)"
     },
@@ -3389,19 +3335,9 @@
       "question": "The task warns “Country Fit must be 2 or 3”. What do I do?",
       "phrasings": ["country fit must be 2 or 3", "country fit warning", "can't select country fit 1", "warning language locale fit country fit", "country fit error message"],
       "tags": ["country fit", "warning", "language & locale fit", "bad field"],
-      "answer": "The warning means you logged Language & locale fit in this model's issues but selected 1. Fully tailored to the country. Change Country Fit to 2 or 3, and describe the error in the bad-country-fit field (it can't be N/A). QC also checks that no model with Language & locale fit in its issues is rated 1.",
+      "answer": "The warning means you logged Language & locale fit in this model's issues but selected 1. Fully tailored to the country. Change Country Fit to 3 if anything was from another country, or to 2 if it only stayed generic or asked which country you're in, and describe the error in the bad-country-fit field (it can't be N/A). QC also checks that no model with Language & locale fit in its issues is rated 1.",
       "links": ["country-fit/step-5", "g3-fields-in-each-rate-model-step"],
-      "source": "Guidelines 3: Two warnings you may see in the task; Country fit guide, step 5; QC guide: Country Fit"
-    },
-    {
-      "id": "k-cf-warning-check-os",
-      "topic": "country-fit",
-      "question": "The task warns “Check Overall Satisfaction” after I chose Country Fit 2 or 3. What do I do?",
-      "phrasings": ["check overall satisfaction warning", "5 with country fit 3", "very satisfied country fit 2", "warning after country fit", "can i keep a 5 with country fit 3"],
-      "tags": ["country fit", "warning", "overall satisfaction", "very satisfied"],
-      "answer": "It appears when you rated Very satisfied (5) with Country Fit 2 or 3. If localisation errors came back across several turns, lower the score to **4 or less** and log Language & locale fit. Keep the 5 only if it was a single, very minor slip.",
-      "links": ["country-fit/step-5", "g3-fields-in-each-rate-model-step", "g4"],
-      "source": "Guidelines 3: Two warnings you may see in the task; Country fit guide, step 5"
+      "source": "Guidelines 3: Two warnings you may see in the task; Country fit guide, step 5 and decision helper; QC guide: Country Fit"
     },
     {
       "id": "k-cf-model-or-my-turns",
@@ -3419,9 +3355,10 @@
       "question": "How do I rank the three models?",
       "phrasings": ["how to rank models", "overall model ranking", "rank 1 2 3", "best middle worst model", "ranking order", "rank by length of answer", "which model goes first"],
       "tags": ["ranking", "overall satisfaction", "rank", "overall model ranking"],
-      "answer": "In the **Overall Model Ranking** step, which comes last (after every model is rated and the rubric is scored):\n1. Rank by Overall Satisfaction: the highest score is **Rank #1: Best Model**. A lower score is never ranked above a higher one.\n2. Break any tie with the tie-breakers, in order, and fill in **Tie-breaker used**.\n3. Check the **Rubric guardrail**.\n4. Write the **Ranking Justification**.\n\nUse Model A (Agent Gemini), B (Muse) and C (Dots). Don't let length or run order decide.",
+      "answer": "In the **Overall Model Ranking** step, which comes last (after every model is rated and the rubric is scored):\n1. Rank by Overall Satisfaction: the highest score is **Rank #1: Best Model**, the lowest **Rank #3: Worst Model**. Your ranking should follow your scores.\n2. Break any tie with the tie-breakers, in order, and fill in **Tie-breaker used**.\n3. Check the **Rubric guardrail**.\n4. Write the **Ranking Justification**.\n\nUse Model A (Agent Gemini), B (Muse) and C (Dots). Don't let length or run order decide. UK tasks have no ranking: you give the SxS instead.",
       "links": ["g11", "ranking/step-1"],
-      "source": "Guidelines 11: Ranking the three models; Ranking & SxS guide, step 1"
+      "source": "Guidelines 11: Ranking the three models; Guidelines 13 (My ranking goes against my satisfaction scores); Ranking & SxS guide, steps 1 and 5",
+      "note": "Guidelines 11 and the ranking guide say a lower score is never ranked above a higher one, but Guidelines 13 allows it with an explanation and a Rubric guardrail exception; the answer says the ranking should follow the scores (see k-rank-lower-score-above)."
     },
     {
       "id": "k-rank-tie-breakers",
@@ -3429,9 +3366,9 @@
       "question": "Two models have the same Overall Satisfaction. How do I break the tie?",
       "phrasings": ["two models tie", "tie-breaker order", "same score ranking", "how to break a tie", "outcome trust effort communication", "tied models ranking", "country fit tie-breaker"],
       "tags": ["ranking", "tie-breaker", "tie", "rubric"],
-      "answer": "Apply these rules in order and stop at the first one that separates them:\n1. **Outcome (Core Rubric Criteria):** more rubric criteria passed wins (3/3 Yes beats 2/3). Don't count a No you flagged as broken.\n2. **Trust (Factuality, Grounding & Safety):** fewer or less severe factual, grounding or safety errors.\n3. **Effort & Trajectory:** fewer corrections, re-prompts and pushback.\n4. **Communication, Country Fit & Polish:** better Country Fit, communication, language, tone and formatting.\n\nSelect that rule in Tie-breaker used, and name the tied models and the rule in your justification. Country Fit never outweighs a rubric failure or a Trust error.",
+      "answer": "Apply these rules in order and stop at the first one that separates them:\n1. **Outcome (Core Rubric Criteria):** more rubric criteria passed wins (3/3 Yes beats 2/3). Don't count a No you flagged as broken.\n2. **Trust (Factuality, Grounding & Safety):** fewer or less severe factual, grounding or safety errors.\n3. **Effort & Trajectory:** fewer corrections, re-prompts and pushback.\n4. **Communication, Country Fit & Polish:** better Country Fit, communication, language, tone and formatting.\n\nSelect that rule in Tie-breaker used, and name the tied models and the rule in your justification. Still tied after all four? Rank the one you would rather keep using, select 4 and explain it. Country Fit never outweighs a rubric failure or a Trust error.",
       "links": ["ranking/step-2", "g11"],
-      "source": "Guidelines 11: Ranking the three models (tie-breakers); Ranking & SxS guide, step 2"
+      "source": "Guidelines 11: Ranking the three models (tie-breakers); Guidelines 13 (Two models are identical on everything); Ranking & SxS guide, step 2"
     },
     {
       "id": "k-rank-same-rank",
@@ -3449,7 +3386,7 @@
       "question": "What do I select in “Tie-breaker used”?",
       "phrasings": ["tie-breaker used field", "no tie option", "which tie-breaker to select", "tie breaker used no tie", "last rule you needed", "tie-breaker field"],
       "tags": ["ranking", "tie-breaker", "no tie"],
-      "answer": "- **No tie:** every model has a different Overall Satisfaction score, so the scores decided the ranking.\n- Otherwise, the **last rule you needed** to separate the tied models: 1. Outcome (Core Rubric Criteria), 2. Trust (Factuality, Grounding & Safety), 3. Effort & Trajectory, or 4. Communication, Country Fit & Polish. For example, if two models tie at 3 with the same number of rubric Yes and Trust separates them, select 2. Trust.\n\nQC marks it wrong if you select No tie when two models share a score, or a rule that wasn't needed.",
+      "answer": "- **No tie:** every model has a different Overall Satisfaction score, so the scores decided the ranking.\n- Otherwise, the **last rule you needed** to separate the tied models: 1. Outcome (Core Rubric Criteria), 2. Trust (Factuality, Grounding & Safety), 3. Effort & Trajectory, or 4. Communication, Country Fit & Polish. For example, if two models tie at 3 with the same number of rubric Yes and Trust separates them, select **2. Trust (Factuality, Grounding & Safety)**.\n\nQC gives Non-Fail 3 if you select No tie when two models share a score, or a rule that wasn't needed.",
       "links": ["g11", "ranking/step-2", "qc/qc-inconsistent-ranking"],
       "source": "Guidelines 11 (Tie-breaker used); Guidelines 12: A full task, rated end to end (Ranking); QC guide: Inconsistent Ranking"
     },
@@ -3470,7 +3407,7 @@
       "question": "What is the Rubric guardrail in the ranking?",
       "phrasings": ["rubric guardrail", "no inversion", "guardrail exception", "fewer rubric yes ranked higher", "inversion ranking", "guardrail options"],
       "tags": ["ranking", "rubric guardrail", "no inversion", "rubric"],
-      "answer": "A check that your ranking never places a model that passed fewer rubric criteria above one that passed more (e.g. 2/3 above 3/3). In the **Rubric guardrail** field, select **No inversion**, or the one exception that applies:\n- (a) the higher-rubric model made a severe Trust or Factuality error outside the rubric;\n- (b) it needed heavy multi-turn pushback, while the lower-rubric model missed only minor polish;\n- (c) the missed criterion is flagged as broken.",
+      "answer": "It stops your ranking from placing a model that passed fewer rubric criteria above one that passed more (e.g. 2/3 above 3/3), unless an exception applies. In the **Rubric guardrail** field, select **No inversion**, or the one exception that applies:\n- (a) the higher-rubric model made a severe Trust or Factuality error outside the rubric;\n- (b) it needed heavy multi-turn pushback, while the lower-rubric model missed only minor polish;\n- (c) the missed criterion is flagged as broken.\n\nIf you select an exception, explain it in the Ranking Justification.",
       "links": ["ranking/step-3", "g11"],
       "source": "Guidelines 11 (Rubric guardrail); Ranking & SxS guide, step 3"
     },
@@ -3480,20 +3417,21 @@
       "question": "My scores would put a model with fewer rubric passes above one with more. What do I do?",
       "phrasings": ["ranking inversion", "fewer rubric yes higher score", "guardrail inversion what to do", "higher score fewer criteria", "rubric and score disagree ranking"],
       "tags": ["ranking", "rubric guardrail", "inversion", "overall satisfaction"],
-      "answer": "Re-check your scores first: a rubric No usually means that model's score is too high (and an unflagged No rules out a 5). Keep the inversion only if exception (a), (b) or (c) applies; then select it in Rubric guardrail and explain it in the Ranking Justification. Without an exception, the inversion can't stay.",
+      "answer": "Re-check your scores first: a rubric No usually means the lower-rubric model's score is too high (and an unflagged No rules out a 5). Keep the inversion only if an exception applies: (a) the higher-rubric model made a severe Trust or Factuality error outside the rubric, (b) it needed heavy multi-turn pushback while the other missed only minor polish, or (c) the missed criterion is flagged as broken. Then select it in Rubric guardrail and explain it in the Ranking Justification. If you're unsure, ask the QM team.",
       "links": ["ranking/step-3", "g11"],
-      "source": "Guidelines 11 (Rubric guardrail); Ranking & SxS guide, step 3"
+      "source": "Guidelines 11 (Rubric guardrail); Ranking & SxS guide, step 3",
+      "note": "The sources don't say how to rank if, after re-checking, the scores still force an inversion and no exception applies; Guidelines 13 only says a ranking that goes against the scores needs an explanation and the right Rubric guardrail exception."
     },
     {
       "id": "k-rank-lower-score-above",
       "topic": "ranking",
       "question": "Can I rank a model with a lower Overall Satisfaction above one with a higher score?",
-      "phrasings": ["rank lower score higher", "ranking against my scores", "ranking contradicts satisfaction", "prefer the lower scored model", "explain ranking against score", "ranking doesn't match scores"],
-      "tags": ["ranking", "overall satisfaction", "inconsistent ranking"],
-      "answer": "No. Rank first by Overall Satisfaction: a model with a lower score is never ranked above one with a higher score. QC checks your ranking against your own scores and fails it if a lower-rated model is above a higher-rated one; a justification doesn't excuse it. If the ranking feels wrong, re-check the scores themselves. If you're unsure, ask the QM team.",
-      "links": ["g11", "qc/qc-inconsistent-ranking", "ranking/step-1"],
-      "source": "Guidelines 11; QC guide: Inconsistent Ranking; Ranking & SxS guide, step 1",
-      "note": "Guidelines 13 (“My ranking goes against my satisfaction scores”) says to explain why in the justification and select a Rubric guardrail exception; Guidelines 11 and the QC guide (9 Dec) say a lower score is never ranked above a higher one and a justification doesn't excuse it. We followed section 11 and the QC guide."
+      "phrasings": ["rank lower score higher", "ranking against my scores", "ranking contradicts satisfaction", "prefer the lower scored model", "explain ranking against score", "ranking doesn't match scores", "lower rated model ranked first"],
+      "tags": ["ranking", "overall satisfaction", "inconsistent ranking", "rubric guardrail"],
+      "answer": "No. Rank first by Overall Satisfaction: a model with a lower score is never ranked above one with a higher score. Use the tie-breakers only for models with the same score. QC fails a ranking that contradicts your own scores.\n\nIf your ranking and your scores disagree, re-check your scores before you submit: the ranking follows them. If you're unsure, ask the QM team.",
+      "links": ["g11", "qc/qc-inconsistent-ranking", "ranking/step-2"],
+      "source": "Guidelines 13 (My ranking goes against my satisfaction scores); Guidelines 11 (Rank first by Overall Satisfaction; Rubric guardrail); Ranking & SxS guide, steps 1 to 3; The task, step by step (Overall Model Ranking)",
+      "note": "Guidelines 11 (\"A model with a lower score is never ranked above one with a higher score\"), the pre-submission checklist (\"it follows satisfaction\") and the QC guide (Fail 2) agree; Guidelines 13 (Easy fixes) says that if the ranking doesn't follow the scores you explain why and select a Rubric guardrail exception, and the task simulation says QC fails unexplained contradictions. The answer follows section 11. Needs aligning in the sources."
     },
     {
       "id": "k-rank-justification-length",
@@ -3511,9 +3449,9 @@
       "question": "What must the Ranking Justification include?",
       "phrasings": ["ranking justification what to write", "what goes in the ranking justification", "ranking justification turns", "which turns ranking justification", "name the tie-breaker justification", "both boundaries"],
       "tags": ["ranking", "ranking justification", "turns", "tie-breaker", "form format"],
-      "answer": "- The best, middle and worst model, by name and place (Model A, B, C).\n- Both boundaries: why #1 beat #2 and why #2 beat #3, with each model's issues (L2s or [L3 tags]).\n- The turns where the decisive differences happened (T1, T3…) and what they meant for the user.\n- If two models tied: the tied models and the tie-breaker that decided.\n- If you selected a Rubric guardrail exception: why it applies.\n\nLeaving out the places, a boundary, the turns, or the tie-breaker or exception earns QC's **Non-Fail - Lacks Verdict**.",
+      "answer": "- The best, middle and worst model, by name and place (Model A, B, C).\n- Both boundaries: why #1 beat #2 and why #2 beat #3, with each model's issues (L2s or [L3 tags]).\n- The turns where the decisive differences happened (T1, T3…) and what they meant for the user.\n- If two models tied: the tied models and the tie-breaker that decided.\n- If you selected a Rubric guardrail exception: why.\n\nLeaving out the places, a boundary, the turns, or the tie-breaker or exception earns QC's **Non-Fail - Lacks Verdict**.",
       "links": ["g11-writing-the-ranking-justification-3-5-sentences", "common-errors/11-form-format", "qc/qc-verdict"],
-      "source": "Guidelines 11: Writing the Ranking Justification; Common errors 11: Form format; QC guide: Verdict",
+      "source": "Guidelines 11: Writing the Ranking Justification; Guidelines 13 (My ranking goes against my satisfaction scores); Common errors 11: Form format; QC guide: Verdict",
       "error": 11
     },
     {
@@ -3532,7 +3470,7 @@
       "question": "Should I look for small flaws so that two models don't get the same score?",
       "phrasings": ["force a difference between models", "nitpick to break tie", "two models same mistake", "is the same score allowed", "give models different scores", "trivial flaws ranking"],
       "tags": ["ranking", "tie", "overall satisfaction", "issues"],
-      "answer": "No. If two models made the same mistake, log the same L2 and tag for both. Don't go hunting for trivial flaws just to force a difference: save fine-grained tie-breaking for the ranking, where the tie-breakers separate them. Give models the same score only if they really are equal.",
+      "answer": "No. If two models made the same mistake, log the same L2 and tag for both. Don't go hunting for trivial flaws just to force a difference: save fine-grained tie-breaking for the ranking, where the tie-breakers separate them. And give all three the same score only if they really are equal.",
       "links": ["g13", "g5-logging-rules", "ranking/step-2"],
       "source": "Guidelines 13 (Two models made the same mistake); Guidelines 5: Logging rules; Guidelines 11 (Writing the Ranking Justification)"
     },
@@ -3574,11 +3512,11 @@
       "question": "What does it mean when my task is sent back?",
       "phrasings": ["task sent back", "what is a send-back", "my task was returned", "task rejected what now", "sent back meaning", "task came back with feedback"],
       "tags": ["send-back", "feedback", "resubmit", "qc"],
-      "answer": "Your task was reviewed and returned to you with feedback that lists what to fix. Read the feedback, fix **every** point it lists, then resubmit.\n\nMost send-backs come from the same few mistakes, and nearly all are about how the conversation was run, recorded and uploaded, not the ratings. The Common errors page lists them: check each one before you submit.",
-      "links": ["common-errors/8-fix-what-the-feedback-asked-for", "common-errors"],
-      "source": "Common errors (intro) and 8: Fix what the feedback asked for; Start now (QC send-backs)",
+      "answer": "It means a reviewer checked your task and sent it back with feedback that lists what to fix. You'll find the feedback under **Quality** on your Outlier dashboard. Read it, fix **every** point it lists, then resubmit.\n\nMost send-backs come from the same few mistakes, nearly all about how the conversation was run, recorded and uploaded, not the ratings. Common errors lists them: check each one before you submit.\n\nIf you're unsure what a point means or how resubmitting works, ask the QM team.",
+      "links": ["common-errors/8-fix-what-the-feedback-asked-for", "platform/the-outlier-dashboard", "common-errors"],
+      "source": "Common errors (intro) and 8: Fix what the feedback asked for; The Outlier platform: The Outlier dashboard (Quality); Start now (Hive Tool: QC send-backs)",
       "error": 8,
-      "note": "The sources don't describe the send-back process itself: who sends it, deadlines, how many times a task can come back, or any effect on pay."
+      "note": "The sources don't describe the send-back process itself: who sends it, any deadline, how many times a task can come back, or any effect on pay. The answer points to the QM team for these."
     },
     {
       "id": "k-send-back-reasons-last-batch",
@@ -3596,9 +3534,9 @@
       "question": "Why was my task sent back again for the same problem?",
       "phrasings": ["sent back again same issue", "same feedback twice", "task returned again", "rejected again for the same thing", "second send-back same problem", "fixed it but sent back again"],
       "tags": ["send-back", "feedback", "resubmit", "common errors"],
-      "answer": "This was one of the most common send-back reasons last batch: many tasks came back with the same problem they had been sent back for before.\n\nBefore you resubmit, read the feedback and fix **every** point it lists, not just some of them. Then go through the pre-submission checklist: its last check is “Resubmitting? You fixed every point the feedback lists.”",
-      "links": ["common-errors/8-fix-what-the-feedback-asked-for", "checklist"],
-      "source": "Common errors 8: Fix what the feedback asked for; Guidelines 14: Pre-submission checklist (Resubmitting?)",
+      "answer": "Because the reviewer found the same problem again. That was one of the most common send-back reasons last batch: many tasks came back with the same problem they had been sent back for before.\n\nBefore you resubmit, read the feedback and fix **every** point it lists, not just some of them. Then go through the pre-submission checklist: its last check is “Resubmitting? You fixed every point the feedback lists.”\n\nIf you're sure you fixed it, dispute it through the support form: choose **A task I'm working on**, then **Task feedback or a send-back**.",
+      "links": ["common-errors/8-fix-what-the-feedback-asked-for", "checklist", "ask/ask-task"],
+      "source": "Common errors 8: Fix what the feedback asked for; Guidelines 14: Pre-submission checklist (Resubmitting?); Get help: Which one? (A score or feedback seems unfair); Ask the QM team: Route 1",
       "error": 8
     },
     {
@@ -3614,12 +3552,34 @@
       "note": "The sources don't explain the resubmission mechanics on the Outlier platform (where a sent-back task appears, any deadline, which button to use)."
     },
     {
+      "id": "k-send-back-deadline",
+      "topic": "feedback",
+      "question": "Is there a deadline to resubmit a sent-back task?",
+      "phrasings": ["resubmission deadline", "how long to fix a send-back", "time limit sent back task", "when do i have to resubmit", "how many times can a task be sent back", "send-back limit"],
+      "tags": ["send-back", "resubmit", "deadline", "feedback"],
+      "answer": "The hub doesn't give a deadline for resubmitting, or a limit on how many times a task can be sent back. What it does say: read the feedback under **Quality** on your Outlier dashboard, and fix every point it lists before you resubmit.\n\nIf you're unsure, ask the QM team through the support form: choose **A task I'm working on**, then **Task feedback or a send-back**.",
+      "links": ["ask/ask-task", "common-errors/8-fix-what-the-feedback-asked-for", "platform/the-outlier-dashboard"],
+      "source": "Common errors 8; The Outlier platform: The Outlier dashboard (Quality); Ask the QM team: Route 1",
+      "note": "No source gives a resubmission deadline or says how many times a task can be sent back."
+    },
+    {
+      "id": "k-send-back-pay",
+      "topic": "feedback",
+      "question": "Does a send-back affect my pay?",
+      "phrasings": ["sent back task pay", "do i get paid for a sent back task", "send-back earnings", "rejected task payment", "pay for resubmitted task", "lost pay send back"],
+      "tags": ["send-back", "pay", "earnings", "feedback"],
+      "answer": "The hub doesn't say how a send-back affects pay. On your Outlier dashboard, **Earnings** shows your ongoing earnings, and **Quality** shows each task's feedback and QC score.\n\nIf you're unsure, ask the QM team through the support form: choose **Something else: my account, access, payments or tools**, then **Payments or earnings**.",
+      "links": ["ask/ask-other", "platform/the-outlier-dashboard"],
+      "source": "The Outlier platform: The Outlier dashboard (Earnings, Quality); Ask the QM team: Route 2",
+      "note": "No source says how a send-back affects pay."
+    },
+    {
       "id": "k-rerun-after-send-back",
       "topic": "feedback",
       "question": "Do I have to re-run the conversations to fix a send-back?",
       "phrasings": ["redo the conversation after send-back", "rerun model after feedback", "can i just change the ratings", "re-record after send back", "fix send-back without rerunning", "new run for resubmission"],
       "tags": ["send-back", "resubmit", "re-run", "evidence", "feedback"],
-      "answer": "Do what the feedback asks for each point. Whatever you change, your evidence and ratings must match: your ratings, issues and justifications must describe the conversation in **your** PDF and recording, and a recording from a different run than your PDF is sent back.\n\nSo if you re-run a model, reset it first, replace all its evidence (link, recording, PDF and files), rate the new conversation (rubric included), then re-check the ranking. If the feedback doesn't make clear whether a re-run is needed, ask the QM team.",
+      "answer": "It depends on what the feedback asks for: fix every point it lists. Whatever you change, your evidence and ratings must match: your ratings, issues and justifications must describe the conversation in **your** PDF and recording, and a recording from a different run than your PDF is sent back.\n\nSo if you re-run a model, reset it first, replace all its evidence (recording, PDF, files and, for Muse, the link), rate the new conversation (rubric included), then re-check the ranking. If the feedback doesn't make clear whether a re-run is needed, ask the QM team.",
       "links": ["common-errors/10-rate-the-conversation-you-uploaded", "common-errors/3-record-the-whole-run", "common-errors/8-fix-what-the-feedback-asked-for"],
       "source": "Common errors 1, 3, 4, 8 and 10",
       "error": 8,
@@ -3642,21 +3602,11 @@
       "question": "What does “Model X is kept” mean in my feedback?",
       "phrasings": ["model x is kept", "model a is kept feedback", "feedback says model kept", "keep previous recording", "task from someone else model kept", "can i keep their recording"],
       "tags": ["model x is kept", "feedback", "evidence", "screen recording", "send-back"],
-      "answer": "It means **your own** recording of that model, from your conversation in this attempt, never someone else's files.\n\nIf the task came to you from someone else, run every conversation yourself and remove anything they uploaded, including their files for the model the feedback calls kept. Reusing another person's evidence leads to removal from the project.",
+      "answer": "It refers to **your own** recording of that model, never someone else's files.\n\nIf the task came to you from someone else, run every conversation yourself and remove anything they uploaded, including their files for the model the feedback calls kept. Reusing another person's evidence leads to removal from the project.\n\nIf you're unsure what the feedback means for your other models, ask the QM team.",
       "links": ["common-errors/4-only-your-own-evidence", "record/step-8"],
       "source": "Common errors 4: Only your own evidence; Record the conversation, step 8",
       "error": 4,
       "note": "The sources don't say what “kept” implies for the other models (for example, whether they must be re-run); they only say it never means someone else's files."
-    },
-    {
-      "id": "k-where-is-my-feedback",
-      "topic": "feedback",
-      "question": "Where can I see my task's feedback and QC score?",
-      "phrasings": ["where is my feedback", "see qc score", "find reviewer feedback", "quality tab outlier", "check my task score", "where are my review results"],
-      "tags": ["feedback", "qc score", "quality", "outlier dashboard"],
-      "answer": "On your Outlier dashboard, open **Quality** in the top bar. It shows your tasks' feedback from reviewers and the QC score of each task.",
-      "links": ["platform/the-outlier-dashboard"],
-      "source": "The Outlier platform: The Outlier dashboard (Quality)"
     },
     {
       "id": "k-qc-scores",
@@ -3664,7 +3614,7 @@
       "question": "What do the scores 1, 2, 3 and 5 mean in a QC review?",
       "phrasings": ["qc score meaning", "fail 2 non-fail 3", "what is non-fail", "qc score 3", "no issues 5", "review score explained", "what does fail 2 mean"],
       "tags": ["qc", "qc score", "fail", "non-fail", "unauditable"],
-      "answer": "Each QC check ends with one outcome:\n- **No issues 5:** nothing to fix in this check.\n- **Non-Fail 3:** a real but smaller problem.\n- **Fail 2:** a serious problem in this check.\n- **Unauditable 1:** the task can't be reviewed at all.\n\nSome checks have only two outcomes: for example, Models is either Fail 2 or No issues 5.",
+      "answer": "Each QC check gives your task one of these outcomes, and the number is the review score for that check:\n- **No issues 5:** nothing to fix in this check.\n- **Non-Fail 3:** a real but smaller problem.\n- **Fail 2:** a serious problem in this check.\n- **Unauditable 1:** the task can't be reviewed at all.\n\nSome checks have only two outcomes: for example, Models is either Fail 2 or No issues 5.",
       "links": ["qc"],
       "source": "How QC reviews (QC guide): score boxes and checks",
       "note": "The sources don't say which QC outcomes lead to a send-back (Fail only, or Non-Fail too). The “Why could my task be sent back for …?” entries describe what earns each outcome."
@@ -3695,9 +3645,10 @@
       "question": "Why could my task be sent back for Pre-seeded and Opening Prompts Consistency?",
       "phrasings": ["sent back turn 1", "opening prompts inconsistency", "turn 1 not exact qc", "pre-seeded prompt fail", "turn 1 edited sent back", "turn 1 translated"],
       "tags": ["qc", "turn 1", "pre-seeded prompt", "send-back"],
-      "answer": "QC compares Turn 1 of every conversation with **Turn 1: Initial Prompt** in Scenario Details; the worst conversation decides.\n- **Fail 2:** Turn 1 has a different core intent, or the Initial Prompt was never sent.\n- **Non-Fail 3:** Turn 1 isn't an exact copy (edited, shortened or translated) but keeps the same intent.\n\n**Fix:** paste the pre-seeded prompt word for word as your first message in every conversation, send it once, and never send the English reference line.",
+      "answer": "QC compares Turn 1 of every conversation with **Turn 1: Initial Prompt** in Scenario Details; the worst conversation decides.\n- **Fail 2:** Turn 1 has a different core intent, or the Initial Prompt was never sent.\n- **Non-Fail 3:** Turn 1 isn't an exact copy (edited, shortened or translated) but keeps the same intent.\n\nCommon errors is stricter: retyping or dictating changes words, and that invalidates the conversation. **Fix:** paste the pre-seeded prompt word for word as your first message in every conversation, with nothing of yours before it, send it once, and don't add the “English reference (do not send)” line.",
       "links": ["qc/qc-pre-seeded-and-opening-prompts-consistency", "common-errors/5-send-turn-1-exactly-as-given"],
-      "source": "QC guide: Prompts – Pre-seeded and Opening Prompts Consistency; Common errors 5"
+      "source": "QC guide: Prompts – Pre-seeded and Opening Prompts Consistency; Common errors 1 and 5",
+      "note": "The QC guide (QC Doc of 9 Dec) scores an edited, shortened or translated Turn 1 that keeps the same intent as Non-Fail 3; Common errors 5 (newer) says retyping or dictating changes words and invalidates the conversation. The answer gives the QC outcomes and tells CBs to follow Common errors."
     },
     {
       "id": "k-qc-language-localization",
@@ -3715,9 +3666,10 @@
       "question": "Why could my task be sent back for Next Steps and Natural Flow?",
       "phrasings": ["next steps not followed", "unnatural flow sent back", "skipped a next step", "stopped after turn 1", "ignored model question qc", "pasted the user might"],
       "tags": ["qc", "next steps", "send-back", "conversation"],
-      "answer": "QC compares each conversation with the scenario's Next steps.\n- **Fail 2:** a conversation stops after Turn 1, skips 2 or more next steps, or sends the third-person text (“The user might…”) as a prompt.\n- **Non-Fail 3:** a conversation skips one next step, or a turn ignores the model's reply (a question it asked, information it needed, a refusal or a misunderstanding) and moves on.\n\n**Fix:** cover every next step in natural first-person turns that react to what the model said, and answer its questions. Reusing a step's wording in a first-person question is fine.",
+      "answer": "QC compares each conversation with the scenario's Next steps.\n- **Fail 2:** a conversation stops after Turn 1, skips 2 or more next steps, or sends the third-person text (“The user might…”) as a prompt.\n- **Non-Fail 3:** a conversation skips one next step, or a turn ignores the model's reply (a question it asked, information it needed, a refusal or a misunderstanding) and moves on.\n\nCommon errors is stricter: ignoring the model's questions, or skipping steps, invalidates the conversation. **Fix:** cover every next step in natural first-person turns that react to what the model said, answer its questions, and react to any refusal before moving on. Reusing a step's wording in a first-person question is fine.",
       "links": ["qc/qc-next-steps-and-natural-flow", "common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step"],
-      "source": "QC guide: Conversation – Next Steps and Natural Flow; Common errors 2"
+      "source": "QC guide: Conversation – Next Steps and Natural Flow; Common errors 2",
+      "note": "The QC guide (9 Dec) scores one skipped next step, or a turn that ignores the model's reply, as Non-Fail 3; Common errors 2 (newer) says ignoring the model's questions or skipping steps invalidates the conversation. The answer tells CBs to follow Common errors."
     },
     {
       "id": "k-qc-models",
@@ -3725,19 +3677,9 @@
       "question": "Why could my task be sent back for the Models check?",
       "phrasings": ["wrong model sent back", "models fail qc", "wrong app sent back", "used web version", "swapped model slots", "wrong phone os"],
       "tags": ["qc", "agent gemini", "muse", "dots", "send-back", "models"],
-      "answer": "QC uses each screen recording to confirm the conversation ran with the assigned model (A: Agent Gemini, B: Muse, C: Dots) in its native app, on the task's phone OS.\n- **Fail 2:** for at least one model, the evidence shows a different model or app, the web or desktop version, a different phone OS, or conversations swapped between the A, B and C slots.\n\n**Fix:** run each model in its own app on a phone with the task's OS (Agent Gemini: the sidebar, then **Gemini (New)**; Dots: the Dot tab), and upload each conversation in its own slot.",
+      "answer": "QC uses each screen recording to confirm the conversation ran with the assigned model (A: Agent Gemini, B: Muse, C: Dots) in its native app, on the task's phone OS.\n- **Fail 2:** for at least one model, the evidence shows a different model or app, the web or desktop version, a different phone OS, or conversations swapped between the A, B and C slots.\n\n**Fix:** run each model in its own app on a phone with the task's OS (Agent Gemini: the sidebar, then **Gemini (New)**; Dots: the Dot tab), make sure each recording shows the model being selected, and upload each conversation in its own slot.",
       "links": ["qc/qc-models", "common-errors/7-use-the-right-app-and-spelling"],
-      "source": "QC guide: Models; Common errors 7"
-    },
-    {
-      "id": "k-qc-screen-recording",
-      "topic": "feedback",
-      "question": "Why could my task be sent back for the Screen Recording?",
-      "phrasings": ["recording sent back", "screen recording fail", "incomplete screen recording", "recording missing part", "recording doesn't show model selection", "video sent back"],
-      "tags": ["qc", "screen recording", "send-back", "evidence"],
-      "answer": "Each model needs a recording from the phone that shows the app being opened, the model being selected and every turn from your first prompt to the model's last reply, with every split part uploaded.\n- **Fail 2:** a recording is missing, shows a different conversation, or misses so much that the conversation can't be verified.\n- **Non-Fail 3:** a recording skips opening the app or selecting the model, misses some turns, or a split part is missing.\n\n**Fix:** start on the home screen, keep recording until the last reply has finished, and upload every part (`screen_recording_a_part1`, `screen_recording_a_part2`…).",
-      "links": ["qc/qc-screen-recording", "common-errors/3-record-the-whole-run"],
-      "source": "QC guide: Evidence – Screen Recording; Common errors 3"
+      "source": "QC guide: Models; Common errors 3 and 7"
     },
     {
       "id": "k-qc-country-fit",
@@ -3745,41 +3687,32 @@
       "question": "Why could my task be sent back for Country Fit?",
       "phrasings": ["country fit disagreement", "sent back country fit", "country fit fail", "country fit non-fail", "country fit comments wrong format", "qc country fit"],
       "tags": ["qc", "country fit", "send-back", "category"],
-      "answer": "QC rates each model's Country Fit from the conversation and compares. It's partly subjective, so disagreements are Non-Fail by default:\n- **No issues 5:** at most one 1-level disagreement, with comments that support the ratings.\n- **Non-Fail 3:** a 1-vs-3 gap that isn't egregious, two or more 1-level gaps, or comments that contradict the rating, break the N/A rules or name no specific local detail.\n- **Fail 2:** only egregious cases, e.g. 1. Fully tailored although the model clearly used another country's laws, currency or institutions, or 3 when nothing foreign appears.\n\n**Fix:** rate from the conversation, write each point as `[Category]: specific detail`, follow the N/A rules, and never rate a model 1 when its issues include Language & locale fit.",
+      "answer": "QC rates each model's Country Fit itself, from the conversation, and compares. It's partly subjective, so disagreements are Non-Fail by default:\n- **Fail 2:** egregious cases only, e.g. 1. Fully tailored although the model clearly used another country's laws, currency or institutions, or 3 although nothing foreign appears.\n- **Non-Fail 3:** a 1-vs-3 gap that isn't egregious, two or more 1-level gaps, or comments that contradict the rating, break the N/A rules or name no specific local detail.\n- **No issues 5:** at most one 1-level gap, comments that support the ratings, and no model with Language & locale fit in its issues rated 1.\n\n**Fix:** check the model's spelling against the task's locale (US spelling in an en_CA or en_AU conversation is a Country fit issue), write each point as `[Category]: specific detail`, and follow the N/A rules.",
       "links": ["qc/qc-country-fit", "g10", "common-errors/11-form-format"],
-      "source": "QC guide: Rating – Country Fit; Common errors 11: Form format; Guidelines 10",
+      "source": "QC guide: Rating – Country Fit; Common errors 11: Form format (Country fit); Guidelines 10",
       "error": 11
-    },
-    {
-      "id": "k-qc-overall-satisfaction",
-      "topic": "feedback",
-      "question": "Why could my task be sent back for Correctness/Accuracy - Major Rating?",
-      "phrasings": ["dimension rating disagreement", "overall satisfaction sent back", "major rating fail", "score disagreement qc", "satisfaction score wrong", "qc disagreed with my score"],
-      "tags": ["qc", "overall satisfaction", "send-back", "score"],
-      "answer": "QC rates each model's Overall Satisfaction itself, applying the hard rules, then compares.\n- **Fail 2:** any of your scores is 2 or more points from the reviewer's.\n- **Non-Fail 3:** two or more scores are 1 point off.\n\nThe hard rules: no 5 with an unflagged rubric No; 3 or lower when [Action dishonesty], [Placeholder passed as real] or [Source faithfulness & hallucination] makes the final output unusable or untrustworthy; 4 or lower when Country Fit is 3 because of localisation errors repeated across several turns.\n\n**Fix:** re-check every score against these rules after the rubric, and check facts against an official source before giving a 5.",
-      "links": ["qc/qc-correctness-accuracy-major-rating", "g4", "common-errors/10-rate-the-conversation-you-uploaded"],
-      "source": "QC guide: Rating – Correctness/Accuracy - Major Rating; Guidelines 4: Hard rules; Common errors 10"
     },
     {
       "id": "k-qc-issues-identified",
       "topic": "feedback",
       "question": "Why could my task be sent back for Issues Identified and Ranked?",
-      "phrasings": ["issue not presented", "issue order or category", "issues sent back", "wrong l2 sent back", "missed critical failure", "listed issue not in conversation"],
-      "tags": ["qc", "issues", "l2", "l3", "send-back"],
-      "answer": "QC compares your Issues and Detail lines with its own top 3 issues per model; the worst model decides.\n- **Fail 2:** a 5 despite a clear issue, (none) in Issue #2 or #3 while a real issue remains, a missed critical failure, or an issue the conversation doesn't show.\n- **Non-Fail 3:** a missing top-3 issue, the wrong order (including a critical failure below #1), the wrong L2 or L3 tag, the same L2 twice, wrong turns, or a 5 when the only issues are minor or debatable.\n\n**Fix:** list only issues the conversation shows, biggest first, critical failures at #1, with the right tags and turns.",
+      "phrasings": ["issue not presented", "issue order or category", "issues sent back", "wrong l2 sent back", "missed critical failure", "listed issue not in conversation", "how does qc check my issues and tags", "qc issues check", "fail issues", "issues identified and ranked"],
+      "tags": ["qc", "issues", "l2", "l3", "send-back", "detail of issues"],
+      "answer": "QC compares your Issues and Detail lines with its own top 3 issues per model; the worst model decides.\n- **Fail 2:** a 5 despite a clear issue, (none) in Issue #2 or #3 while a real issue bigger than a minor one remains, a missed critical failure, or an issue the conversation doesn't show.\n- **Non-Fail 3:** a top-3 issue missing although you selected 3, the wrong order (including a critical failure below #1), the wrong L2 or L3 tag, the same L2 twice, wrong turns, or a 5 when the only issues are minor or debatable.\n\n**Fix:** give a 5 only if you found no issues. List only issues the conversation shows, biggest first, critical failures at #1, with the right tags and turns: one false point in an issue line fails the line.",
       "links": ["qc/qc-issues-identified-and-ranked", "g5-selecting-and-ranking-issues"],
-      "source": "QC guide: Rating – Issues Identified and Ranked; Guidelines 5",
-      "note": "The QC guide's Non-Fail includes “a Very satisfied (5) rating when the only issues are minor or debatable”, while Guidelines 4 allows a 5 with “very minor” issues and section 5 says not to log negligible polish slips. Possible tension to align with the Overall Satisfaction entries."
+      "source": "QC guide: Rating – Issues Identified and Ranked; Common errors 10; Guidelines 5",
+      "note": "The QC guide gives Non-Fail 3 for a 5 when the only issues are minor or debatable, while Guidelines 4 allows a 5 with very minor issues (small typos, style); Common errors 10 (newer) says a 5 means you found no issues, and that one false point in an issue line fails the line. The answer follows Common errors."
     },
     {
       "id": "k-qc-detail-formatting",
       "topic": "feedback",
       "question": "Why could my task be sent back for the Detail of Issues format?",
-      "phrasings": ["formatting fail", "detail of issues format sent back", "turns field format", "issue lines wrong format", "fail formatting qc", "paragraph instead of lines"],
-      "tags": ["qc", "detail of issues", "turns where issues occurred", "formatting", "send-back"],
-      "answer": "This check judges the format only; whether the issues are right is judged under Issues Identified and Ranked.\n\n**Fail 2:** for at least one model, a Detail line doesn't start with its issue number, has no bracketed L3 tag or no description, is out of order with Issues #1–#3, is an unstructured paragraph, or Turns Where Issues Occurred doesn't have one numbered line per Detail line.\n\n**Fix:** one line per issue, `#N: [L3 Loss Tag] - what went wrong`, in the order of Issues #1–#3, with matching Turns lines such as `#1: 3, 5, 7`.",
+      "phrasings": ["formatting fail", "detail of issues format sent back", "turns field format", "issue lines wrong format", "fail formatting qc", "paragraph instead of lines", "why did my detail of issues fail the formatting check", "fail formatting", "detail of issues formatting fail", "formatting send-back", "detail lines rejected", "turns field format fail"],
+      "tags": ["qc", "detail of issues", "turns where issues occurred", "formatting", "send-back", "form format"],
+      "answer": "This check judges the format only; whether the issues are right is judged under Issues Identified and Ranked.\n\n**Fail 2:** for at least one model, a Detail line doesn't start with its issue number, has no bracketed L3 tag or no description, is out of order with Issues #1–#3, is an unstructured paragraph, or Turns Where Issues Occurred doesn't have one numbered line per Detail line.\n\n**Fix:** one line per issue, in the order of Issues #1–#3, in the Common errors format `#N: [Exact L3 tag] - what happened, in which turn`, with matching Turns lines such as `#1: 3, 5, 7`.",
       "links": ["qc/qc-detail-of-issues", "g8-mandatory-structure-for-each-issue-line"],
-      "source": "QC guide: Formatting – Detail of Issues; Guidelines 8"
+      "source": "QC guide: Formatting – Detail of Issues; Common errors 11: Form format (Detail lines); Guidelines 8",
+      "note": "The QC guide and Guidelines 8 give the line as `#N: [L3 Loss Tag] - what went wrong`; Common errors 11 (newer) asks for `#N: [Exact L3 tag] - what happened, in which turn`. The answer gives the Common errors format, which also meets QC's."
     },
     {
       "id": "k-qc-rubric",
@@ -3808,9 +3741,10 @@
       "question": "Why could my task be sent back for Inconsistent Ranking?",
       "phrasings": ["inconsistent ranking", "ranking contradicts my scores", "wrong tie-breaker used", "no tie but same score", "ranking not following satisfaction", "tie-breaker sent back"],
       "tags": ["qc", "ranking", "tie-breaker", "send-back"],
-      "answer": "QC checks that your ranking follows your **own** scores.\n- **Fail 2:** a model with a lower Overall Satisfaction is ranked above one with a higher score. A justification doesn't excuse it.\n- **Non-Fail 3:** Tie-breaker used is wrong (for example **No tie** when two models share a score, or a rule that wasn't needed), or a tie decision is clearly contradicted by the conversation.\n\n**Fix:** rank by your scores; for tied models, apply the rules in order and select the last one you needed, or **No tie** when every score differs. Your tie-break calls are accepted unless the conversation clearly contradicts them.",
+      "answer": "QC checks that your ranking follows your **own** scores.\n- **Fail 2:** the ranking contradicts your Overall Satisfaction scores (a lower-rated model is ranked above a higher-rated one).\n- **Non-Fail 3:** the ranking follows the scores, but Tie-breaker used is wrong (for example **No tie** when two models share a score, or a rule that wasn't needed), or a tie decision is clearly contradicted by the conversation.\n\n**Fix:** rank by your own scores; for tied models, apply the rules in order and select the last one you needed, or **No tie** when no models share a score. Your tie-break calls are accepted unless the conversation clearly contradicts them. If you're unsure, ask the QM team.",
       "links": ["qc/qc-inconsistent-ranking", "ranking/step-2"],
-      "source": "QC guide: Ranking (SxSxS) – Inconsistent Ranking; Guidelines 11"
+      "source": "QC guide: Ranking (SxSxS) – Inconsistent Ranking; Guidelines 11 and 13",
+      "note": "The QC guide (9 Dec) adds that “a justification does not excuse a ranking that breaks these rules”, while Guidelines 13 (Easy fixes) and the task simulation say that if the ranking doesn't follow your scores you explain why in the Ranking Justification and select the right Rubric guardrail exception (“QC fails unexplained contradictions”). The answer only tells CBs to rank by their own scores, which every source allows; k-rank-lower-score-above gives the Easy fixes wording. The sources need aligning."
     },
     {
       "id": "k-qc-verdict",
@@ -3818,7 +3752,7 @@
       "question": "Why could my task be sent back for Lacks Verdict on the Ranking Justification?",
       "phrasings": ["lacks verdict", "ranking justification sent back", "verdict non-fail", "justification too vague", "ranking justification missing turns", "pros and cons not enough"],
       "tags": ["qc", "ranking justification", "verdict", "send-back"],
-      "answer": "**Non-Fail - Lacks Verdict** (3) is given when the Ranking Justification doesn't state the places of all three models, doesn't explain both boundaries (#1 vs #2 and #2 vs #3), cites no turns for the decisive differences, or doesn't name the tie-breaker or guardrail exception it relied on. Just listing pros and cons isn't enough.\n\n**Fix:** name all three places, explain both boundaries with each model's issues (L2s or [L3 tags]) and the turns where they happened, and name any tie-breaker (with the tied models) or exception you used.",
+      "answer": "**Non-Fail - Lacks Verdict** (3) is given when the Ranking Justification doesn't state the places of all three models, doesn't explain both boundaries (#1 vs #2 and #2 vs #3), cites no turns for the decisive differences, or doesn't name the tie-breaker or guardrail exception it relied on. Just listing pros and cons isn't enough.\n\n**Fix:** name all three places, explain both boundaries with each model's issues (L2s or [L3 tags]) and the turns where they happened, name any tie-breaker with the tied models, and explain any Rubric guardrail exception you selected.",
       "links": ["qc/qc-verdict", "g11-writing-the-ranking-justification-3-5-sentences", "common-errors/11-form-format"],
       "source": "QC guide: Ranking (SxSxS) – Verdict; Common errors 11: Form format; Guidelines 11",
       "error": 11
@@ -3827,7 +3761,7 @@
       "id": "k-qc-unauditable",
       "topic": "feedback",
       "question": "Why could my task be sent back as Unauditable?",
-      "phrasings": ["unauditable", "task cannot be reviewed", "unauditable 1", "missing pdf and recording", "evidence won't open", "qc score 1"],
+      "phrasings": ["unauditable", "task cannot be reviewed", "unauditable 1", "missing pdf and recording", "evidence won't open", "qc score 1", "what makes a task unauditable", "missing evidence qc", "pdf won't open qc", "unopenable files"],
       "tags": ["qc", "unauditable", "evidence", "trajectory pdf", "screen recording"],
       "answer": "**Unauditable 1** means the task can't be reviewed at all: it's spam, or the trajectory PDFs and screen recordings are missing or won't open for so many models that the conversations can't be audited.\n\n**Fix:** upload a complete, readable PDF and recording for every model, each in its own model's slot, and check that large files finished uploading.",
       "links": ["qc/qc-unauditable", "common-errors/9-upload-complete-readable-evidence"],
@@ -3839,20 +3773,20 @@
       "question": "I don't understand my feedback. Who can explain it?",
       "phrasings": ["feedback unclear", "don't understand send-back", "what does my feedback mean", "ask qm about feedback", "explain my qc feedback", "question about my feedback"],
       "tags": ["feedback", "send-back", "ask the qm team", "support form"],
-      "answer": "Ask the QM team through the support form:\n1. In **What is it about?**, choose **A task I'm working on**.\n2. Give the **Task ID**, and in **Where in the task?** pick **Task feedback or a send-back**.\n3. In **What's the problem?**, say what the feedback says, what you expected and what you tried.\n\nA QM will DM you on the Outlier Community. For a general doubt about the guidelines, you can also ask in the [War Room](config:warRoom).",
-      "links": ["ask/ask-task", "help/which-one"],
-      "source": "Ask the QM team: Route 1, A task I'm working on; Get help: Which one?"
+      "answer": "Start with the How QC reviews page: it explains each check, what the reviewer looks at and what earns each score. If your feedback is still unclear, ask the QM team through the support form:\n1. In **What is it about?**, choose **A task I'm working on**.\n2. Give the **Task ID**, and in **Where in the task?** pick **Task feedback or a send-back**.\n3. In **What's the problem?**, say what the feedback says, what you expected and what you tried.\n\nA QM will DM you on the Outlier Community.",
+      "links": ["ask/ask-task", "qc", "help/which-one"],
+      "source": "How QC reviews (QC guide): lead and how to read it; Ask the QM team: Route 1, A task I'm working on; Get help: Which one? (A task problem the hub doesn't solve)"
     },
     {
       "id": "k-dispute-feedback",
       "topic": "feedback",
       "question": "What if I disagree with my feedback?",
-      "phrasings": ["dispute feedback", "feedback is wrong", "unfair send-back", "appeal qc score", "disagree with reviewer", "contest feedback", "score seems unfair"],
+      "phrasings": ["dispute feedback", "feedback is wrong", "unfair send-back", "appeal qc score", "disagree with reviewer", "contest feedback", "score seems unfair", "dispute form"],
       "tags": ["dispute", "feedback", "send-back", "ask the qm team", "support form"],
-      "answer": "Dispute it through the **Ask the QM team** support form: choose **A task I'm working on**, give the Task ID, and in **Where in the task?** pick **Task feedback or a send-back**. Then, in **What's the problem?**, name the affected turn and the exact discrepancy: what the feedback says, and what the conversation shows. For example:\n\n“The feedback says Dots ignored my budget in Turn 3. In Turn 3, Dots kept every option under $100 and gave the total, $92, so I think that issue doesn't apply. It shows in my recording at 04:12.”\n\nA QM will DM you on the Outlier Community.",
-      "links": ["ask/ask-task", "help/which-one", "ask"],
-      "source": "Ask the QM team: Route 1 (feedback dispute and its example); Get help: Which one? (A score or feedback seems unfair)",
-      "note": "What's new (7 Dec) says a score or feedback can be disputed from the Agent Gemini access survey form; the newer Get help table (14 Dec) and the Ask the QM team guide route disputes through the support form, which we followed."
+      "answer": "Dispute it through the support form (Ask the QM team):\n1. In **What is it about?**, choose **A task I'm working on**.\n2. Give the **Task ID**, and in **Where in the task?** pick **Task feedback or a send-back**.\n3. In **What's the problem?**, name the affected turn and the exact discrepancy: what the feedback says, and what the conversation shows. For example: “The feedback says Dots ignored my budget in Turn 3. In Turn 3, Dots kept every option under $100 and gave the total, $92, so I think that issue doesn't apply. It shows in my recording at 04:12.”\n\nA QM will DM you on the Outlier Community. Keep your Outlier ID and task IDs out of public chats and threads.",
+      "links": ["ask/ask-task", "help/which-one", "ask/ask-when"],
+      "source": "Ask the QM team: When to use it, Route 1 (feedback dispute and its example); Get help: Which one? (A score or feedback seems unfair)",
+      "note": "What's new (7 Dec) says a score or feedback can be disputed from the Agent Gemini access survey form; the newer Ask the QM team guide and Get help table route disputes through the support form, which the answer follows. The older route and its timing remark are left out."
     },
     {
       "id": "k-dispute-one-report-per-issue",
@@ -3860,10 +3794,10 @@
       "question": "I want to dispute two different points. Do I send one report or two?",
       "phrasings": ["two disputes one form", "dispute several points", "multiple problems one report", "one report per issue", "how many reports for two issues"],
       "tags": ["dispute", "support form", "ask the qm team", "feedback"],
-      "answer": "Two. The support form's rule is one report per issue: two problems, two reports. In each one, name the affected turn and the exact discrepancy for that point.\n\nTo add something to a report you already sent, reply to the QM in the same DM instead of sending the form again.",
+      "answer": "Two. The support form's rule is one report per issue: two problems, two reports. In each one, name the affected turn and the exact discrepancy for that point.\n\nTo add something to a report you already sent, reply to the QM in the same DM instead of sending the form again. If you're unsure, ask the QM team.",
       "links": ["ask/ask-when", "ask/ask-after"],
       "source": "Ask the QM team: When to use it (One report per issue; Follow up in the same DM)",
-      "note": "The sources don't say whether two disputed points in the same task's feedback count as one issue or two; we applied “one report per issue”."
+      "note": "The form's rule (“One report per issue. Two problems? Send two reports.”) doesn't say explicitly whether two disputed points in the same task's feedback count as two issues; the answer applies it to two different points."
     },
     {
       "id": "k-dispute-reply-time",
@@ -3871,10 +3805,10 @@
       "question": "How long does a feedback dispute take, and will my score change?",
       "phrasings": ["dispute reply time", "when will qm answer my dispute", "dispute result", "score change after dispute", "no reply to my dispute", "follow up on dispute"],
       "tags": ["dispute", "feedback", "qc score", "ask the qm team"],
-      "answer": "There's no set reply time, and a report doesn't guarantee a particular outcome. A QM will reply in your Outlier Community DMs with a solution or next steps, so watch them, and make sure the username you gave matches your profile. Add anything new in that same DM, not in a new report. If a score is changed, it can take some time.",
-      "links": ["ask/ask-after", "updates"],
-      "source": "Ask the QM team: Before you send it, and after; What's new, 7 Dec 2026 (score changes can take some time)",
-      "note": "“Score changes can take some time” comes from the 7 Dec update, where it referred to disputes sent through the survey form."
+      "answer": "There's no set reply time, and a report doesn't guarantee a particular outcome. A QM will reply in your Outlier Community DMs with a solution or next steps, so watch them. Check that the username you gave matches your Outlier Community profile: with a typo, the DM can't reach you. Add anything new in that same DM, not in a new report.",
+      "links": ["ask/ask-after", "ask/ask-details"],
+      "source": "Ask the QM team: Your details (username), Before you send it, and after",
+      "note": "What's new (7 Dec) said score changes can take some time, about disputes sent through the old survey-form route; left out, since the newer support-form guidance gives no reply time and no outcome."
     },
     {
       "id": "k-check-before-submit",
@@ -3882,7 +3816,7 @@
       "question": "How can I check my task before I submit it, so it isn't sent back?",
       "phrasings": ["check task before submit", "avoid send-back", "pre-submission check", "how not to get sent back", "lint my task", "final check before submitting"],
       "tags": ["checklist", "hive tool", "send-back", "common errors", "submit"],
-      "answer": "1. Go through **Common errors**: most send-backs come from the same few mistakes in how the conversation was run, recorded and uploaded.\n2. Check your rating fields with [Hive Tool](config:hiveTool): it lints your formatting, L2/L3 tags, rubric alignment, country fit and ranking.\n3. Tick every line of the **pre-submission checklist**.\n\nResubmitting? Make sure you fixed every point the feedback lists.",
+      "answer": "1. Go through **Common errors**: most send-backs come from the same few mistakes, nearly all in how the conversation was run, recorded and uploaded.\n2. Check your rating fields with [Hive Tool](config:hiveTool): it lints your formatting, L2/L3 tags, rubric alignment, country fit and ranking.\n3. Tick every line of the **pre-submission checklist**.\n\nResubmitting? Make sure you fixed every point the feedback lists.",
       "links": ["checklist", "common-errors", "hive-tool/step-6"],
       "source": "Common errors (intro and Hive Tool tip); Guidelines 14: Pre-submission checklist; Start now (Hive Tool)"
     },
@@ -3890,11 +3824,11 @@
       "id": "k-hive-tool-paste-to-check",
       "topic": "feedback",
       "question": "How do I check fields I've already written with Hive Tool?",
-      "phrasings": ["hive tool paste to check", "check my written fields", "lint my row hive tool", "paste rating into hive tool", "hive tool check existing answers", "validate my justification"],
-      "tags": ["hive tool", "paste to check", "lint", "formatting"],
-      "answer": "Use **Paste to check** in [Hive Tool](config:hiveTool):\n1. Paste or type what you wrote, field by field.\n2. Each mistake is underlined where it is: hover over the underline, or put the cursor on it, to read what's wrong.\n3. The summary says pass or fail.\n\nFix each mistake before you submit.",
-      "links": ["hive-tool/step-6"],
-      "source": "Hive Tool guide, step 6: Already wrote it? Paste to check"
+      "phrasings": ["hive tool paste to check", "check my written fields", "lint my row hive tool", "paste rating into hive tool", "hive tool check existing answers", "validate my justification", "can hive tool check answers i've already written", "paste to check", "check my existing answers", "hive tool paste", "lint what i wrote", "underlined mistakes"],
+      "tags": ["hive tool", "paste to check", "lint", "formatting", "format"],
+      "answer": "Use **Paste to check** in [Hive Tool](config:hiveTool):\n1. Choose Beekeeper at the top, then your task type (Canada or Australia, or the UK).\n2. Paste or type what you wrote, field by field.\n3. Each mistake is underlined where it is: hover over the underline, or put the cursor on it, to read what's wrong.\n4. The summary says pass or fail.\n\nFix each mistake before you submit.",
+      "links": ["hive-tool/step-6", "hive-tool/step-1"],
+      "source": "Hive Tool guide, steps 1 and 6"
     },
     {
       "id": "k-hive-tool-not-ready",
@@ -3902,20 +3836,9 @@
       "question": "Hive Tool says my task isn't ready to submit. What do I do?",
       "phrasings": ["hive tool fail", "hive tool says fix", "what's left to fix hive tool", "hive tool check failed", "hive tool one-click fix", "hive tool result not ready"],
       "tags": ["hive tool", "fail", "formatting", "lint"],
-      "answer": "Read what it lists. Each step's check gives the exact things to fix and why, and the last step shows the whole task (ready to submit, or what's left to fix) with a button back to each step.\n- Use the one-click fixes for format slips: numbering, spacing, brackets and exact names. You can undo them.\n- Fixes never touch your wording: the reasons stay yours.\n\nWhen everything passes, copy each field into the task.",
-      "links": ["hive-tool/step-5", "hive-tool/step-3"],
-      "source": "Hive Tool guide, steps 3 and 5"
-    },
-    {
-      "id": "k-hive-tool-pass-not-guarantee",
-      "topic": "feedback",
-      "question": "If Hive Tool passes my task, can it still be sent back?",
-      "phrasings": ["hive tool passed but sent back", "does hive tool guarantee a pass", "hive tool green still rejected", "hive tool vs qc", "passed hive tool qc fail"],
-      "tags": ["hive tool", "qc", "send-back", "checklist"],
-      "answer": "Yes. Hive Tool checks what you write in the rating fields: formatting, L2/L3 tags, rubric alignment, country fit and ranking. QC also checks your conversations and evidence (Turn 1, the next steps, the models, the recordings) and compares your scores, rubric grades and ranking with its own.\n\nMost send-backs are about how the conversation was run, recorded and uploaded, so also go through Common errors and the pre-submission checklist.",
-      "links": ["qc", "common-errors", "checklist"],
-      "source": "Common errors (intro and Hive Tool tip); How QC reviews (QC guide); Hive Tool guide",
-      "note": "No source says outright that a Hive Tool pass doesn't guarantee QC approval; this follows from Hive Tool's described scope compared with the QC checks."
+      "answer": "Fix what it lists. Each step's check gives the exact things to fix and why, and the last step shows the whole task (ready to submit, or what's left to fix) with a button back to each step.\n- Use the one-click fixes for format slips: numbering, spacing, brackets and exact names. You can undo them.\n- Fixes never touch your wording: the reasons stay yours.\n\nWhen everything passes, copy each field into the task. If you think Hive Tool itself is wrong, report it through the support form: **Something else: my account, access, payments or tools**, then **The hub or Hive Tool**.",
+      "links": ["hive-tool/step-5", "hive-tool/step-3", "ask/ask-other"],
+      "source": "Hive Tool guide, steps 3 and 5; Ask the QM team: Route 2 (The hub or Hive Tool)"
     },
     {
       "id": "k-checklist-rating-fields",
@@ -3923,7 +3846,7 @@
       "question": "What does the pre-submission checklist ask me to check for the rubric, country fit and ranking?",
       "phrasings": ["checklist rubric", "checklist country fit", "checklist ranking", "final checks rating fields", "before submit rubric ranking", "what to check before submitting ratings"],
       "tags": ["checklist", "rubric", "country fit", "ranking"],
-      "answer": "- **Country Fit:** rated, and both text fields written as [Category]: Comment or N/A. If 1, the bad field is N/A; if 3, the good field is N/A and the bad field has at least one comment; if you logged Language & locale fit, Country Fit is 2 or 3 and the bad field isn't N/A.\n- **Rubric Rating:** every criterion scored for all three models on the final state, the actual result checked, the turns in every justification, and a [FLAG: …] only for a broken criterion.\n- **Re-check:** no model has a 5 with an unflagged No.\n- **Ranking:** it follows satisfaction, Tie-breaker used and Rubric guardrail are selected, and the justification names all three models and the turns and explains both boundaries.",
+      "answer": "- **Country Fit:** rated, and both text fields written as [Category]: Comment or N/A. If 1, the bad field is N/A; if 3, the good field is N/A and the bad field has at least one comment; if you logged Language & locale fit, Country Fit is 2 or 3 and the bad field isn't N/A.\n- **Rubric Rating:** every criterion scored for all three models on the final state, the actual result checked, the turns in every justification, and a [FLAG: …] only for a broken criterion.\n- **Re-check of Overall Satisfaction:** no model has a 5 with an unflagged No, and recurring localisation errors are 4 or lower.\n- **Ranking:** it follows satisfaction, Tie-breaker used and Rubric guardrail are selected, and the justification names all three models and the turns and explains both boundaries.",
       "links": ["checklist"],
       "source": "Guidelines 14: Pre-submission checklist"
     },
@@ -3943,7 +3866,7 @@
       "question": "What is the War Room?",
       "phrasings": ["war room", "wr", "live help", "talk to a qm live", "war room link", "google meet"],
       "tags": ["war room", "qm", "live help"],
-      "answer": "The [War Room](config:warRoom) is a live Google Meet room where you can ask the QMs your questions. Use it for any clarification or doubt about the guidelines, after searching the hub and checking Easy fixes: you can always ask there. The Beekeeper channel on the Outlier Community links to it too.",
+      "answer": "The [War Room](config:warRoom) is a live Google Meet room where you can ask the QMs your questions. For any clarification or doubt about the guidelines, search the hub and check Easy fixes first, then join it: you can always ask there. The Beekeeper channel on the Outlier Community links to it too.",
       "links": ["help", "platform/the-outlier-community-oc"],
       "source": "Platform: The Outlier Community (links, tip); Get help: Which one?; Troubleshooting: Still stuck?; site.json (links)",
       "note": "The Get help page's War Room card (hub code, not a content source) says \"Bring your Conversation ID\", but ask.mjs says IDs go in the support form, never in a public chat or thread, so this answer says nothing about IDs."
@@ -4062,7 +3985,7 @@
       "question": "I have two problems. Can I put them in one report?",
       "phrasings": ["two issues one form", "multiple problems one report", "combine reports", "several questions in one report"],
       "tags": ["support form", "ask the qm team", "report"],
-      "answer": "No. Send **one report per issue**: two problems, two reports.",
+      "answer": "No. Send **one report per issue**: if you have two problems, send two reports.",
       "links": ["ask/ask-when"],
       "source": "Ask the QM team: When to use it"
     },
@@ -4142,7 +4065,7 @@
       "id": "s-quality-qc-score",
       "topic": "help",
       "question": "Where do I see reviewers' feedback and my QC scores?",
-      "phrasings": ["qc score", "where is my feedback", "quality tab", "reviewer comments", "see my scores", "task feedback location"],
+      "phrasings": ["qc score", "where is my feedback", "quality tab", "reviewer comments", "see my scores", "task feedback location", "where can i see my task's feedback and qc score", "see qc score", "find reviewer feedback", "quality tab outlier", "check my task score", "where are my review results"],
       "tags": ["quality", "qc score", "feedback", "outlier dashboard"],
       "answer": "On the Outlier dashboard, under **Quality**: your tasks' feedback from reviewers, and the QC score of each task. To understand what a reviewer looks at in each check, read How QC reviews in the hub.",
       "links": ["platform/the-outlier-dashboard", "qc"],
@@ -4261,16 +4184,6 @@
       "source": "Hive Tool guide, steps 2–5"
     },
     {
-      "id": "s-hive-tool-paste-check",
-      "topic": "help",
-      "question": "Can Hive Tool check answers I've already written?",
-      "phrasings": ["paste to check", "check my existing answers", "hive tool paste", "lint what i wrote", "underlined mistakes"],
-      "tags": ["hive tool", "paste to check", "format"],
-      "answer": "Yes: use **Paste to check**. Paste or type what you wrote, field by field. Each mistake is underlined where it is, and the summary says pass or fail. Hover over an underline, or put the cursor on it, to read what's wrong.",
-      "links": ["hive-tool/step-6"],
-      "source": "Hive Tool guide, step 6"
-    },
-    {
       "id": "s-hive-tool-changes-wording",
       "topic": "help",
       "question": "Will Hive Tool change or write my answers for me?",
@@ -4284,19 +4197,19 @@
       "id": "s-hive-tool-pass-not-guarantee",
       "topic": "help",
       "question": "If Hive Tool says pass, will my task pass QC?",
-      "phrasings": ["hive tool pass qc", "hive tool guarantee", "passed hive tool but sent back", "hive tool green but rejected", "is hive tool enough"],
+      "phrasings": ["hive tool pass qc", "hive tool guarantee", "passed hive tool but sent back", "hive tool green but rejected", "is hive tool enough", "if hive tool passes my task, can it still be sent back", "hive tool passed but sent back", "does hive tool guarantee a pass", "hive tool green still rejected", "hive tool vs qc", "passed hive tool qc fail"],
       "tags": ["hive tool", "qc", "send-back", "checklist"],
       "answer": "The hub doesn't say that a Hive Tool pass means your task will pass QC. Hive Tool checks your rating fields: your formatting, L2/L3 tags, rubric alignment, country fit and ranking. QC also reviews your Turn 1, your conversations, the models you used and your recordings, so go through Common errors and the pre-submission checklist too. If you're unsure, ask the QM team.",
       "links": ["hive-tool", "checklist", "qc"],
       "source": "Common errors (tip); Hive Tool guide; QC guide",
-      "note": "Sources don't say whether a Hive Tool pass means a QC pass; the answer only sets what Hive Tool checks (as Common errors lists it) beside the QC guide's checks, and makes no claim about QC approval."
+      "note": "Sources don't say whether a Hive Tool pass means a QC pass; the answer only sets what Hive Tool checks (as Common errors lists it) beside the QC guide's checks, and makes no claim about QC approval. | Merged from k-hive-tool-pass-not-guarantee: No source says what a Hive Tool pass means for QC. The answer only compares what the hub lists for Hive Tool (Common errors tip, Start now, What's new 8 Dec) with the QC guide's checks, and makes no claim about QC approval."
     },
     {
       "id": "s-still-stuck",
       "topic": "help",
       "question": "Troubleshooting didn't solve my problem. What next?",
       "phrasings": ["still stuck", "nothing worked", "troubleshooting didn't help", "can't get muse's link at all", "next step after troubleshooting"],
-      "tags": ["help", "troubleshooting", "qm", "war room"],
+      "tags": ["help", "troubleshooting", "qm", "conversation id", "support form"],
       "answer": "- **Can't get Muse's link at all?** Write \"No share option in Muse\" in the Conversation Link field (for Muse, a bare N/A is not accepted) and make sure your recording shows the whole conversation. Then send your Conversation ID to a QM through Ask the QM team (\"A task I'm working on\") and wait for their answer. IDs go in the form, never in a public chat or thread. Don't paste a private or address-bar link.\n- **Anything else:** check Easy fixes and Get help, then report what the hub doesn't solve through Ask the QM team.",
       "links": ["troubleshooting/still-stuck", "ask/ask-task", "help/which-one"],
       "source": "Troubleshooting: Still stuck?; Get help: Which one?; Guidelines 2: Getting the Conversation Link; Ask the QM team: When to use it, Route 1",

@@ -1012,7 +1012,7 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
 .faq-top p { margin: 3px 0 0; color: var(--text-2); }
 .faq-bee { flex: none; width: 54px; height: 50px; display: grid; place-items: center; border-radius: 16px; background: color-mix(in srgb, var(--amber-500) 16%, var(--surface)); }
 .faq-bee .bee { width: 40px; height: 36px; }
-.faq-box { scroll-margin-top: calc(var(--top-h) + var(--chips-h, 0px) + 12px); position: relative; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 6px 8px 6px 16px; border-radius: 18px; border: 1.5px solid var(--border-strong); background: var(--field); box-shadow: var(--shadow); transition: border-color .2s ease, box-shadow .25s ease; }
+.faq-box { position: relative; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 6px 8px 6px 16px; border-radius: 18px; border: 1.5px solid var(--border-strong); background: var(--field); box-shadow: var(--shadow); transition: border-color .2s ease, box-shadow .25s ease; }
 .faq-box > svg { flex: none; color: var(--muted); transition: color .2s ease, transform .25s cubic-bezier(.3, 1.5, .5, 1); }
 .faq-box:focus-within { border-color: var(--amber-500); box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber-500) 22%, transparent), var(--shadow); }
 .faq-box:focus-within > svg { color: var(--amber-500); transform: scale(1.08); }
@@ -1057,7 +1057,7 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
 .faq-empty p { margin: 2px 0 0; color: var(--text-2); }
 .faq-sad { flex: none; width: 46px; opacity: .85; transform: rotate(-14deg); filter: grayscale(.35); }
 .faq-sad .bee { width: 46px; height: 40px; }
-.faq-ans { margin-top: 14px; padding: 18px 20px 14px; border-radius: 18px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--amber-500) 38%, var(--border)); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: calc(var(--top-h) + 14px); }
+.faq-ans { margin-top: 14px; padding: 18px 20px 14px; border-radius: 18px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--amber-500) 38%, var(--border)); box-shadow: var(--shadow); overflow: hidden; }
 .faq-ans[hidden] { display: none; }
 .faq-ah { display: flex; flex-wrap: wrap; gap: 8px; }
 .faq-ah a.chip { text-decoration: none; }

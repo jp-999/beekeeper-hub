@@ -223,8 +223,10 @@
     e.tags.forEach((t) => bag(t, 2.2));
     return [e.q, ...e.ph].map((x) => phrased(fold(x))).join(' | ');
   });
-  /* Answers to the send-back reasons the QMs listed first rank a little higher; then shorter questions. */
-  const faqOpts = { boost: (e) => (e.error ? (e.error <= 8 ? 0.6 : 0.3) : 0), tie: (a, b) => a.q.length - b.q.length };
+  /* The main answers (the "Most asked" list) and the send-back reasons the QMs listed first rank a little higher;
+     then shorter questions. */
+  const MAIN = new Set(F.popular || []);
+  const faqOpts = { boost: (e) => (MAIN.has(e.id) ? 1.2 : 0) + (e.error ? (e.error <= 8 ? 0.6 : 0.3) : 0), tie: (a, b) => a.q.length - b.q.length };
   let HUB = null;
   const hubIndex = () => HUB || (HUB = makeIndex(D.search, (e, bag) => { bag(e.t, 3); bag(e.p || '', 1.2); bag(e.x || '', 0.6); return fold(e.t); }));
 
@@ -240,7 +242,7 @@
   const reduced = () => BH.reduced();
   /* How many questions show before "Show all": fewer while typing on a phone, so the answer stays above the keyboard. */
   const phone = () => root.matchMedia('(max-width: 640px)').matches;
-  const SHOW = (typing) => (phone() ? (typing ? 3 : 5) : (typing ? 6 : 8));
+  const SHOW = (typing) => (phone() ? (typing ? 3 : 5) : (typing ? 5 : 8));
   const ease = 'cubic-bezier(.2, .8, .2, 1)';
   const PLACEHOLDER = 'e.g. Gemini share link, PDF cut off, Turn 1 typo';
   /* Remembered while the hub is open, so Back from a page an answer opened returns to the same answer. */
@@ -303,7 +305,7 @@
       list.innerHTML = view.map((e, i) => {
         const t = TOPICS.get(e.topic) || {};
         return `<li role="option" id="faq-o-${i}" data-id="${esc(e.id)}" data-i="${i}" aria-selected="false">
-          <span class="faq-q">${res && res.means ? mark(e.q, res.means) : esc(e.q)}</span>
+          <span class="faq-q">${res && res.means ? mark(e.q, hl(res)) : esc(e.q)}</span>
           <span class="faq-meta">${e.error ? `<b>Common error ${e.error}</b>` : ''}<span>${esc(t.label || '')}</span></span>
         </li>`;
       }).join('');
@@ -322,6 +324,8 @@
       });
     }
 
+    /* The words to highlight: the meaningful ones ("Muse link", not "get"), unless the query is only such words. */
+    const hl = (r) => { const m = r.means.filter((x, i) => !r.terms[i].soft); return m.length ? m : r.means; };
     const linkRow = (e) => e.links.map((l, i) => `<a class="btn${i ? '' : ' pri'}" href="${esc(l.h)}">${i ? '' : '<span>Open:</span>'}<span class="faq-lt">${esc(l.l)}</span>${I('arrow', 16)}</a>`).join('');
     /* The answer box. A new answer fades in piece by piece, and the box grows or shrinks smoothly to fit it. */
     function paintAnswer(e, pinned) {
@@ -416,7 +420,15 @@
       if (r.top < 70 || r.top > root.innerHeight * 0.62) ans.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
     }
 
-    input.addEventListener('input', () => { run(false); hop(); });
+    /* While typing, the box glides up once if the live answer would be out of sight below it. */
+    let lifted = false;
+    const keepInView = () => {
+      if (lifted || ans.hidden || phone()) return;
+      const a = ans.getBoundingClientRect(), b = $('.faq-box').getBoundingClientRect();
+      if (a.top > root.innerHeight - 160 && b.top > 120) { lifted = true; $('.faq-box').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); }
+    };
+    input.addEventListener('blur', () => { lifted = false; });
+    input.addEventListener('input', () => { run(false); hop(); keepInView(); });
     /* On a phone the box moves up to the top of the screen, leaving room for the answers above the keyboard. */
     input.addEventListener('focus', () => { if (phone()) setTimeout(() => $('.faq-box').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }), 60); });
     input.addEventListener('keydown', (e) => {

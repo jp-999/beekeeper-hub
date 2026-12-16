@@ -216,9 +216,27 @@ test('the FAQ search: capitals, typos, filler words, plurals, word order and syn
   assert.ok(ENG.mark('Where is the Agent Gemini link?', run('gemni link').means).includes('<mark>Gemini</mark>'), 'matched words are highlighted, typos included');
 });
 
+test('the FAQ finds the right answer first for what CBs type, typos and all', () => {
+  const top = (q) => (FAQ.search(q).items[0] || {}).id;
+  for (const [q, id] of [
+    ['gemini link', 'e-gemini-link'], ['Where can I find the Gemini agent link?', 'e-gemini-link'], ['gemni lnk', 'e-gemini-link'], ['GEMINI LINK', 'e-gemini-link'],
+    ['muse link', 'e-muse-link-how'], ['how do i get the muse share link', 'e-muse-link-how'], ['how do i make the pdf', 'e-pdf-prompt'],
+    ['how to reset agent gemini', 's-reset-agent-gemini'], ['can i retype turn 1', 'c-turn1-retype-dictate'], ['file naming', 'e-files-naming'],
+    ['detail of issues format', 'r-detail-format'], ['sent back again', 'k-sent-back-same-problem'], ['who do i ask', 's-where-to-ask']
+  ]) assert.equal(top(q), id, `"${q}" finds ${id} first`);
+  const gem = FAQ.search('Gemini').items;
+  /* "Model A" is Agent Gemini: the data file's synonyms say so. */
+  assert.ok(gem.length > 10 && gem.every((e) => /gemini|\bmodel[ _]a\b/i.test([e.q, ...e.ph, ...e.tags].join(' '))), 'typing "Gemini" shows only Gemini questions');
+  const link = FAQ.search('Gemini link').items;
+  assert.ok(link.length < gem.length && link.every((e) => gem.includes(e)), '"Gemini link" narrows the Gemini questions');
+  assert.equal(FAQ.search('xyzzy quux').mode, 'none', 'no results is said so');
+});
+
 test('the FAQ data: every entry complete and linked, every Common error answered, contributor guidance only', () => {
   const F = data.faq;
-  assert.ok(F.entries.length >= 4, `FAQ entries: ${F.entries.length}`);
+  assert.ok(F.entries.length >= 350, `a large FAQ: ${F.entries.length} entries`);
+  for (let n = 1; n <= 12; n++) assert.ok(F.entries.filter((e) => e.error === n).length >= 2, `Common error ${n} has at least two answers`);
+  for (const t of F.topics) assert.ok(F.entries.filter((e) => e.topic === t.id).length >= 8, `topic ${t.id} has answers`);
   const topics = new Set(F.topics.map((t) => t.id));
   for (const e of F.entries) {
     assert.ok(topics.has(e.topic) && /\?$/.test(e.q) && e.ph.length >= 3 && e.tags.length >= 2 && e.html.length > 20 && e.links.length, `${e.id} is complete`);
