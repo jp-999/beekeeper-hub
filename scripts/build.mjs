@@ -28,12 +28,15 @@ const guides = {};
 for (const id of GUIDE_IDS) guides[id] = await load(id);
 const start = await load('start');
 const ask = await load('ask');
+/* The support form (Ask the QM team) can be switched off in site.json → features.askForm: the guide, its menu entry,
+   its buttons, its search entries and the FAQ answers that need it are then left out, and its address opens Get help. */
+const ASK_ON = !(site.features && site.features.askForm === false);
 
 /* Old hub addresses, as used in the Markdown, and the page each one is now. */
 const PATHS = {
   '/': 'home', '/start/': 'start', '/onboarding/': 'videos', '/updates/': 'updates', '/guidelines/': 'guidelines',
   '/taxonomy/': 'tags', '/task-simulation/': 'task', '/examples/': 'examples', '/easy-fixes/': 'g13',
-  '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help', '/ask/': 'ask',
+  '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help', '/ask/': ASK_ON ? 'ask' : 'help',
   '/platform/': 'platform'
 };
 
@@ -147,11 +150,13 @@ add('start', start.title, start.summary + ' ' + start.journey.map((s) => s.title
 for (const s of start.journey) add('start', s.title, [s.text, s.warn || ''].join(' '), { p: 'Start now', a: 'j-' + s.id });
 /* Ask the QM team: the page, and each of its sections, words a contributor might search for included. */
 const askFields = (fields) => fields.map((f) => [f.q, f.hint, ...(f.options || []), f.tip].filter(Boolean).join(' ')).join(' ');
-add('ask', ask.title, [ask.summary, ask.when.text, 'Support form: report a problem, get help, escalate, feedback dispute, send-back, DM from a QM.'].join(' '), { p: 'Help' });
-add('ask', ask.when.title, [ask.when.text, ...ask.when.rules.map((r) => r.text)].join(' '), { p: ask.title, a: ask.when.id });
-for (const st of ask.steps) add('ask', st.title, askFields(st.fields), { p: ask.title, a: st.id });
-for (const r of ask.routes) add('ask', r.title, [r.lead, ...r.parts.map((x) => askFields(x.fields)), r.dispute || '', ...r.examples.map((e) => e.lines.map((l) => l.join(': ')).join(' '))].join(' '), { p: ask.title + ' · ' + r.label, a: r.id });
-add('ask', ask.after.title, ask.after.items.map((i) => i.text).join(' '), { p: ask.title, a: ask.after.id });
+if (ASK_ON) {
+  add('ask', ask.title, [ask.summary, ask.when.text, 'Support form: report a problem, get help, escalate, feedback dispute, send-back, DM from a QM.'].join(' '), { p: 'Help' });
+  add('ask', ask.when.title, [ask.when.text, ...ask.when.rules.map((r) => r.text)].join(' '), { p: ask.title, a: ask.when.id });
+  for (const st of ask.steps) add('ask', st.title, askFields(st.fields), { p: ask.title, a: st.id });
+  for (const r of ask.routes) add('ask', r.title, [r.lead, ...r.parts.map((x) => askFields(x.fields)), r.dispute || '', ...r.examples.map((e) => e.lines.map((l) => l.join(': ')).join(' '))].join(' '), { p: ask.title + ' · ' + r.label, a: r.id });
+  add('ask', ask.after.title, ask.after.items.map((i) => i.text).join(' '), { p: ask.title, a: ask.after.id });
+}
 for (const m of start.models) add('start', m.name + ': what you need', [m.app, m.need, ...m.facts].join('. '), { p: 'Start now', a: 'j-models' });
 for (const g of Object.values(guides)) {
   add(g.id, g.title, g.summary + ' ' + (g.inShort || []).join(' '));
@@ -222,8 +227,58 @@ const kbLinks = [
 ];
 export const kbJson = { hub: HUB_URL, updated: site.updated, links: kbLinks, entries: kb };
 
+/* ---------- the Troubleshooting FAQ (content/faq.json) ----------
+   Questions and answers the team writes and keeps up to date. The build checks every entry, turns each answer
+   into HTML and gives each link the title of the page or section it opens. */
+const PAGE_TITLES = {
+  home: 'Home', start: 'Start now', platform: 'The Outlier platform', videos: 'Videos', updates: 'What’s new', task: 'The task, step by step',
+  tags: 'Tag finder', 'common-errors': 'Common errors', checklist: 'Pre-submission checklist', examples: 'Rated examples', qc: 'How QC reviews',
+  help: 'Get help', ask: 'Ask the QM team', troubleshooting: 'Troubleshooting', guidelines: 'Full guidelines', feedback: 'Send feedback'
+};
+for (const g of Object.values(guides)) PAGE_TITLES[g.id] = g.title;
+const noEmoji = (s) => text(s).replace(/^(?:\p{Extended_Pictographic}️?\s*)+/u, '').trim();
+/* Every address an answer can open, with what the button says. */
+const places = new Map(Object.entries(PAGE_TITLES));
+for (const g of guidelines) {
+  places.set('g' + g.n, `Guidelines ${g.n}: ${g.title}`);
+  for (const sub of g.subs) places.set(`g${g.n}-${sub.slug}`, `Guidelines ${g.n}: ${noEmoji(sub.title)}`);
+}
+for (const g of Object.values(guides)) (g.steps || []).forEach((st, i) => places.set(`${g.id}/step-${i + 1}`, `${g.title}, step ${i + 1}: ${st.title}`));
+for (const e of search) if (e.a && !/^g\d+$/.test(e.r)) { const k = `${e.r}/${e.a}`; if (!places.has(k)) places.set(k, `${PAGE_TITLES[e.r] || e.p || e.r}: ${noEmoji(e.t)}`); }
+
+const faqSrc = JSON.parse(read('content/faq.json'));
+const faqWarn = (m) => warnings.push('content/faq.json: ' + m);
+const faqTopics = new Set((faqSrc.topics || []).map((t) => t.id));
+const ceAnchors = {};
+for (const m of md.commonErrors.matchAll(/<h2 id="((\d+)-[^"]*)">/g)) ceAnchors[+m[2]] = m[1];
+const faqIds = new Set();
+const FEATURES = { askForm: ASK_ON };
+const faqEntries = (faqSrc.entries || []).filter((e) => {
+  if (!e || !e.needs) return true;
+  if (!(e.needs in FEATURES)) { faqWarn(`${e.id}: "needs" must be one of ${Object.keys(FEATURES).join(', ')}`); return true; }
+  return FEATURES[e.needs];
+}).map((e, i) => {
+  const at = `entry ${i + 1}${e && e.id ? ' (' + e.id + ')' : ''}`;
+  if (!e || typeof e !== 'object') { faqWarn(`${at} is not an entry`); return null; }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.id || '')) faqWarn(`${at}: the id must be lowercase words joined by hyphens`);
+  if (faqIds.has(e.id)) faqWarn(`${at}: the id is used twice`);
+  faqIds.add(e.id);
+  if (!faqTopics.has(e.topic)) faqWarn(`${at}: unknown topic "${e.topic}"`);
+  if (typeof e.question !== 'string' || !/\?\s*$/.test(e.question)) faqWarn(`${at}: the question must end with "?"`);
+  if (!Array.isArray(e.phrasings) || !Array.isArray(e.tags)) faqWarn(`${at}: phrasings and tags must be lists`);
+  if (typeof e.answer !== 'string' || !e.answer.trim()) faqWarn(`${at}: the answer is empty`);
+  const links = (e.links || []).map((a) => { if (!places.has(a)) faqWarn(`${at}: no hub page or section at "${a}"`); return { h: '#' + a, l: places.get(a) || a }; });
+  if (!links.length) faqWarn(`${at}: give at least one link`);
+  if (e.error && !ceAnchors[e.error]) faqWarn(`${at}: there is no Common error ${e.error}`);
+  const html = renderMd(String(e.answer || ''), 'troubleshooting');
+  return { id: e.id, topic: e.topic, q: String(e.question || '').trim(), ph: e.phrasings || [], tags: e.tags || [], html, x: text(html).slice(0, 240), links, error: e.error || 0 };
+}).filter(Boolean);
+for (const id of faqSrc.popular || []) if (!faqIds.has(id)) faqWarn(`popular: no entry "${id}"`);
+for (const g of faqSrc.synonyms || []) if (!Array.isArray(g) || g.length < 2 || g.some((x) => typeof x !== 'string' || !x.trim())) faqWarn(`synonyms: ${JSON.stringify(g)} must be a list of two or more words`);
+const faq = { hubUrl: HUB_URL, topics: faqSrc.topics, popular: faqSrc.popular || [], synonyms: faqSrc.synonyms || [], errors: ceAnchors, entries: faqEntries };
+
 /* ---------- assemble ---------- */
-const data = { site, start, ask, guides, guidelines, intro, updates, md, sim, qc, search, built: site.updated };
+const data = { site, start, ask: ASK_ON ? ask : null, guides, guidelines, intro, updates, md, sim, qc, search, faq, built: site.updated };
 
 const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 const IMG = /media\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg)/g;
@@ -259,7 +314,7 @@ function videosFor(json, variant) {
 
 const tpl = read('src/index.html');
 const css = read('src/styles.css');
-const js = ['src/core.js', 'src/art.js', 'src/components.js', 'src/pages.js', 'src/main.js'].map(read).join('\n');
+const js = ['src/core.js', 'src/art.js', 'src/components.js', 'src/faq.js', 'src/pages.js', 'src/main.js'].map(read).join('\n');
 const build = (variant) => {
   /* The page needs each video's address in this version only: drop the other versions' fields. */
   const videos = site.videos.map(({ file, claude, aliases, ...v }) => v);

@@ -263,5 +263,8 @@
       "poster": "media/posters/hive-tool.webp"
     }
   ],
-  "qmsAsOf": "2026-12-13"
+  "qmsAsOf": "2026-12-13",
+  "features": {
+    "askForm": false
+  }
 }

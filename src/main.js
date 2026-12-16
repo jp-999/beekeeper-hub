@@ -13,6 +13,7 @@
     <header class="top"><div class="top-in">
       <a class="brand" href="#home" aria-label="Beekeeper Hub, home">${BH.logo()}<span>Beekeeper Hub</span></a>
       <div class="top-search" role="search">${I('search', 20)}<input id="q" type="search" placeholder="Search the hub" aria-label="Search the hub" autocomplete="off" aria-controls="sr" aria-expanded="false"><kbd>/</kbd><div class="sr" id="sr" role="listbox" hidden></div></div>
+      ${D.faq && D.faq.entries.length ? `<a class="btn pri top-faq" href="#troubleshooting" data-faq-open title="FAQ: type your problem, get the answer (press ?)" aria-label="FAQ: type your problem and get the answer">${I('faq', 19)}<span>FAQ</span></a>` : ''}
       <nav class="top-links" aria-label="Quick links">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn ghost') : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</nav>
       <button class="theme-btn" id="theme" type="button">${I('moon', 20).replace('<svg ', '<svg class="ic-moon" ')}${I('sun', 20).replace('<svg ', '<svg class="ic-sun" ')}</button>
     </div></header>
@@ -27,7 +28,7 @@
   function fmtDate(s) { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
 
   BH.$('#rail').innerHTML = BH.GROUPS.map((g) => `<div class="rail-h">${esc(g.label)}</div>` + g.pages.map((id) => `<a class="nav-a" href="#${id}" data-page="${id}">${I(P[id].icon, 19)}<span>${esc(navName(id))}</span></a>`).join('')).join('') +
-    `<p class="rail-foot">${I('bulb', 14)} Press <b>/</b> to search the whole hub.</p>`;
+    `<p class="rail-foot">${I('bulb', 14)} Press <b>/</b> to search the whole hub${D.faq && D.faq.entries.length ? ', or <b>?</b> to ask the FAQ' : ''}.</p>`;
   /* ---------- light and dark ---------- */
   const tb = BH.$('#theme');
   const paintTheme = () => {
@@ -59,6 +60,9 @@
     const g = /^g(\d{1,2})(?:-(.+))?$/.exec(h);
     if (g && P['g' + g[1]]) return { id: 'g' + g[1], anchor: g[2] || '' };
     if (P[h]) return { id: h, anchor: '' };
+    /* An address that moved: a page switched off opens the page that replaces it. */
+    const al = BH.ALIAS && BH.ALIAS[h.split('/')[0]];
+    if (al && P[al]) return { id: al, anchor: '' };
     /* A link to a part of a page: #troubleshooting/-resetting-an-agent, or #record/step-6 for a guide's step. */
     const s = /^([\w-]+)\/(.+)$/.exec(h);
     if (s && P[s[1]]) return { id: s[1], anchor: s[2] };
@@ -110,6 +114,8 @@
 
   /* ---------- search ---------- */
   const q = BH.$('#q'), sr = BH.$('#sr');
+  /* A narrow phone has room for one word in the box, beside the FAQ button. */
+  if (root.matchMedia && root.matchMedia('(max-width: 420px)').matches) q.placeholder = 'Search';
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const IDX = D.search.map((e) => Object.assign({}, e, { nt: norm(e.t), nx: norm(e.x), np: norm(e.p || '') }));
   let hits = [], sel = -1;
@@ -132,16 +138,25 @@
     const from = Math.max(0, i - 50);
     return (from ? '…' : '') + x.slice(from, from + 150) + (x.length > from + 150 ? '…' : '');
   }
+  /* The FAQ's answers come first, then the hub's pages. Both forgive typos and filler words when the FAQ
+     script is there; without it, the plain word search above. */
+  const topicOf = (e) => ((D.faq && D.faq.topics.filter((t) => t.id === e.topic)[0]) || {}).label || '';
   function show() {
     const text = q.value.trim();
-    hits = find(text); sel = -1;
     const words = norm(text).split(/\s+/).filter(Boolean);
-    if (!text) { sr.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
-    sr.innerHTML = hits.length ? hits.map((e, i) => `<a href="#${esc(e.r)}" role="option" data-i="${i}"${e.a ? ` data-anchor="${esc(e.a)}"` : ''}><b>${mark(e.t, words)}</b><small>${esc(e.p || navName(e.r))}</small>${e.x ? `<span>${mark(snippet(e.x, words), words)}</span>` : ''}</a>`).join('') : `<p>Nothing found for “${esc(text)}”. Try fewer or other words.</p>`;
+    if (!text) { hits = []; sel = -1; sr.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    const fa = BH.faqTop ? BH.faqTop(text, 3) : null;
+    const pr = BH.faq ? BH.faq.hub(text) : null;
+    const answers = fa ? fa.items.map((e) => ({ r: 'troubleshooting', a: 'faq-' + e.id, t: e.q, x: e.x, p: 'Answer · ' + topicOf(e), faq: e })) : [];
+    const pages = pr ? (pr.mode === 'none' ? [] : pr.items) : find(text);
+    hits = answers.concat(pages.slice(0, 12 - answers.length)); sel = -1;
+    const hl = (s, e) => (e.faq && fa ? BH.faq.mark(s, fa.r.means) : pr ? BH.faq.mark(s, pr.means) : mark(s, words));
+    sr.innerHTML = hits.length ? hits.map((e, i) => `<a href="#${esc(e.r)}" role="option" data-i="${i}"${e.a ? ` data-anchor="${esc(e.a)}"` : ''}${e.faq ? ' class="sr-faq"' : ''}><b>${hl(e.t, e)}</b><small>${e.faq ? I('bulb', 12) + ' ' : ''}${esc(e.p || navName(e.r))}</small>${e.x ? `<span>${e.faq ? esc(e.x.slice(0, 150)) + (e.x.length > 150 ? '…' : '') : mark(snippet(e.x, words), words)}</span>` : ''}</a>`).join('') : `<p>Nothing found for “${esc(text)}”. Try fewer or other words.</p>`;
     sr.hidden = false; q.setAttribute('aria-expanded', 'true');
   }
   function open(i) {
     const e = hits[i]; if (!e) return;
+    if (e.faq && BH.faqMemo) { BH.faqMemo.pin = e.faq.id; BH.faqMemo.q = ''; BH.faqMemo.topic = ''; }
     if (typeof e.s === 'number') { BH.state.pos[e.r] = e.s; BH.state.pref.all = false; BH.save(); }
     if (e.a) pendingAnchor = e.a;
     close();
@@ -173,9 +188,27 @@
     d.showModal();
   });
 
+  /* The FAQ button (and the ? key): open the FAQ with its search box ready to type in. */
+  BH.openFaq = () => {
+    if (parse().id === 'troubleshooting' && BH.$('#faq-q')) {
+      const box = BH.$('.faq-box');
+      if (box) box.scrollIntoView({ block: 'center', behavior: BH.reduced() ? 'auto' : 'smooth' });
+      BH.$('#faq-q').focus({ preventScroll: true });
+      return;
+    }
+    BH.faqFocus = true;
+    root.location.hash = 'troubleshooting';
+  };
+  doc.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('[data-faq-open]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    BH.openFaq();
+  });
   doc.addEventListener('keydown', (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((doc.activeElement || {}).tagName || '');
     if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); q.focus(); }
+    if (e.key === '?' && !typing && !e.ctrlKey && !e.metaKey && BH.faqWidget) { e.preventDefault(); BH.openFaq(); }
   });
 
   BH.route(false);

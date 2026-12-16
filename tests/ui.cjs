@@ -139,45 +139,124 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await p.evaluate(() => { location.hash = 'record'; }); await p.waitForTimeout(200);
       await p.evaluate(() => { BH.state.pos.record = 0; BH.save(); });
 
-      /* Ask the QM team: the home and Help buttons open the guide, whose first action is the support form */
-      const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYu3n2uqVEV6b4ev-2yfLgqFAjzPxu8y4i0NQ-cXuBiV2i9Q/viewform';
-      await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(300);
-      const shotsOnHome = await p.evaluate(() => document.querySelectorAll('img[src*="media/ask/"]').length + performance.getEntriesByType('resource').filter((r) => /media\/ask\//.test(r.name)).length);
-      await p.click('.h-cta a[href="#ask"]'); await p.waitForTimeout(400);
-      const ask = await p.evaluate(() => {
-        const page = document.querySelector('#view .page'), go = [...page.querySelectorAll('a.ask-go')], r = go[0].getBoundingClientRect();
-        const first = page.querySelector('header.ph ~ * a, header.ph ~ * button, header.ph ~ a, header.ph ~ button');
-        return { hash: location.hash, h1: page.querySelector('h1').textContent, n: go.length, first: first === go[0], href: go[0].getAttribute('href'),
-          last: go[go.length - 1].getAttribute('href'), target: go[0].target, rel: go[0].rel, bottom: Math.round(r.bottom), vh: innerHeight,
-          noGlyph: go.every((x) => !/[\u2197\u2196\u2198\u2199]/.test(x.textContent)), newTab: go.every((x) => /\(opens in a new tab\)/.test(x.textContent)),
-          noQC: !/\bQC\b/.test(document.querySelector('#view').innerText), label: document.querySelector('#view').innerText.includes('Task feedback or a send-back'),
-          blur: (document.querySelector('#view').innerText.match(/crop or blur/gi) || []).length, gemini: document.querySelector('#view').innerText.includes('Gemini (New) is missing from the sidebar') };
-      });
-      ok(shotsOnHome === 0 && ask.hash === '#ask' && ask.h1 === 'Ask the QM team', L + 'Ask the QM team: the home button opens the guide; the home page loads none of its screenshots', shotsOnHome);
-      ok(ask.noGlyph && ask.newTab && ask.noQC && ask.label, L + 'Ask the QM team: no arrow glyph on the form buttons (new-tab text kept), the form\'s label "Task feedback or a send-back", and no QC', ask);
-      ok(ask.blur === 1 && ask.gemini, L + 'Ask the QM team: one privacy sentence for screenshots, and the Agent Gemini demo-account example', { blur: ask.blur, gemini: ask.gemini });
-      ok(ask.first && ask.n === 2 && ask.href === FORM && ask.last === FORM && ask.target === '_blank' && /noopener/.test(ask.rel) && /noreferrer/.test(ask.rel) && ask.bottom <= ask.vh,
-        L + `Ask the QM team: the first action is the support form, in a new tab, safely, above the fold (bottom ${ask.bottom}px of ${ask.vh}), and again at the end`, ask);
-      await p.goBack(); await p.waitForTimeout(400);
-      ok(await p.evaluate(() => !!document.querySelector('#view .hero2') && /^#?(home)?$/.test(location.hash)), L + 'Ask the QM team: Back returns to the home page');
-      await p.evaluate(() => { location.hash = 'help'; }); await p.waitForTimeout(300);
-      await p.click('.ask-card a[href="#ask"]'); await p.waitForTimeout(400);
-      ok((await p.evaluate(() => location.hash)) === '#ask', L + 'Ask the QM team: the Help card opens the guide');
-      const figs = await p.evaluate(async () => {
-        for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); }
-        await new Promise((r) => setTimeout(r, 400));
-        return [...document.querySelectorAll('.ask-shot img')].map((i) => ({ lazy: i.loading === 'lazy', w: i.naturalWidth, alt: i.alt.length, fit: i.getBoundingClientRect().width <= innerWidth }));
-      });
-      ok(figs.length === 6 && figs.every((f) => f.lazy && f.w === 660 && f.alt > 60 && f.fit), L + 'Ask the QM team: six real form screenshots, lazy-loaded, with alt text, inside the screen', figs);
-      await p.locator('.ask-zoom').first().click(); await p.waitForTimeout(250);
-      const zoomW = await p.evaluate(() => { const d = document.getElementById('zoom'); return d && d.open ? d.querySelector('img').naturalWidth : 0; });
-      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
-      ok(zoomW === 660 && !(await p.evaluate(() => document.getElementById('zoom').open)), L + 'Ask the QM team: a screenshot opens full size, and Esc closes it');
+      /* Ask the QM team: the home and Help buttons open the guide, whose first action is the support form.
+         While the form is switched off (site.json → features.askForm), the guide is hidden everywhere. */
+      const askOn = await p.evaluate(() => !!BH.data.ask);
+      if (askOn) {
+        const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfYu3n2uqVEV6b4ev-2yfLgqFAjzPxu8y4i0NQ-cXuBiV2i9Q/viewform';
+        await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(300);
+        const shotsOnHome = await p.evaluate(() => document.querySelectorAll('img[src*="media/ask/"]').length + performance.getEntriesByType('resource').filter((r) => /media\/ask\//.test(r.name)).length);
+        await p.click('.h-cta a[href="#ask"]'); await p.waitForTimeout(400);
+        const ask = await p.evaluate(() => {
+          const page = document.querySelector('#view .page'), go = [...page.querySelectorAll('a.ask-go')], r = go[0].getBoundingClientRect();
+          const first = page.querySelector('header.ph ~ * a, header.ph ~ * button, header.ph ~ a, header.ph ~ button');
+          return { hash: location.hash, h1: page.querySelector('h1').textContent, n: go.length, first: first === go[0], href: go[0].getAttribute('href'),
+            last: go[go.length - 1].getAttribute('href'), target: go[0].target, rel: go[0].rel, bottom: Math.round(r.bottom), vh: innerHeight,
+            noGlyph: go.every((x) => !/[\u2197\u2196\u2198\u2199]/.test(x.textContent)), newTab: go.every((x) => /\(opens in a new tab\)/.test(x.textContent)),
+            noQC: !/\bQC\b/.test(document.querySelector('#view').innerText), label: document.querySelector('#view').innerText.includes('Task feedback or a send-back'),
+            blur: (document.querySelector('#view').innerText.match(/crop or blur/gi) || []).length, gemini: document.querySelector('#view').innerText.includes('Gemini (New) is missing from the sidebar') };
+        });
+        ok(shotsOnHome === 0 && ask.hash === '#ask' && ask.h1 === 'Ask the QM team', L + 'Ask the QM team: the home button opens the guide; the home page loads none of its screenshots', shotsOnHome);
+        ok(ask.noGlyph && ask.newTab && ask.noQC && ask.label, L + 'Ask the QM team: no arrow glyph on the form buttons (new-tab text kept), the form\'s label "Task feedback or a send-back", and no QC', ask);
+        ok(ask.blur === 1 && ask.gemini, L + 'Ask the QM team: one privacy sentence for screenshots, and the Agent Gemini demo-account example', { blur: ask.blur, gemini: ask.gemini });
+        ok(ask.first && ask.n === 2 && ask.href === FORM && ask.last === FORM && ask.target === '_blank' && /noopener/.test(ask.rel) && /noreferrer/.test(ask.rel) && ask.bottom <= ask.vh,
+          L + `Ask the QM team: the first action is the support form, in a new tab, safely, above the fold (bottom ${ask.bottom}px of ${ask.vh}), and again at the end`, ask);
+        await p.goBack(); await p.waitForTimeout(400);
+        ok(await p.evaluate(() => !!document.querySelector('#view .hero2') && /^#?(home)?$/.test(location.hash)), L + 'Ask the QM team: Back returns to the home page');
+        await p.evaluate(() => { location.hash = 'help'; }); await p.waitForTimeout(300);
+        await p.click('.ask-card a[href="#ask"]'); await p.waitForTimeout(400);
+        ok((await p.evaluate(() => location.hash)) === '#ask', L + 'Ask the QM team: the Help card opens the guide');
+        const figs = await p.evaluate(async () => {
+          for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); }
+          await new Promise((r) => setTimeout(r, 400));
+          return [...document.querySelectorAll('.ask-shot img')].map((i) => ({ lazy: i.loading === 'lazy', w: i.naturalWidth, alt: i.alt.length, fit: i.getBoundingClientRect().width <= innerWidth }));
+        });
+        ok(figs.length === 6 && figs.every((f) => f.lazy && f.w === 660 && f.alt > 60 && f.fit), L + 'Ask the QM team: six real form screenshots, lazy-loaded, with alt text, inside the screen', figs);
+        await p.locator('.ask-zoom').first().click(); await p.waitForTimeout(250);
+        const zoomW = await p.evaluate(() => { const d = document.getElementById('zoom'); return d && d.open ? d.querySelector('img').naturalWidth : 0; });
+        await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+        ok(zoomW === 660 && !(await p.evaluate(() => document.getElementById('zoom').open)), L + 'Ask the QM team: a screenshot opens full size, and Esc closes it');
+        await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(250);
+        await p.fill('#q', 'support form'); await p.waitForTimeout(250);
+        const hitText = await p.evaluate(() => [...document.querySelectorAll('#sr a')].slice(0, 3).map((a) => a.textContent).join(' | '));
+        await p.locator('#sr a:not(.sr-faq)', { hasText: 'Ask the QM team' }).first().click(); await p.waitForTimeout(400);
+        ok(/Ask the QM team/.test(hitText) && /^#ask/.test(await p.evaluate(() => location.hash)), L + 'Ask the QM team: search finds it and opens the guide', hitText.slice(0, 120));
+      } else {
+        await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(300);
+        const off = await p.evaluate(() => ({ home: !!document.querySelector('.h-cta a[href="#ask"]'), menu: [...document.querySelectorAll('#rail a, #chips a, #tabs a')].some((a) => /#ask\b/.test(a.getAttribute('href') || '')) }));
+        await p.evaluate(() => { location.hash = 'help'; }); await p.waitForTimeout(300);
+        const help = await p.evaluate(() => ({ card: !!document.querySelector('.ask-card'), form: /Ask the QM team|A task I.m working on/.test(document.querySelector('#view').innerText) }));
+        await p.evaluate(() => { location.hash = 'ask'; }); await p.waitForTimeout(350);
+        const old = await p.evaluate(() => document.querySelector('#view h1').textContent);
+        await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(250);
+        await p.fill('#q', 'support form'); await p.waitForTimeout(250);
+        const hits = await p.evaluate(() => [...document.querySelectorAll('#sr a')].map((a) => a.getAttribute('href')));
+        await p.fill('#q', ''); await p.keyboard.press('Escape');
+        ok(!off.home && !off.menu && !help.card && !help.form && old === 'Get help' && !hits.includes('#ask'),
+          L + 'support form switched off: no Ask the QM team button, menu entry, Help card or search result, and its old address opens Get help', { off, help, old });
+      }
+
+      /* Troubleshooting FAQ: type a problem, the matching questions narrow as you type, the answer shows at once */
+      await p.evaluate(() => { BH.faqMemo.q = ''; BH.faqMemo.pin = ''; BH.faqMemo.topic = ''; location.hash = 'troubleshooting'; }); await p.waitForTimeout(350);
+      const f0 = await p.evaluate(() => { const r = document.querySelector('#faq-q').getBoundingClientRect(); return { box: r.bottom <= innerHeight, font: parseFloat(getComputedStyle(document.querySelector('#faq-q')).fontSize), popular: document.querySelectorAll('#faq-list li').length, topics: document.querySelectorAll('.faq-t').length, cap: document.querySelector('#faq-cap').textContent }; });
+      ok(f0.box && f0.font >= 16 && f0.popular >= 3 && f0.topics === 11 && /^Most asked · \d+ answers in all$/.test(f0.cap), L + 'FAQ: the search box is on the first screen, with the most asked questions and 11 topics', f0);
+      const about = (word) => (li) => { const e = BH.faq.byId(li.getAttribute('data-id')); const t = JSON.stringify([e.q, e.ph, e.tags]).toLowerCase(); return t.includes(word) || (word === 'gemini' && /\bmodel[ _]a\b/.test(t)); };
+      const faqState = () => p.evaluate((src) => { const about = eval(src); const lis = [...document.querySelectorAll('#faq-list li')]; return { n: +((document.querySelector('.faq-n') || {}).textContent || 0), shown: lis.length, gem: lis.every(about('gemini')), link: lis.every(about('link')), top: lis[0] && lis[0].getAttribute('data-id'), ans: (document.querySelector('.faq-ans:not([hidden]) h3') || {}).textContent || '', status: document.querySelector('#faq-status').textContent, empty: !document.querySelector('.faq-empty').hidden }; }, about.toString());
+      await p.click('#faq-q'); await p.keyboard.type('Gemini', { delay: 25 }); await p.waitForTimeout(250);
+      const g1 = await faqState();
+      await p.keyboard.type(' link', { delay: 25 }); await p.waitForTimeout(250);
+      const g2 = await faqState();
+      ok(g1.n > 0 && g1.gem && g2.n > 0 && g2.n < g1.n && g2.gem && g2.link, L + `FAQ: "Gemini" shows only Gemini questions (${g1.n}); "Gemini link" narrows them (${g2.n})`, { g1: g1.n, g2: g2.n });
+      ok(g2.ans && g2.top && g2.ans === (await p.evaluate((id) => BH.faq.byId(id).q, g2.top)), L + 'FAQ: the best answer shows while typing, under the list', g2.ans);
+      await p.fill('#faq-q', 'GEMNI LNK'); await p.waitForTimeout(250);
+      const g3 = await faqState();
+      ok(g3.top === g2.top && /Showing results for gemini link/.test(g3.status), L + 'FAQ: capitals and typos find the same answer, and the search says what it read', g3.status);
+      await p.fill('#faq-q', 'where do i find the gemini share link?'); await p.waitForTimeout(250);
+      ok((await faqState()).top === g2.top, L + 'FAQ: a whole question finds it too');
+      await p.fill('#faq-q', 'xyzzy quux'); await p.waitForTimeout(250);
+      const g4 = await faqState();
+      ok(g4.empty && g4.shown === 0 && /No results found/.test(await p.textContent('.faq-empty')), L + 'FAQ: no match says "No results found"');
+      await p.fill('#faq-q', 'recording'); await p.waitForTimeout(250);
+      await p.keyboard.press('ArrowDown'); await p.waitForTimeout(120);
+      const kb = await p.evaluate(() => ({ sel: document.querySelector('#faq-list li[aria-selected="true"]').getAttribute('data-i'), ans: document.querySelector('.faq-ans h3').textContent, q: document.querySelector('#faq-list li[aria-selected="true"] .faq-q').textContent }));
+      ok(kb.sel === '1' && kb.ans === kb.q, L + 'FAQ: the arrow keys move through the questions and show each answer', kb);
+      await p.locator('#faq-list li').nth(2).click(); await p.waitForTimeout(400);
+      const picked = await p.evaluate(() => ({ hash: location.hash, ans: document.querySelector('.faq-ans h3').textContent, q: document.querySelector('#faq-list li[aria-selected="true"] .faq-q').textContent, inView: document.querySelector('.faq-ans').getBoundingClientRect().top < innerHeight - 80 }));
+      ok(/^#troubleshooting\/faq-[a-z0-9-]+$/.test(picked.hash) && picked.ans === picked.q && picked.inView, L + 'FAQ: a click shows that answer, in view, with its own link', picked);
+      const go = await p.evaluate(() => document.querySelector('.faq-go a').getAttribute('href'));
+      await p.click('.faq-go a'); await p.waitForTimeout(450);
+      const opened = await p.evaluate(() => location.hash);
+      await p.goBack(); await p.waitForTimeout(500);
+      const back = await p.evaluate(() => ({ hash: location.hash, q: document.querySelector('#faq-q').value, ans: (document.querySelector('.faq-ans:not([hidden]) h3') || {}).textContent }));
+      ok(opened === go && back.q === 'recording' && back.ans === picked.ans && back.hash === picked.hash, L + 'FAQ: Open goes to the right page, and Back returns to the same search and answer', { go, opened, back });
+      await p.evaluate((h) => { BH.faqMemo.q = ''; BH.faqMemo.pin = ''; location.hash = h; }, 'troubleshooting/faq-' + g2.top); await p.waitForTimeout(450);
+      ok((await p.evaluate(() => (document.querySelector('.faq-ans:not([hidden]) h3') || {}).textContent)) === g2.ans, L + 'FAQ: a link to one answer opens it');
+      const speed = await p.evaluate(() => { const qs = ['g', 'ge', 'gem', 'gemi', 'gemin', 'gemini', 'gemini l', 'gemini li', 'gemini lin', 'gemini link', 'recrding stopped', 'pdf cut off', 'turn 1 typo', 'how do i rank the models', 'sxs tie']; const t = performance.now(); for (let k = 0; k < 3; k++) qs.forEach((q) => BH.faq.search(q + (k ? ' ' : ''))); return (performance.now() - t) / (qs.length * 3); });
+      ok(speed < 12, L + `FAQ: instant: ${speed.toFixed(2)} ms a keystroke on average`);
       await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(250);
-      await p.fill('#q', 'support form'); await p.waitForTimeout(250);
-      const hitText = await p.evaluate(() => [...document.querySelectorAll('#sr a')].slice(0, 3).map((a) => a.textContent).join(' | '));
-      await p.locator('#sr a', { hasText: 'Ask the QM team' }).first().click(); await p.waitForTimeout(400);
-      ok(/Ask the QM team/.test(hitText) && /^#ask/.test(await p.evaluate(() => location.hash)), L + 'Ask the QM team: search finds it and opens the guide', hitText.slice(0, 120));
+      await p.fill('#q', 'gemni link'); await p.waitForTimeout(250);
+      const topHit = await p.evaluate(() => { const a = document.querySelector('#sr a'); return a ? { faq: a.classList.contains('sr-faq'), t: a.querySelector('b').textContent } : null; });
+      await p.locator('#sr a.sr-faq').first().click(); await p.waitForTimeout(450);
+      ok(topHit && topHit.faq && (await p.evaluate(() => (document.querySelector('.faq-ans:not([hidden]) h3') || {}).textContent)) === topHit.t, L + 'FAQ: the hub\'s top search shows answers first, typos and all, and opens them', topHit);
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), L + 'FAQ: nothing wider than the screen');
+      /* The FAQ button in the header: on every page, labelled, and it opens the FAQ ready to type; so does the ? key */
+      await p.evaluate(() => { BH.faqMemo.q = ''; BH.faqMemo.pin = ''; location.hash = 'rubric'; }); await p.waitForTimeout(250);
+      const fbt = await p.evaluate(() => { const a = document.querySelector('.top-faq'), r = a.getBoundingClientRect(); return { shown: r.width > 0 && r.top >= 0 && r.right <= innerWidth, label: a.textContent.trim(), h: r.height }; });
+      await p.click('.top-faq'); await p.waitForTimeout(450);
+      const fo = await p.evaluate(() => ({ hash: location.hash, focus: (document.activeElement || {}).id }));
+      await p.evaluate(() => { document.activeElement.blur(); location.hash = 'checklist'; }); await p.waitForTimeout(250);
+      await p.keyboard.press('Shift+Slash'); await p.waitForTimeout(450);
+      const fk = await p.evaluate(() => ({ hash: location.hash, focus: (document.activeElement || {}).id }));
+      ok(fbt.shown && fbt.label === 'FAQ' && fbt.h >= 40 && fo.hash === '#troubleshooting' && fo.focus === 'faq-q' && fk.hash === '#troubleshooting' && fk.focus === 'faq-q',
+        L + 'FAQ: a labelled FAQ button in the header on every page opens it ready to type, and so does the ? key', { fbt, fo, fk });
+      ok(await p.evaluate(() => [...document.querySelectorAll('#rail a, #chips a')].some((a) => a.textContent.trim() === 'FAQ & troubleshooting')), L + 'FAQ: the menu names it "FAQ & troubleshooting"');
+      /* Quick-Self Help on the home page: right after Ask the QM team, sparkling, and it opens the FAQ ready to type */
+      await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(350);
+      const qs = await p.evaluate(() => { const a = document.querySelector('.h-cta .h-self'), prev = a && a.previousElementSibling; return a && { text: a.textContent.trim(), href: a.getAttribute('href'), afterAsk: !!prev && (BH.data.ask ? prev.classList.contains('h-ask') : prev.getAttribute('href') === '#task'), sparks: a.querySelectorAll('.h-spark i').length, shine: !!a.querySelector('.h-self-shine'), h: a.getBoundingClientRect().height, bees: a.querySelectorAll('.h-bees.flying .h-bee').length, flying: [...a.querySelectorAll('.h-bee')].every((x) => x.getAnimations().length > 0) }; });
+      await p.click('.h-cta .h-self'); await p.waitForTimeout(450);
+      const qo = await p.evaluate(() => ({ hash: location.hash, focus: (document.activeElement || {}).id }));
+      ok(qs && qs.text === 'Quick-Self Help' && qs.href === '#troubleshooting' && qs.afterAsk && qs.sparks === 4 && qs.shine && qs.bees === 2 && qs.flying && qs.h >= 44 && qo.hash === '#troubleshooting' && qo.focus === 'faq-q',
+        L + 'Quick-Self Help: on the home page after Ask the QM team (or I’m doing a task while the form is off), shining and sparkling with two bees buzzing round it, opens FAQ & troubleshooting ready to type', { qs, qo });
 
       /* Common errors: one tickable row per error, like the checklist */
       await p.evaluate(() => { location.hash = 'common-errors'; }); await p.waitForTimeout(300);
@@ -245,6 +324,9 @@ const isMedia = (t) => /Failed to load resource/.test(t);
   for (let k = 0; k < 5; k++) { await q.click('.nav-steps .btn.pri'); await q.waitForTimeout(60); }
   const shown = await q.evaluate(() => { const svg = [...document.querySelectorAll('.step .smap svg.sm-wide')][0]; return [...svg.querySelectorAll('.sm-road, .sm-in')].every((x) => getComputedStyle(x).strokeDashoffset === '0px' || getComputedStyle(x).strokeDasharray === 'none') && !svg.querySelector('animateMotion'); });
   ok(shown, 'less motion: the story map is drawn in full, and its bee keeps still');
+  await q.evaluate(() => { location.hash = 'home'; }); await q.waitForTimeout(400);
+  const still = await q.evaluate(() => { const bs = [...document.querySelectorAll('.h-self .h-bee')].filter((x) => getComputedStyle(x).display !== 'none'); return { shown: bs.length, moving: bs.some((x) => x.getAnimations().length), flying: !!document.querySelector('.h-bees.flying') }; });
+  ok(still.shown === 1 && !still.moving && !still.flying, 'less motion: one Quick-Self Help bee sits still on the corner', still);
   await rm.close();
 
   /* every version plays its videos in the page; the Claude version plays its own copies */
