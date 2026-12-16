@@ -1174,6 +1174,15 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
 @keyframes selfTwinkle { 0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; } 15% { transform: scale(1.2) rotate(45deg); opacity: 1; } 35% { transform: scale(.9) rotate(90deg); opacity: 1; } 55% { transform: scale(0) rotate(150deg); opacity: 0; } }
 @media print { .h-spark, .h-self-shine, .h-self::after { display: none !important; } }
 
+/* The Quick-Self Help bees. Still (less motion): one bee on the top corner. Flying: both, moved by script. */
+.h-bees { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.h-bee { position: absolute; top: -21px; right: -10px; width: 30px; height: 26px; }
+.h-bee.b2 { display: none; }
+.h-bees.flying .h-bee { top: 0; left: 0; right: auto; will-change: transform; }
+.h-bees.flying .h-bee.b2 { display: block; }
+.h-bee .bee { filter: none; }
+@media print { .h-bees { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -1491,6 +1500,35 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
     [[22, 0, 1], [48, 260, .8], [34, 520, 1.15], [62, 780, .9]].forEach(([top, delay, size]) => box.insertAdjacentHTML('beforeend', `<span style="top:${top}vh;--d:${delay}ms;--s:${size}">${BH.art.bee()}</span>`));
     doc.body.appendChild(box);
     setTimeout(() => box.remove(), 4200);
+  };
+
+  /* Two bees buzz around the home page's Quick-Self Help button: one loops all the way round it, turning to face
+     where it flies, the other hovers in a figure-eight above its corner. Their paths follow the button's size, so they
+     fit a computer and a phone alike. With less motion asked for, one bee just sits on the corner. */
+  BH.selfBees = (btn) => {
+    const box = btn && BH.$('.h-bees', btn);
+    if (!box || BH.reduced() || !btn.animate) return;
+    const b1 = BH.$('.b1', box), b2 = BH.$('.b2', box);
+    let anims = [];
+    const fly = () => {
+      const w = btn.offsetWidth, h = btn.offsetHeight;
+      if (!w) return;
+      anims.forEach((a) => a.cancel());
+      const S = 30, SH = S * 56 / 64, f = (n) => n.toFixed(1);
+      const rx = w / 2 + 22, ry = h / 2 + 19, cx = w / 2 - S / 2, cy = h / 2 - SH / 2, loop = [], hover = [];
+      for (let i = 0; i <= 72; i++) {
+        const t = i / 72, a = -Math.PI / 2 + t * 2 * Math.PI;
+        loop.push({ offset: t, transform: `translate(${f(cx + rx * Math.cos(a))}px, ${f(cy + ry * Math.sin(a) + Math.sin(t * Math.PI * 16) * 2.2)}px) scaleX(${Math.sin(a) < 0 ? 1 : -1})` });
+      }
+      for (let i = 0; i <= 40; i++) {
+        const t = i / 40, a = t * 2 * Math.PI;
+        hover.push({ offset: t, transform: `translate(${f(w - 58 + 16 * Math.sin(a))}px, ${f(-SH + 2 + 6 * Math.sin(2 * a))}px) scaleX(${Math.cos(a) >= 0 ? 1 : -1})` });
+      }
+      anims = [b1.animate(loop, { duration: 7200, iterations: Infinity }), b2.animate(hover, { duration: 2600, iterations: Infinity })];
+    };
+    box.classList.add('flying');
+    fly();
+    if ('ResizeObserver' in root) { let last = btn.offsetWidth; const beeSize = new root.ResizeObserver(() => { if (btn.offsetWidth !== last) { last = btn.offsetWidth; fly(); } }); beeSize.observe(btn); }
   };
 
   BH.callout = (c) => `<div class="callout ${esc(c.kind || 'note')}">${c.title ? `<h3>${esc(c.title)}</h3>` : ''}<p>${BH.rich(c.text)}</p></div>`;
@@ -2352,7 +2390,7 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
           <div class="h-copy">
             <h1>Your Beekeeper task, one clear step at a time.</h1>
             <p>Set up, run the chats on your phone, rate, and check, with a video, a picture or an example at every step.</p>
-            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a><a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a>${D.faq && D.faq.entries.length ? `<a class="btn big h-self" href="#troubleshooting" data-faq-open aria-label="Quick-Self Help: FAQ & troubleshooting" title="FAQ & troubleshooting: type your problem, get the answer"><span class="h-self-shine" aria-hidden="true"></span>${I('faq', 21)}<span>Quick-Self Help</span><span class="h-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></a>` : ''}</div>
+            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a><a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a>${D.faq && D.faq.entries.length ? `<a class="btn big h-self" href="#troubleshooting" data-faq-open aria-label="Quick-Self Help: FAQ & troubleshooting" title="FAQ & troubleshooting: type your problem, get the answer"><span class="h-self-shine" aria-hidden="true"></span>${I('faq', 21)}<span>Quick-Self Help</span><span class="h-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="h-bees" aria-hidden="true"><span class="h-bee b1">${BH.art.bee()}</span><span class="h-bee b2">${BH.art.bee()}</span></span></a>` : ''}</div>
             <p class="h-sub">${D.faq && D.faq.entries.length ? `<a href="#troubleshooting">${I('search', 16)} Got a problem? Type it, get the answer</a>` : ''}${wr ? BH.ext(wr.url, `${I('meet', 16)} Stuck? Ask a QM live in the War Room`) : ''}</p>
           </div>
           <div class="h-art">${BH.art.hero()}</div>
@@ -2394,6 +2432,7 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
           <div class="upd">${D.updates.slice(0, 3).map((u, i) => `<a href="#updates" data-anchor="u-${i}"><time>${esc(u.date)}</time><span>${esc(u.title)}</span></a>`).join('')}</div>
         </section>`;
       BH.art.play(BH.$('.hero-art', host));
+      if (BH.selfBees) BH.selfBees(BH.$('.h-self', host));
     }
   };
 

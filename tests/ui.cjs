@@ -235,11 +235,11 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       ok(await p.evaluate(() => [...document.querySelectorAll('#rail a, #chips a')].some((a) => a.textContent.trim() === 'FAQ & troubleshooting')), L + 'FAQ: the menu names it "FAQ & troubleshooting"');
       /* Quick-Self Help on the home page: right after Ask the QM team, sparkling, and it opens the FAQ ready to type */
       await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(350);
-      const qs = await p.evaluate(() => { const a = document.querySelector('.h-cta .h-self'), prev = a && a.previousElementSibling; return a && { text: a.textContent.trim(), href: a.getAttribute('href'), afterAsk: !!prev && prev.classList.contains('h-ask'), sparks: a.querySelectorAll('.h-spark i').length, shine: !!a.querySelector('.h-self-shine'), h: a.getBoundingClientRect().height }; });
+      const qs = await p.evaluate(() => { const a = document.querySelector('.h-cta .h-self'), prev = a && a.previousElementSibling; return a && { text: a.textContent.trim(), href: a.getAttribute('href'), afterAsk: !!prev && prev.classList.contains('h-ask'), sparks: a.querySelectorAll('.h-spark i').length, shine: !!a.querySelector('.h-self-shine'), h: a.getBoundingClientRect().height, bees: a.querySelectorAll('.h-bees.flying .h-bee').length, flying: [...a.querySelectorAll('.h-bee')].every((x) => x.getAnimations().length > 0) }; });
       await p.click('.h-cta .h-self'); await p.waitForTimeout(450);
       const qo = await p.evaluate(() => ({ hash: location.hash, focus: (document.activeElement || {}).id }));
-      ok(qs && qs.text === 'Quick-Self Help' && qs.href === '#troubleshooting' && qs.afterAsk && qs.sparks === 6 && qs.shine && qs.h >= 44 && qo.hash === '#troubleshooting' && qo.focus === 'faq-q',
-        L + 'Quick-Self Help: on the home page after Ask the QM team, with its shine and six sparkles, opens FAQ & troubleshooting ready to type', { qs, qo });
+      ok(qs && qs.text === 'Quick-Self Help' && qs.href === '#troubleshooting' && qs.afterAsk && qs.sparks === 4 && qs.shine && qs.bees === 2 && qs.flying && qs.h >= 44 && qo.hash === '#troubleshooting' && qo.focus === 'faq-q',
+        L + 'Quick-Self Help: on the home page after Ask the QM team, shining and sparkling with two bees buzzing round it, opens FAQ & troubleshooting ready to type', { qs, qo });
 
       /* Common errors: one tickable row per error, like the checklist */
       await p.evaluate(() => { location.hash = 'common-errors'; }); await p.waitForTimeout(300);
@@ -307,6 +307,9 @@ const isMedia = (t) => /Failed to load resource/.test(t);
   for (let k = 0; k < 5; k++) { await q.click('.nav-steps .btn.pri'); await q.waitForTimeout(60); }
   const shown = await q.evaluate(() => { const svg = [...document.querySelectorAll('.step .smap svg.sm-wide')][0]; return [...svg.querySelectorAll('.sm-road, .sm-in')].every((x) => getComputedStyle(x).strokeDashoffset === '0px' || getComputedStyle(x).strokeDasharray === 'none') && !svg.querySelector('animateMotion'); });
   ok(shown, 'less motion: the story map is drawn in full, and its bee keeps still');
+  await q.evaluate(() => { location.hash = 'home'; }); await q.waitForTimeout(400);
+  const still = await q.evaluate(() => { const bs = [...document.querySelectorAll('.h-self .h-bee')].filter((x) => getComputedStyle(x).display !== 'none'); return { shown: bs.length, moving: bs.some((x) => x.getAnimations().length), flying: !!document.querySelector('.h-bees.flying') }; });
+  ok(still.shown === 1 && !still.moving && !still.flying, 'less motion: one Quick-Self Help bee sits still on the corner', still);
   await rm.close();
 
   /* every version plays its videos in the page; the Claude version plays its own copies */

@@ -1160,3 +1160,12 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
 @keyframes selfShine { 0% { transform: translateX(0) skewX(-20deg); opacity: 0; } 6% { opacity: 1; } 32% { transform: translateX(440%) skewX(-20deg); opacity: 0; } 100% { transform: translateX(440%) skewX(-20deg); opacity: 0; } }
 @keyframes selfTwinkle { 0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; } 15% { transform: scale(1.2) rotate(45deg); opacity: 1; } 35% { transform: scale(.9) rotate(90deg); opacity: 1; } 55% { transform: scale(0) rotate(150deg); opacity: 0; } }
 @media print { .h-spark, .h-self-shine, .h-self::after { display: none !important; } }
+
+/* The Quick-Self Help bees. Still (less motion): one bee on the top corner. Flying: both, moved by script. */
+.h-bees { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.h-bee { position: absolute; top: -21px; right: -10px; width: 30px; height: 26px; }
+.h-bee.b2 { display: none; }
+.h-bees.flying .h-bee { top: 0; left: 0; right: auto; will-change: transform; }
+.h-bees.flying .h-bee.b2 { display: block; }
+.h-bee .bee { filter: none; }
+@media print { .h-bees { display: none !important; } }
