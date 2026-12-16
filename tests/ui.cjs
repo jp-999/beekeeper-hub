@@ -28,7 +28,7 @@ const isMedia = (t) => /Failed to load resource/.test(t);
         const r = await p.evaluate(() => ({ len: document.querySelector('#view').textContent.trim().length, over: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
         if (r.len < 200 || r.over > 1) bad.push(`${id}: ${r.len} chars, ${r.over}px too wide`);
       }
-      ok(pages.length >= 33 && !bad.length, L + `all ${pages.length} pages render and fit`, bad.length ? bad : undefined);
+      ok(pages.length >= 36 && !bad.length, L + `all ${pages.length} pages render and fit`, bad.length ? bad : undefined);
       if (file !== 'index.html') { await ctx.close(); continue; }
 
       /* the home page: the hero picture plays, and Start now walks a newcomer through */
@@ -56,16 +56,25 @@ const isMedia = (t) => /Failed to load resource/.test(t);
 
       /* Play the user: one conversation, built up a turn at a time */
       await p.evaluate(() => { location.hash = 'role'; }); await p.waitForTimeout(300);
-      ok(/Step 1 of 13/.test(await p.textContent('.prog')) && await p.locator('.step .smap.si').count() === 1, L + 'Play the user opens on what the task gives you');
+      const ing = await p.evaluate(() => ({ short: document.querySelectorAll('#view .short').length, race: [...document.querySelectorAll('.step .race-fig svg.race')].filter((x) => getComputedStyle(x).display !== 'none').length, on: document.querySelectorAll('.step .race-why li:not(.opt) svg.ri').length, opt: document.querySelectorAll('.step .race-why li.opt svg.ri').length, kinds: new Set([...document.querySelectorAll('.step .race-why svg.ri')].map((x) => x.getAttribute('class'))).size }));
+      const led = await p.evaluate(() => ({ sw: document.querySelectorAll('#view .mode, #view .prog, #view .dots').length, first: (document.querySelector('.stepper .step > :first-child') || {}).className || '', w: Math.round((document.querySelector('.step-pic') || document.body).getBoundingClientRect().width), col: Math.round(document.querySelector('#view .page').getBoundingClientRect().width) }));
+      ok(await p.locator('#view .next-card').count() === 0 && led.sw === 0 && led.first === 'step-pic' && led.w >= Math.min(900, led.col - 4), L + `Play the user: no switch, bar or dots; the picture comes first, ${led.w}px wide`, led);
+      ok(/Step 1 of 14/.test(await p.textContent('.step-count')) && ing.short === 0 && ing.race === 1 && ing.on === 4 && ing.opt === 3 && ing.kinds === 7, L + 'Play the user opens on the race: one picture of the course, 7 icons each with its why (4 always, 3 only in some tasks), and no "In short"', ing);
+      await p.click('.nav-steps .btn.pri'); await p.waitForTimeout(250);
+      const plan = await p.evaluate(() => { const svg = [...document.querySelectorAll('.step .smap svg.sm-wide, .step .smap svg.sm-tall')].filter((x) => getComputedStyle(x).display !== 'none')[0]; return { ghosts: svg.querySelectorAll('.sm-ghost').length, labels: svg.querySelectorAll('.sm-l').length, plain: document.querySelectorAll('.step .plain li').length, flags: svg.querySelectorAll('.sm-flag').length, ahead: svg.querySelectorAll('.sm-flag.ahead').length }; });
+      ok(plan.ghosts >= 7 && plan.labels >= 9 && plan.plain === 4 && plan.flags === 5 && plan.ahead === 4, L + 'Play the user step 2: the road to plan, Turn 1 placed and the rest empty but labelled, with the start flag, 3 milestone flags and the goal flag', plan);
+      await p.click('.nav-steps .btn.pri'); await p.waitForTimeout(250);
+      ok(await p.locator('.step .two .two-row').count() === 3 && /Push back/.test(await p.textContent('.step .two')) && /Reinforce/.test(await p.textContent('.step .two')), L + 'Play the user step 3: the two-step, with push back and reinforce');
       await p.click('.nav-steps .btn.pri'); await p.waitForTimeout(250);
       const ghosts2 = await p.evaluate(() => [...document.querySelectorAll('.step .smap svg.sm-wide, .step .smap svg.sm-tall')].filter((x) => getComputedStyle(x).display !== 'none')[0].querySelectorAll('.sm-ghost').length);
-      ok(/Turn 1 is copied exactly/.test(await p.textContent('.step .sm-rule')) && ghosts2 > 0, L + 'Play the user step 2: Turn 1, its rule in red, the road ahead still empty', ghosts2);
-      for (let k = 0; k < 11; k++) { await p.click('.nav-steps .btn.pri'); await p.waitForTimeout(80); }
+      ok(/Turn 1 is copied exactly/.test(await p.textContent('.step .sm-rule')) && ghosts2 > 0, L + 'Play the user step 4: Turn 1, its rule in red, the road ahead still empty', ghosts2);
+      for (let k = 0; k < 6; k++) { await p.click('.nav-steps .btn.pri'); await p.waitForTimeout(80); }
+      await p.waitForTimeout(200);
+      const drifts = await p.evaluate(() => [...document.querySelectorAll('.step .smap svg')].filter((x) => getComputedStyle(x).display !== 'none')[0].querySelectorAll('.sm-k-off').length);
+      ok(/Reinforce/.test(await p.textContent('.step h2')) && /Reinforce:/.test(await p.textContent('.step .two-line')) && drifts === 1, L + 'Play the user step 10: one drift, one push back, then a reinforce', drifts);
+      for (let k = 0; k < 4; k++) { await p.click('.nav-steps .btn.pri'); await p.waitForTimeout(80); }
       await p.waitForTimeout(300);
-      ok(/Step 13 of 13/.test(await p.textContent('.prog')) && await p.locator('.step .sm-done span').count() === 4 && /Muse/.test(await p.textContent('.step .callout')), L + 'Play the user step 13: four checks, and the Muse share-link note');
-      await p.click('[data-mode="all"]'); await p.waitForTimeout(250);
-      ok(await p.locator('.all .step').count() === 13 && await p.locator('.all .step .smap').count() === 13, L + 'Play the user, all steps: 13 steps, each with its map');
-      await p.click('[data-mode="one"]'); await p.waitForTimeout(150);
+      ok(/Step 14 of 14/.test(await p.textContent('.step-count')) && await p.locator('#view .next-card').count() === 1 && /Record the conversation/.test(await p.textContent('#view .next-card')) && await p.locator('.step .sm-done span').count() === 4 && /Muse/.test(await p.textContent('.step .callout')), L + 'Play the user step 14: four checks, and the Muse share-link note');
       await p.evaluate(() => { localStorage.clear(); location.hash = 'record'; }); await p.reload(); await p.waitForTimeout(300);
       await p.click('[data-mode="all"]'); await p.waitForTimeout(250);
       ok(await p.locator('.all a[href="#role"]').count() >= 1, L + 'Record links to Play the user');
@@ -136,6 +145,27 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await p.evaluate(() => { location.hash = 'troubleshooting/resetting-an-agent'; }); await p.waitForTimeout(700);
       const sec = await p.evaluate(() => { const el = document.getElementById('resetting-an-agent'); if (!el) return 'missing'; const t = el.getBoundingClientRect().top; return t > -5 && t < innerHeight * 0.6 ? 'in view' : 'off screen (' + Math.round(t) + ')'; });
       ok(/Finish, stop/.test(stepTitle) && sec === 'in view', L + `section links: #record/step-6 opens "${stepTitle.trim().slice(0, 28)}", the reset section is ${sec}`);
+      /* Troubleshooting: an issue has its own page and menu entry, and its screenshots are large */
+      const ts = await p.evaluate(() => ({ cur: (document.querySelector('#rail [aria-current="page"], #chips [aria-current="page"]') || {}).textContent || '', issues: BH.GROUPS.filter((g) => g.id === 'fix')[0].pages.length, shots: [...document.querySelectorAll('.ts .md img')].map((im) => Math.round(im.getBoundingClientRect().width)), col: Math.round(document.querySelector('.ts').getBoundingClientRect().width) }));
+      ok(/Reset an agent/.test(ts.cur) && ts.issues >= 3 && ts.shots.length === 3 && ts.shots.every((w) => w >= Math.min(700, ts.col - 2)), L + `Troubleshooting: ${ts.issues} issues in the menu, the reset page shows ${ts.shots.length} screenshots at ${ts.shots.join(', ')}px`);
+      await p.locator('.ts .md img').first().click(); await p.waitForTimeout(250);
+      const tsZoom = await p.evaluate(() => { const d = document.getElementById('zoom'); return !!(d && d.open && d.querySelector('img').naturalWidth >= 1000); });
+      await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+      await p.evaluate(() => { location.hash = 'troubleshooting/resetting-an-agent/muse'; }); await p.waitForTimeout(500);
+      const sub = await p.evaluate(() => { const el = document.querySelector('.ts #muse'); if (!el) return 'missing'; const t = el.getBoundingClientRect().top; return t > -5 && t < innerHeight * 0.6 ? 'in view' : 'off screen'; });
+      ok(tsZoom && sub === 'in view', L + `Troubleshooting: a screenshot opens full size, and #troubleshooting/resetting-an-agent/muse is ${sub}`);
+      /* Can't open Agent Gemini: a numbered list of things to try, each with a tick box and a phone tag */
+      await p.evaluate(() => { location.hash = 'troubleshooting/can-39-t-see-or-open-agent-gemini'; }); await p.waitForTimeout(400);
+      const fix = await p.evaluate(() => ({ n: document.querySelectorAll('.ts ol > li.chk').length, tags: [...document.querySelectorAll('.ts ol > li.chk .chk-l')].map((x) => x.textContent.trim()).filter((x) => /^(Any phone|Android|iPhone|Last resort)$/.test(x)).length, android: [...document.querySelectorAll('.ts ol > li.chk .chk-l')].filter((x) => x.textContent.trim() === 'Android').length, reset: !!document.querySelector('.ts ol a[href="#troubleshooting/resetting-an-agent"]'), open: !!document.querySelector('.ts a[href="#g2-opening-agent-gemini-gemini-new"]'), survey: !!document.querySelector('.ts a[href*="docs.google.com/forms"]') }));
+      ok(fix.n === 12 && fix.tags === 12 && fix.android === 2 && fix.reset && fix.open && fix.survey, L + `Can't open Agent Gemini: ${fix.n} things to try with a phone tag each, links to the reset page and to opening Agent Gemini, and the survey`, fix);
+      /* The Link and PDF flow chart: a column per agent with its own Yes and No, one PDF step, the 1:1 check, the end */
+      await p.evaluate(() => { location.hash = 'troubleshooting/conversation-link-and-pdf'; }); await p.waitForTimeout(500);
+      const fc = await p.evaluate(() => { const q = (s) => document.querySelectorAll('.fc ' + s).length; return { lanes: q('.fc-lane'), yn: [...document.querySelectorAll('.fc-lane')].map((l) => l.querySelectorAll('.fc-yes').length + '' + l.querySelectorAll('.fc-no').length).join(' '), copy: (document.querySelector('.fc-step [data-copy]') || { getAttribute: () => '' }).getAttribute('data-copy') === (document.querySelector('.fc-prompt') || {}).textContent, stop: q('.fc-stop'), stopOnNo: q('.fc-lane:nth-child(2) .fc-no .fc-stop'), step: q('.fc-step'), asks: q('.fc-ask'), end: q('.fc-end'), loop: q('.fc-loop'), over: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+      const lp = await p.evaluate(() => ({ first: (document.querySelector('.ts .md > :first-child') || {}).className || '', warn: (document.querySelector('.ts .callout.warn a') || { getAttribute: () => '' }).getAttribute('href'), qa: [...document.querySelectorAll('.ts .qa-n')].map((x) => x.textContent).join(','), title: getComputedStyle(document.querySelector('#common-questions')).backgroundColor, muse: document.querySelectorAll('.ts .md > ol > li').length }));
+      ok(/callout warn/.test(lp.first) && lp.warn === '#role/step-14' && lp.qa === '1,2,3' && /rgba\(0, 0, 0, 0\)|transparent/.test(lp.title) && lp.muse === 4, L + `Link and PDF: the "finished?" warning comes first and opens Play the user's last step, ${lp.qa.split(',').length} numbered questions with no box, ${lp.muse} Muse steps`, lp);
+      await p.click('.fc-lane .fc-ask a'); await p.waitForTimeout(400);
+      const fcLink = await p.evaluate(() => { const el = document.querySelector('.ts #muse-get-a-shareable-link'); if (!el) return 'missing'; const t = el.getBoundingClientRect().top; return t > -5 && t < innerHeight * 0.6 ? 'in view' : 'off screen'; });
+      ok(fc.lanes === 3 && fc.yn === '11 11 01' && fc.copy && fc.stop === 1 && fc.stopOnNo === 1 && fc.step === 1 && fc.asks === 3 && fc.end === 1 && fc.loop === 1 && fc.over <= 1 && fcLink === 'in view', L + `Link and PDF flow chart: ${fc.lanes} agents (Dots goes straight to No), ${fc.step} PDF step with its prompt and a Copy button, the Muse link is ${fcLink}`, fc);
       await p.evaluate(() => { location.hash = 'record'; }); await p.waitForTimeout(200);
       await p.evaluate(() => { BH.state.pos.record = 0; BH.save(); });
 
@@ -222,7 +252,7 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       ok(/Two models/.test(await p.textContent('#track')) && /Step 1 of 12/.test(await p.textContent('#track .prog')), L + 'UK: two models, 12 steps');
 
       if (vp.mobile) {
-        ok(await p.locator('.tabs a').count() === 5 && await p.isVisible('.tabs'), L + 'phone: five tabs at the bottom');
+        ok(await p.locator('.tabs a').count() === 6 && await p.isVisible('.tabs'), L + 'phone: six tabs at the bottom');
         await p.click('.tabs a[data-group="rate"]'); await p.waitForTimeout(250);
         ok(await p.evaluate(() => location.hash) === '#satisfaction' && await p.locator('.chips a').count() === 5, L + 'phone: a tab opens its section, with its pages as chips');
       }

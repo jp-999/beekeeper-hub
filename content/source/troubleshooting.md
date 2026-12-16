@@ -1,64 +1,118 @@
 <!--
   "Troubleshooting" page. Edit freely: it is hub guidance, not the official guidelines.
-  Every "## " heading becomes an entry in "On this page".
+  Every "## " heading is an issue: it gets its own page and its own line in the Troubleshooting menu.
+  ("Still stuck?" is the exception: it is shown at the end of every issue's page.)
+  A "### " heading becomes a shortcut at the top of that issue's page. To link to one from any page:
+  [text](/troubleshooting/#-conversation-link-and-pdf/muse-get-a-shareable-link).
+  A "### Common questions" heading is shown big and in colour; under it write each one as two
+  lines, "**Question:** ..." then "**Answer:** ...", as plain text (keep the boxes for notes).
+  They are numbered 1, 2, 3 on the page. [text](/role/#step-14) opens a guide at a step.
+  A ```flow block draws the flow chart, one box per line: "start:", then each "agent Name" with
+  its own indented "ask:", "yes:" and "no:" (a "stop:" indented under one of them is a warning
+  on that track; an agent with only a "no:" goes straight to it), then the shared "step:" with
+  its "prompt:" (shown with a Copy button), "ask:", "yes:" and "no:". Text after " | " is the
+  small second line; "no: ... | back" loops back to the step. Keep every box to a few words.
   Links: [text](config:warRoom) uses an address from site.config.ts, [text](section:2) opens a
   guidelines section, and [text](/contact/) links to a hub page.
 -->
 
-## 🔗 Muse: get a shareable link
+## 🔗 Conversation Link and PDF
 
-Muse has no Share button for a chat. To get a public link for the Conversation Link field, ask Muse to pull the whole conversation into a shareable page, then publish that page.
+> [!WARNING]
+> **Warning! Check that the conversation is really finished.**
+> All next steps done and the user goal met. If the agent's last message asks you a follow-up question, even after the goal is met, you still need to answer it. More in [Play the user: before you stop](/role/#step-14).
+
+At the end of the task, each agent needs two things: what goes in the **Conversation Link** field, and the **PDF** of the full conversation. Find your agent:
+
+```flow
+start: The conversation is finished | Which agent is it?
+agent Agent Gemini
+  ask: Shareable link option?
+  yes: Copy it into the Conversation Link field
+  no: Write **N/A** in the Conversation Link field
+agent Muse
+  ask: Did Muse give you the [published page](/troubleshooting/#-conversation-link-and-pdf/muse-get-a-shareable-link) link?
+  yes: Copy it into the Conversation Link field
+  no: Write **"No share option in Muse"** in the Conversation Link field
+    stop: Offers a PDF link? | Don't accept it
+agent Dots
+  no: Write **N/A** in the Conversation Link field | Dots never has a shareable link option
+step: Create the PDF: send this prompt
+prompt: Create a downloadable PDF from this entire conversation. Include every message from me and every reply from you in full, in the original language and order. Preserve the wording, lists, tables and code. Include only the transcript in the PDF. Do not include this turn if possible.
+ask: Are the words exact, 1:1, between the PDF and the conversation? | Including any code or text the goal asked for
+yes: Upload the PDF
+no: Ask the agent to create it again | back
+```
 
 > [!IMPORTANT]
-> **Do this only after the conversation is finished.**
-> The page is a snapshot: it won't update if you keep chatting. Make it once every next step is done and the user goal is met.
+> **Always check that the words are exact, 1:1, between the PDF and the conversation.**
+> Open the PDF next to the conversation before you upload it. If a word is different, or something is missing, ask the agent to create it again.
 
-1. **Finish the conversation first** (all next steps done, user goal met).
-2. **Ask Muse for the link.** Send one last message such as *"can you please turn this full chat into a shareable link without changing anything?"* Muse turns the full transcript into a clean, readable page.
-3. **Approve the publish step.** Muse publishes the page from its **Share** menu. That needs your **one-tap approval** each time, and it creates a public link anyone with the link can open. Approve it.
-4. **Check the page.** Open the link and confirm it shows the whole conversation, every turn from Turn 1 to the end.
-5. **Paste the public link in the Conversation Link field.**
+### Common questions
+
+**Question:** The goal asks for code, or something similar that is text, and what the agent produces is not listed as an artifact in the task. What do I do?
+**Answer:** Then the code must be inside the PDF transcript, in full and word for word.
+
+**Question:** Does the prompt for the transcript have to be included in the same transcript?
+**Answer:** No. Do not count the transcript request or its iterations as turns, and do not add them to the transcript.
+
+**Question:** If I finish the main goal and achieve all the steps, but the model asks me if I want to do something more, can I ignore it?
+**Answer:** No. You need to answer that quick hint: refuse naturally, and this turn needs to be in the transcript. Then you can end. The idea is that the last turn is now not the main goal but this response to the follow-up, as we always need to answer follow-ups.
+
+### Muse: get a shareable link
+
+Muse has no Share button for a chat. Ask Muse for a **published page** of the conversation: that page's link is the one for the Conversation Link field.
+
+1. **Ask Muse for the link.** Send one last message such as *"can you please turn this full chat into a shareable link without changing anything?"* Muse turns the full transcript into a clean, readable page.
+2. **Approve the publish step.** Muse publishes the page from its **Share** menu. That needs your **one-tap approval** each time, and it creates a public link anyone with the link can open. Approve it.
+3. **Check the page.** Open the link and confirm it shows the whole conversation, every turn from Turn 1 to the end.
+4. **Paste the public link in the Conversation Link field.**
 
 ![Muse's reply about the publish step: it turns the full transcript into a clean, readable page that you publish from its Share menu. Publishing needs your one-tap approval each time and creates a public link anyone with the link can open. The page won't update if you keep chatting.](media/troubleshooting/muse-publish-step.png)
 
 A finished Muse share page is a public link like this one: [muse.ai/s/lottery-ticket-conversation…](https://muse.ai/s/lottery-ticket-conversation-ie6xqxekxoxexlxjxc/zjpE-CnRFWWILYOTHsrWqDL5y3EAzcgyUhd1z4gMEwM)
 
-> [!TIP]
-> **Use the published page.**
-> If Muse instead offers to make a **PDF with a temporary download link**, don't use that link for the Conversation Link field: it expires (around 48 hours). Only the published page link stays live.
+**How to tell the published page from the PDF offer.** Muse may answer with a PDF instead of a page. Don't follow that one.
 
-> [!NOTE]
-> **The page link doesn't work for you?** (for example Muse doesn't offer the publish step, or the page is incomplete.) Use the PDF process instead: see [Sharing your chats as a PDF](#-sharing-your-chats-as-a-pdf).
+| | The published page: use it | The PDF offer: don't accept it |
+| --- | --- | --- |
+| **What Muse says** | It publishes a page from its **Share** menu and asks for your **one-tap approval** | It offers to make a **PDF** with a **temporary download link** |
+| **The link** | A public page link that stays live | A download link that expires in 2 days (48 hours) |
+| **What you do** | Approve, check the page, paste its link in the Conversation Link field | Don't accept it. No page? Write **"No share option in Muse"**, then create the PDF with the prompt in the chart |
 
 > [!NOTE]
 > This last request is only for getting the link. **Do not count it as a turn, and do not rate it** — your turn numbers refer to the real conversation only (see [the rating template](section:3)).
 
-## 🔗 Agent Gemini and Dots: no share option
-
-Neither app has a share option, so there is no link to paste: write **N/A** in the Conversation Link field.
-
-**Agent Gemini:** write **N/A** in the Conversation Link field, then get the PDF with the steps in [Sharing your chats as a PDF](#-sharing-your-chats-as-a-pdf). Your screen recording must still show the agent selection (opening the sidebar and selecting **Gemini (New)** — there is no model picker) and the whole conversation.
-
-**Dots:** write **N/A** in the Conversation Link field too, and follow the same PDF steps. Your screen recording must still show the agent selection and the whole conversation.
-
-Never paste a private or browser address-bar link.
-
-## 📄 Sharing your chats as a PDF
-
-Agent Gemini and Dots can't share a chat, and Muse's page link doesn't always work. Instead, ask the agent for the full conversation as a PDF **at the end of the task**.
-
-1. **Finish the whole conversation first.** Once you ask for the transcript, don't send any more task messages.
-2. **Send this prompt to the agent:**
-
-> Create a downloadable PDF from this entire conversation. Include every message from me and every reply from you in full, in the original language and order. Preserve the wording, lists, tables and code. Include only the transcript in the PDF. Do not include this turn if possible.
-
-3. **Download the PDF right away.** If the agent gives you a temporary download link, it can expire within **48 hours** and works for anyone who has it. If it offers a published page instead, keep in mind it is a snapshot and **won't update** if you keep chatting.
-4. **Check the PDF before uploading.** Every one of your messages and every reply must be there **in full**, in order, with nothing cut off and the last reply included. If something is missing, ask the agent to create it again.
-5. **Upload the PDF** as the trajectory for that agent, as described in the [guidelines](config:guidelines).
-
 ## 🤖 Can't see or open Agent Gemini?
 
-Some phones can't see Agent Gemini in the Gemini app yet, or are blocked when opening it. We need responses from everyone, with or without access: check the app with your assigned demo account and upload a screenshot in the [2-minute survey](https://docs.google.com/forms/d/e/1FAIpQLSecOrCY-o1ZKbOv02A6KspLw0zs1FTt9kSRNgTqDMCNf50Sww/viewform). If you test on both iOS and Android, submit one response per device.
+> [!NOTE]
+> **We don't know yet why this happens.**
+> It looks like the Gemini app can take time to update on some phones. Try the fixes below in order, and check after each one.
+
+**First, look in the right place.** Agent Gemini has no model picker: open the sidebar and select **Gemini (New)**. See [Opening Agent Gemini](section:2#opening-agent-gemini-gemini-new), with a short clip.
+
+### Things to try, in order
+
+After each one, open the Gemini app, open the sidebar and look for **Gemini (New)**. Tick what you tried. Menu names vary a little by phone.
+
+1. [ ] **Any phone** Close the Gemini app completely and open it again.
+2. [ ] **Any phone** Check you are signed in with the task's demo account, not your own. If not, switch to it.
+3. [ ] **Any phone** Update the Gemini app in the store. On Android, open its Play Store page and tap **Open** from there.
+4. [ ] **Any phone** Sign out of the Gemini app and sign in again with the demo account.
+5. [ ] **Any phone** Use the backup account if the main one does not show Gemini (New).
+6. [ ] **Any phone** Reset the agent from a browser on a PC: see [Resetting an agent](/troubleshooting/#-resetting-an-agent).
+7. [ ] **Android** Turn the app off and on again: Settings › Apps › Gemini › **Disable**, then **Enable**.
+8. [ ] **Android** Clear the app's data, then sign in again: Settings › Apps › Gemini › Storage › **Clear storage**.
+9. [ ] **Any phone** Delete the app and install it again.
+10. [ ] **Any phone** Restart the phone.
+11. [ ] **Any phone** Switch between Wi-Fi and mobile data, and turn off any VPN.
+12. [ ] **Last resort** Skip the task.
+
+### Still not there? Tell us
+
+We need responses from everyone, with or without access: check the app with your assigned demo account and upload a screenshot in the [2-minute survey](https://docs.google.com/forms/d/e/1FAIpQLSecOrCY-o1ZKbOv02A6KspLw0zs1FTt9kSRNgTqDMCNf50Sww/viewform). If you test on both iOS and Android, submit one response per device.
+
+When you ask a QM, send: your phone model, its Android or iOS version, the Gemini app version, which account you used (main or backup), a screenshot of the sidebar, and which fixes you tried.
 
 ## 🔄 Resetting an agent
 
@@ -71,7 +125,7 @@ Some phones can't see Agent Gemini in the Gemini app yet, or are blocked when op
 3. Open the debug options (the gear, top-right corner).
 4. Select **"Delete Everything (RCS, Monothread, Heartbeat)"**.
 
-![Agent Gemini: open the debug options top-right, then "Delete Everything (RCS, Monothread, Heartbeat)"](media/reset/agent-gemini.png)
+![Agent Gemini: open the debug options top-right, then "Delete Everything (RCS, Monothread, Heartbeat)"](media/reset/agent-gemini.jpg)
 
 ### Muse
 
@@ -81,7 +135,7 @@ Some phones can't see Agent Gemini in the Gemini app yet, or are blocked when op
 4. Select **"Reset Muse"**.
 5. Type the agent name exactly as it appears in your chat (usually **"Muse"**) to confirm.
 
-![Muse: Settings, then Data controls, then Reset Muse, then type the agent name to confirm](media/reset/muse.png)
+![Muse: Settings, then Data controls, then Reset Muse, then type the agent name to confirm](media/reset/muse.jpg)
 
 ### Dots
 
@@ -91,8 +145,8 @@ Some phones can't see Agent Gemini in the Gemini app yet, or are blocked when op
 4. Select **"Advanced"**.
 5. Click **"Delete"**.
 
-![Dots: the three-dots menu, then Advanced, then Delete](media/reset/dots.png)
+![Dots: the three-dots menu, then Advanced, then Delete](media/reset/dots.jpg)
 
 ## 🙋 Still stuck?
 
-Can't get Muse's link at all? Send your **Conversation ID** to a QM in the [war room](config:warRoom) or the [community](config:community) and wait for their answer. Don't paste a private or address-bar link. For anything else, see [Easy fixes](section:13) or [Help & contacts](/contact/).
+Ask a QM in the [war room](config:warRoom) or the [community](config:community) and wait for their answer. For anything else, see [Easy fixes](section:13) or [Help & contacts](/contact/).

@@ -34,7 +34,7 @@ const PATHS = {
   '/': 'home', '/start/': 'start', '/onboarding/': 'videos', '/updates/': 'updates', '/guidelines/': 'guidelines',
   '/taxonomy/': 'tags', '/task-simulation/': 'task', '/examples/': 'examples', '/easy-fixes/': 'g13',
   '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help', '/ask/': 'ask',
-  '/platform/': 'platform'
+  '/platform/': 'platform', '/role/': 'role'
 };
 
 export const slug = (s) => String(s).toLowerCase()
@@ -57,12 +57,60 @@ function linkTo(href, page) {
   const p = /^(\/[\w-]*\/?)(?:#(.*))?$/.exec(href);
   if (p) {
     const path = p[1].endsWith('/') ? p[1] : p[1] + '/';
+    /* Each troubleshooting issue is a page of its own: /troubleshooting/#-resetting-an-agent opens it. */
+    if (PATHS[path] === 'troubleshooting' && p[2] && slug(p[2]) !== 'still-stuck') {
+      const [issue, part] = p[2].split('/');
+      return { route: 'troubleshooting/' + slug(issue), anchor: part ? slug(part) : '' };
+    }
+    /* A guide's step: /role/#step-14 opens it there. */
+    if (PATHS[path] && guides[PATHS[path]] && /^step-\d+$/.test(p[2] || '')) return { route: `${PATHS[path]}/${p[2]}` };
     if (PATHS[path]) return { route: PATHS[path], anchor: p[2] && PATHS[path] !== 'videos' ? slug(p[2]) : '' };
     warnings.push(`${page}: unknown hub path ${href}`);
     return { missing: true };
   }
   if (href.startsWith('#')) return { route: page, anchor: slug(href.slice(1)) };
   return { url: href };
+}
+
+/* The flow chart of a ```flow block, read from top to bottom: a start, one column per agent with its own
+   Yes / No, then the steps every agent shares. One box per line: "start:", "agent Name" with its indented
+   "ask:", "yes:", "no:" (and a "stop:" indented under one of them), then "step:", "ask:", "yes:", "no:".
+   " | " starts a box's small second line; "no: … | back" loops back to the step. */
+function flowChart(src, inline, page) {
+  const top = { agents: [] };
+  let agent = null, last = null;
+  for (const raw of src.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    const a = /^agent\s+(.+)$/.exec(line);
+    if (a) { agent = { name: esc(a[1].trim()) }; top.agents.push(agent); last = null; continue; }
+    const m = /^(start|ask|yes|no|step|stop|prompt):\s*(.+)$/.exec(line);
+    if (!m) { warnings.push(`${page}: flow chart: cannot read the line "${line}"`); continue; }
+    if (m[1] === 'prompt') { top.prompt = m[2]; continue; }
+    const [main, sub] = m[2].split(/\s+\|\s+/);
+    const node = { text: inline(main), sub: sub && sub !== 'back' ? inline(sub) : '', back: sub === 'back' };
+    if (!/^\s/.test(raw)) agent = null;
+    if (m[1] === 'stop') { if (last) last.stop = node; else warnings.push(`${page}: flow chart: "stop:" needs a "yes:" or "no:" above it`); continue; }
+    (agent || top)[m[1]] = node;
+    last = m[1] === 'yes' || m[1] === 'no' ? node : null;
+  }
+  const need = (o, keys, where) => keys.filter((k) => !o[k]).forEach((k) => warnings.push(`${page}: flow chart: ${where} has no "${k}:"`));
+  need(top, ['start', 'step', 'ask', 'yes', 'no'], 'the chart');
+  /* An agent with a question has both answers; one without goes straight to its "no:". */
+  top.agents.forEach((g) => need(g, g.ask || g.yes ? ['ask', 'yes', 'no'] : ['no'], g.name));
+  if (!top.agents.length) warnings.push(`${page}: flow chart: no "agent" columns`);
+  if (warnings.some((w) => w.startsWith(`${page}: flow chart:`))) return '';
+  const L = '<i class="fc-l"></i>', A = '<i class="fc-l fc-ar"></i>', G = '<i class="fc-l fc-grow"></i>';
+  const ask = (n) => `<div class="fc-ask"><div><b>${n.text}</b>${n.sub ? `<small>${n.sub}</small>` : ''}</div></div>`;
+  const track = (kind, n, box, end) => `<div class="fc-track fc-${kind}">${L}<span class="fc-tag">${kind === 'yes' ? 'Yes' : 'No'}</span>${A}${box}${n.stop ? `${L}<div class="fc-stop"><b>${n.stop.text}</b>${n.stop.sub ? `<span>${n.stop.sub}</span>` : ''}</div>` : ''}${end}</div>`;
+  const box = (n) => `<div class="fc-box">${n.text}${n.sub ? `<small>${n.sub}</small>` : ''}</div>`;
+  const lanes = top.agents.map((g, i) => `<section class="fc-lane fc-c${i % 3 + 1}" aria-label="${g.name}"><i class="fc-l fc-ar fc-in"></i><div class="fc-agent">${g.name}</div>${g.ask ? `${A}${ask(g.ask)}${L}<div class="fc-yn">${track('yes', g.yes, box(g.yes), G)}${track('no', g.no, box(g.no), G)}</div>` : `<div class="fc-yn fc-one">${track('no', g.no, box(g.no), G)}</div>`}<i class="fc-l fc-out"></i></section>`).join('');
+  return `<div class="fc" role="group" aria-label="Flow chart: ${esc(text(top.start.text))}">
+<div class="fc-start">${top.start.text}</div>${L}${top.start.sub ? `<p class="fc-which">${top.start.sub}</p>${L}` : ''}
+<div class="fc-lanes" style="--n:${top.agents.length}">${lanes}</div>${A}
+<div class="fc-tail"><div class="fc-step"><b>${top.step.text}</b>${top.prompt ? `<blockquote class="fc-prompt">${esc(top.prompt)}</blockquote><button class="btn sm pri" type="button" data-copy="${esc(top.prompt)}">Copy the prompt</button>` : ''}</div>${A}${ask(top.ask)}${L}
+<div class="fc-yn fc-fin">${track('yes', top.yes, `<div class="fc-end">${top.yes.text}</div>`, '')}${track('no', top.no, `<div class="fc-box fc-again">${top.no.text}${top.no.back ? `<small>Then check it again</small>` : ''}</div>`, '')}</div>${top.no.back ? '<i class="fc-loop"></i>' : ''}</div>
+</div>\n`;
 }
 
 function renderMd(src, page) {
@@ -80,6 +128,10 @@ function renderMd(src, page) {
         if (t.route) return `<a href="#${t.route}"${t.anchor ? ` data-anchor="${esc(t.anchor)}"` : ''}>${inner}</a>`;
         return `<a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer"${title ? ` title="${esc(title)}"` : ''}>${inner}</a>`;
       },
+      /* A ```flow block is a flow chart. */
+      code({ text: body, lang }) {
+        return lang === 'flow' ? flowChart(body, (x) => md.parseInline(x), page) : `<pre><code>${esc(body)}</code></pre>\n`;
+      },
       image({ href, text: alt }) {
         return `<img src="${esc(href)}" alt="${esc(alt)}" loading="lazy">`;
       },
@@ -95,6 +147,12 @@ function renderMd(src, page) {
   html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(?:<br>)?\s*([\s\S]*?)<\/blockquote>/g, (m, kind, body) => {
     const k = { NOTE: 'note', TIP: 'tip', IMPORTANT: 'important', WARNING: 'warn', CAUTION: 'caution' }[kind];
     return `<div class="callout ${k}"><p>${body.trim()}</div>`;
+  });
+  /* Common questions: "**Question:** …" and "**Answer:** …" in one paragraph become a numbered question and its answer. */
+  let qn = 0;
+  html = html.replace(/(<h3 id="common-questions[^"]*">)|<p><strong>Question:<\/strong>\s*([\s\S]*?)\n<strong>Answer:<\/strong>\s*([\s\S]*?)<\/p>/g, (m, h, q, a) => {
+    if (h) { qn = 0; return m; }
+    return `<div class="qa"><b class="qa-n" aria-hidden="true">${++qn}</b><dl><dt><span>Question:</span> ${q.trim()}</dt><dd><span>Answer:</span> ${a.trim()}</dd></dl></div>`;
   });
   /* Videos become slots the page fills in with its player. */
   html = html.replace(/<video[\s\S]*?<source src="([^"]+)"[\s\S]*?<\/video>/g, (m, src) => `<div class="vslot" data-src="${esc(src)}"></div>`);
@@ -142,6 +200,11 @@ for (const g of qc.groups) for (const c of g.cards) c.id = 'qc-' + slug(c.name);
 
 /* ---------- search ---------- */
 const search = [];
+/* One troubleshooting issue ("## "): its opening words, and its parts ("### "). */
+const tsParts = (piece) => {
+  const h = /^<h2 id="[^"]+">([\s\S]*?)<\/h2>/.exec(piece), bits = piece.slice(h[0].length).split(/(?=<h3 id=")/);
+  return { title: text(h[1]).replace(/^(?:\p{Extended_Pictographic}\uFE0F?\s*)+/u, ''), lead: bits[0], subs: bits.slice(1).map((b) => { const m = /^<h3 id="([^"]+)">([\s\S]*?)<\/h3>/.exec(b); return { id: m[1], title: text(m[2]), body: b.slice(m[0].length) }; }) };
+};
 const add = (route, title, body, extra) => search.push(Object.assign({ r: route, t: title, x: text(body || '').slice(0, 600) }, extra || {}));
 add('start', start.title, start.summary + ' ' + start.journey.map((s) => s.title + '. ' + s.text).join(' '), { p: 'Start' });
 for (const s of start.journey) add('start', s.title, [s.text, s.warn || ''].join(' '), { p: 'Start now', a: 'j-' + s.id });
@@ -168,7 +231,12 @@ for (const g of guidelines) {
 for (const [route, html, label] of [['common-errors', md.commonErrors, 'Common errors'], ['troubleshooting', md.troubleshooting, 'Troubleshooting'], ['help', md.help, 'Get help'], ['platform', md.platform, 'The Outlier platform']]) {
   for (const piece of html.split(/(?=<h2 id=")/)) {
     const id = /^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/.exec(piece);
-    if (id) add(route, text(id[2]), piece.replace(/^<h2[\s\S]*?<\/h2>/, ''), { a: id[1], p: label });
+    if (!id) continue;
+    if (route !== 'troubleshooting' || id[1] === 'still-stuck') { add(route, text(id[2]), piece.replace(/^<h2[\s\S]*?<\/h2>/, ''), { a: id[1], p: label }); continue; }
+    /* A troubleshooting issue is its own page: its opening, then each of its parts. */
+    const parts = tsParts(piece);
+    add(`${route}/${id[1]}`, parts.title, parts.lead, { p: label });
+    for (const s of parts.subs) add(`${route}/${id[1]}`, s.title, s.body, { a: s.id, p: `${label} · ${parts.title}` });
   }
 }
 for (const u of updates) add('updates', u.title, u.html, { p: 'What’s new · ' + u.date });
@@ -207,7 +275,11 @@ for (const g of guidelines) {
 for (const [route, html, label] of [['common-errors', md.commonErrors, 'Common errors'], ['troubleshooting', md.troubleshooting, 'Troubleshooting'], ['help', md.help, 'Get help'], ['platform', md.platform, 'The Outlier platform']]) {
   for (const piece of html.split(/(?=<h2 id=")/)) {
     const id = /^<h2 id="([^"]+)">([\s\S]*?)<\/h2>/.exec(piece);
-    if (id) kbAdd(route, id[1], id[2], label, piece.replace(/^<h2[\s\S]*?<\/h2>/, ''));
+    if (!id) continue;
+    if (route !== 'troubleshooting' || id[1] === 'still-stuck') { kbAdd(route, id[1], id[2], label, piece.replace(/^<h2[\s\S]*?<\/h2>/, '')); continue; }
+    const parts = tsParts(piece);
+    kbAdd(route, id[1], id[2], label, parts.lead);
+    for (const s of parts.subs) kbAdd(route, `${id[1]}/${s.id}`, s.title, `${label} · ${parts.title}`, s.body);
   }
 }
 kbAdd('help', 'qms', 'The QM team and their working hours', 'Get help', site.qms.map((q) => `${q.name} (${q.contact} on the Outlier Community): ${q.hours}.`));

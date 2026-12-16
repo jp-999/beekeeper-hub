@@ -51,7 +51,7 @@
       { duration: 560, easing: 'cubic-bezier(.2, .8, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
   });
 
-  BH.$('#tabs').innerHTML = BH.GROUPS.map((g) => `<a href="#${g.pages[0]}" data-group="${g.id}">${I(g.icon, 22)}<span>${esc(g.label)}</span></a>`).join('');
+  BH.$('#tabs').innerHTML = BH.GROUPS.map((g) => `<a href="#${g.pages[0]}" data-group="${g.id}">${I(g.icon, 22)}<span>${esc(g.tab || g.label)}</span></a>`).join('');
 
   /* ---------- routes ---------- */
   function parse() {
@@ -60,6 +60,11 @@
     if (g && P['g' + g[1]]) return { id: 'g' + g[1], anchor: g[2] || '' };
     if (P[h]) return { id: h, anchor: '' };
     /* A link to a part of a page: #troubleshooting/-resetting-an-agent, or #record/step-6 for a guide's step. */
+    /* A troubleshooting issue is a page of its own, so a part of it is one level deeper: #troubleshooting/resetting-an-agent/muse. */
+    const t = /^(troubleshooting\/[\w-]+)\/(.+)$/.exec(h);
+    if (t && P[t[1]]) return { id: t[1], anchor: t[2] };
+    const moved = /^troubleshooting\/([\w-]+)$/.exec(h);
+    if (moved && BH.TS_PART[moved[1]]) return BH.TS_PART[moved[1]];
     const s = /^([\w-]+)\/(.+)$/.exec(h);
     if (s && P[s[1]]) return { id: s[1], anchor: s[2] };
     return { id: 'home', anchor: '' };
@@ -72,7 +77,7 @@
     if (st && gd && gd.steps) { BH.state.pos[r.id] = Math.min(gd.steps.length, +st[1]) - 1; BH.state.pref.all = false; BH.save(); r.anchor = ''; }
     const view = BH.$('#view');
     const host = doc.createElement('div');
-    host.className = 'page' + (/^(home|videos|qc|tags|common-errors)$/.test(r.id) ? ' wide' : '');
+    host.className = 'page' + (page.wide || /^(home|videos|qc|tags|common-errors)$/.test(r.id) ? ' wide' : '');
     view.replaceChildren(host);
     const y = root.scrollY;
     BH.anchor = r.anchor || pendingAnchor;

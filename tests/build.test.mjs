@@ -10,6 +10,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { data, warnings, claudeMissing, MEDIA_BASE } = await import('../scripts/build.mjs');
 
 const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'ask', 'troubleshooting', 'guidelines', 'feedback', 'platform'];
+/* Each "## " issue on Troubleshooting is a page of its own, at #troubleshooting/<issue>. */
+const ISSUES = [...data.md.troubleshooting.matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]).filter((id) => id !== 'still-stuck');
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 const G = (n) => data.guidelines.filter((g) => g.n === n)[0];
 
@@ -23,6 +25,10 @@ function resolves(route, anchor) {
     if (a && !ids(sec.html).has(a)) return `no "${a}" in section ${g[1]}`;
     return null;
   }
+  const t = /^troubleshooting\/([\w-]+)$/.exec(route);
+  if (t) return ISSUES.indexOf(t[1]) < 0 ? `no troubleshooting issue "${t[1]}"` : anchor && !ids(data.md.troubleshooting).has(anchor) ? `no "${anchor}" on ${route}` : null;
+  const st = /^([\w-]+)\/step-(\d+)$/.exec(route);
+  if (st && data.guides[st[1]]) return +st[2] >= 1 && +st[2] <= data.guides[st[1]].steps.length ? null : `no step ${st[2]} in ${st[1]}`;
   if (PAGES.indexOf(route) < 0) return `no page "${route}"`;
   if (anchor) {
     const html = { 'common-errors': data.md.commonErrors, troubleshooting: data.md.troubleshooting, help: data.md.help }[route];
@@ -105,7 +111,7 @@ test('the three versions are built: the one file carries its pictures, the Claud
   const file = readFileSync(join(ROOT, 'dist/beekeeper-hub.html'), 'utf8');
   const claude = readFileSync(join(ROOT, 'dist/claude/index.html'), 'utf8');
   assert.ok(web.includes('data-variant="web"') && file.includes('data-variant="file"') && claude.includes('data-variant="artifact"'));
-  assert.ok(!/"media\/[^"]+\.(?:png|webp)"/.test(file), 'the one-file version uses data: pictures');
+  assert.ok(!/"media\/[^"]+\.(?:png|jpe?g|webp)"/.test(file), 'the one-file version uses data: pictures');
   assert.ok(!/"media\/[^"]+\.mp4"/.test(file), 'the one-file version streams videos from the web');
   assert.ok(/<meta name="claude:search"/.test(claude));
   /* Claude artifacts can't load files from other sites: every picture and video is in the folder. */
@@ -127,6 +133,10 @@ test('the knowledge file for the CB support sheet: every link opens a real place
     assert.ok(e.url.startsWith(kb.hub + '#'), `${e.url} is a hub address`);
     const h = e.url.slice(kb.hub.length + 1), m = /^([\w-]+)\/(.+)$/.exec(h);
     if (!m) { assert.equal(resolves(h), null, `${e.url} opens a page`); continue; }
+    if (m[1] === 'troubleshooting' && m[2] !== 'still-stuck') {
+      const [issue, part] = m[2].split('/');
+      assert.equal(resolves('troubleshooting/' + issue, part), null, `${e.url} opens an issue's page`); continue;
+    }
     const [, page, a] = m;
     assert.equal(resolves(page), null, `${e.url}: no page ${page}`);
     const ok = page === 'help' && a === 'qms' ? pagesJs.includes('id="qms"')

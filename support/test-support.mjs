@@ -87,10 +87,10 @@ test('the request to Claude: the right model and format, and no personal details
 });
 
 test("reading Claude's answer: links it wasn't given are removed, and the CB's name goes in", () => {
-  const allowed = { 'https://jp-999.github.io/beekeeper-hub/#troubleshooting/agent-gemini-and-dots-no-share-option': 'No share option' };
+  const allowed = { 'https://jp-999.github.io/beekeeper-hub/#troubleshooting/conversation-link-and-pdf': 'No share option' };
   const msg = (obj, extra = {}) => ({ stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(obj) }], ...extra });
   const a = S.readAnswer(msg({
-    reply: 'Hi {{USER}}, Gemini has no share option, so write N/A. See [No share option](https://jp-999.github.io/beekeeper-hub/#troubleshooting/agent-gemini-and-dots-no-share-option) and [this](https://example.com/made-up).',
+    reply: 'Hi {{USER}}, Gemini has no share option, so write N/A. See [No share option](https://jp-999.github.io/beekeeper-hub/#troubleshooting/conversation-link-and-pdf) and [this](https://example.com/made-up).',
     needs_admin: false, needs_qm: false, team_note: '', links: [{ title: 'Made up', url: 'https://example.com/made-up' }]
   }), allowed, 'jane.doe');
   assert.ok(a.ok && a.reply.startsWith('Hi @jane.doe,'));
@@ -124,7 +124,7 @@ test('calling Claude: retries when busy, explains a bad key, survives a dropped 
 });
 
 test('end to end: a problem gets a fix with links, or hub links when the AI is unavailable', () => {
-  const answer = { reply: 'Hi {{USER}}, write N/A: see [Agent Gemini and Dots: no share option](' + kb.hub + '#troubleshooting/agent-gemini-and-dots-no-share-option).',
+  const answer = { reply: 'Hi {{USER}}, write N/A: see [Agent Gemini and Dots: no share option](' + kb.hub + '#troubleshooting/conversation-link-and-pdf).',
     needs_admin: false, needs_qm: false, team_note: '', links: [] };
   const fakes = (key, http) => ({
     PropertiesService: { getScriptProperties: () => ({ getProperty: () => key }) },

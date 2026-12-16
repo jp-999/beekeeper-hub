@@ -5,12 +5,25 @@
   const G = (n) => D.guidelines.filter((g) => g.n === n)[0];
   const guide = (id) => D.guides[id];
 
+  const plainText = (html) => { const t = root.document.createElement('textarea'); t.innerHTML = String(html).replace(/<[^>]+>/g, ''); return t.value; };
+  /* Troubleshooting: each "## " section of the Markdown is an issue with a page of its own.
+     "Still stuck?" is not an issue: it closes every one of those pages. */
+  const TS = { intro: '', issues: [], stuck: '' };
+  D.md.troubleshooting.split(/(?=<h2 id=")/).forEach((piece, i) => {
+    const m = /^<h2 id="([^"]*)">([\s\S]*?)<\/h2>/.exec(piece.trim());
+    if (!m) { if (!i) TS.intro = piece; return; }
+    const title = m[2].replace(/^(?:\p{Extended_Pictographic}\uFE0F?\s*)+/u, '').trim(), body = piece.trim().slice(m[0].length);
+    if (m[1] === 'still-stuck') { TS.stuck = `<section class="mdcard ts-stuck" id="still-stuck"><div class="md"><h2>${title}</h2>${body}</div></section>`; return; }
+    TS.issues.push({ id: m[1], route: 'troubleshooting/' + m[1], title: plainText(title), html: body, subs: [...body.matchAll(/<h3 id="([^"]+)">([\s\S]*?)<\/h3>/g)].map((x) => ({ slug: x[1], title: plainText(x[2]) })) });
+  });
+
   BH.GROUPS = [
     { id: 'start', label: 'Start', icon: 'home', pages: ['home', 'start', 'platform', 'videos', 'updates'] },
     { id: 'task', label: 'Task', icon: 'task', pages: ['task', 'role', 'record'] },
     { id: 'rate', label: 'Rate', icon: 'star', pages: ['satisfaction', 'rubric', 'country-fit', 'ranking', 'tags'] },
     { id: 'check', label: 'Check', icon: 'check', pages: ['hive-tool', 'common-errors', 'checklist', 'examples', 'qc'] },
-    { id: 'help', label: 'Help', icon: 'help', pages: ['help', 'ask', 'troubleshooting', 'guidelines', 'feedback'] }
+    { id: 'fix', label: 'Troubleshooting', tab: 'Fix', icon: 'tool', pages: TS.issues.map((t) => t.route) },
+    { id: 'help', label: 'Help', icon: 'help', pages: ['help', 'ask', 'guidelines', 'feedback'] }
   ];
 
   const head = (p, extra) => `<header class="ph"><span class="ph-ic">${I(p.icon, 28)}</span><div><h1>${esc(p.title)}</h1>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}${extra ? `<div class="meta">${extra}</div>` : ''}</div></header>`;
@@ -24,7 +37,6 @@
     Object.keys(BH.state.chk).forEach((k) => { if (k.indexOf(prefix + ':') === 0) delete BH.state.chk[k]; });
     BH.save(); BH.$$(`input[data-chk^="${prefix}:"]`, host).forEach((c) => { c.checked = false; }); BH.$$('[data-chk-count]').forEach(BH.count);
   });
-  const plainText = (html) => { const t = root.document.createElement('textarea'); t.innerHTML = String(html).replace(/<[^>]+>/g, ''); return t.value; };
   /* Common errors as a checklist: one row per error, its title on the left and the fix beside it. */
   const ceRows = (html) => {
     const parts = html.split(/(?=<h2 id=")/);
@@ -50,17 +62,18 @@
     const g = guide(id);
     return {
       title: g.title, nav: { role: 'Play the user', record: 'Record the conversation', satisfaction: 'Satisfaction & issues', rubric: 'Rubric', 'country-fit': 'Country fit', ranking: 'Ranking & SxS', 'hive-tool': 'Hive Tool' }[id],
-      group: g.group, icon: g.icon, summary: g.summary,
+      group: g.group, icon: g.icon, summary: g.summary, wide: id === 'role',
       render(host) {
         host.innerHTML = head(this, `<span class="chip amber">${I('list', 14)} ${g.steps.length} steps</span><span class="chip">${I('clock', 14)} ${g.minutes} min</span>`) + short(g.inShort);
         if (g.flow) BH.flow(host, id, g.flow);
-        BH.stepper(host, id, g.steps, BH.stepHtml);
+        if (id === 'role') BH.stepper(host, id, g.steps, (s, i) => BH.stepHtml(s, i, g.steps.length, true), { lead: true, end: nextCard(g.next) });
+        else BH.stepper(host, id, g.steps, BH.stepHtml);
         if (g.video) host.insertAdjacentHTML('beforeend', `<h2 class="sec-h">Watch it</h2>${BH.video(BH.videoById(g.video))}`);
         if (id === 'hive-tool') {
           const l = BH.link('hiveTool');
           host.insertAdjacentHTML('beforeend', `<div class="next-card"><span><b>Open Hive Tool</b> · it runs in your browser and keeps your drafts there.</span>${l ? BH.ext(l.url, `Open Hive Tool ${I('ext', 16)}`, 'btn pri') : ''}</div>`);
         }
-        host.insertAdjacentHTML('beforeend', nextCard(g.next));
+        if (id !== 'role') host.insertAdjacentHTML('beforeend', nextCard(g.next));
       }
     };
   }
@@ -548,9 +561,32 @@
   };
 
   P.troubleshooting = {
-    title: 'Troubleshooting', group: 'help', icon: 'tool', summary: 'The Conversation Link, the PDF, resetting an agent, and what to do when you can’t see Agent Gemini.',
-    render(host) { host.innerHTML = head(this) + cards(D.md.troubleshooting); }
+    title: 'Troubleshooting', group: 'fix', icon: 'tool', summary: 'The Conversation Link and the PDF for each agent, resetting an agent, and what to do when you can’t see Agent Gemini. Each issue has its own page.',
+    render(host) {
+      host.innerHTML = head(this) + (TS.intro.trim() ? md(TS.intro) : '') +
+        `<div class="toc ts-toc">${TS.issues.map((t, i) => `<a href="#${esc(t.route)}"><b>${i + 1}</b>${esc(t.title)}</a>`).join('')}</div>${TS.stuck}`;
+    }
   };
+  /* One page per issue, at the address its section always had: #troubleshooting/resetting-an-agent. */
+  const P_HAS = (route) => TS.issues.some((t) => t.route === route);
+  const TS_NAV = { 'conversation-link-and-pdf': 'Link and PDF', 'can-39-t-see-or-open-agent-gemini': 'Can’t open Agent Gemini', 'resetting-an-agent': 'Reset an agent' };
+  /* An address that names a part without its issue (as the hub did when these were separate pages) still opens it. */
+  BH.TS_PART = {};
+  TS.issues.forEach((t) => t.subs.forEach((s) => { if (!BH.TS_PART[s.slug]) BH.TS_PART[s.slug] = { id: t.route, anchor: s.slug }; }));
+  /* Two parts that the Link and PDF flow chart replaced: their addresses open the chart. */
+  ['agent-gemini-and-dots-no-share-option', 'sharing-your-chats-as-a-pdf'].forEach((x) => { if (!BH.TS_PART[x] && P_HAS('troubleshooting/conversation-link-and-pdf')) BH.TS_PART[x] = { id: 'troubleshooting/conversation-link-and-pdf', anchor: '' }; });
+  TS.issues.forEach((t, i) => {
+    P[t.route] = {
+      title: t.title, nav: TS_NAV[t.id] || t.title, group: 'fix', icon: 'tool', wide: true,
+      render(host) {
+        const prev = TS.issues[i - 1], next = TS.issues[i + 1];
+        host.innerHTML = `<p class="crumb" id="${esc(t.id)}"><a href="#troubleshooting">Troubleshooting</a> › ${esc(this.nav)}</p>${head(this)}
+          ${t.subs.length ? `<nav class="subnav" aria-label="On this page">${t.subs.map((s) => `<a href="#${esc(t.route)}" data-anchor="${esc(s.slug)}">${esc(s.title)}</a>`).join('')}</nav>` : ''}
+          <article class="ts">${md(t.html)}</article>${TS.stuck}
+          <nav class="pager" aria-label="Issues">${prev ? `<a class="btn" href="#${esc(prev.route)}">${I('back', 16)} ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn" href="#${esc(next.route)}">${esc(next.title)} ${I('arrow', 16)}</a>` : '<span></span>'}</nav>`;
+      }
+    };
+  });
 
   P.guidelines = {
     title: 'Full guidelines', group: 'help', icon: 'book', summary: 'All 14 sections, as in the official guidelines. Use them when a step needs the full rule.',

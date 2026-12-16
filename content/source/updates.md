@@ -21,7 +21,7 @@ The QMs listed the most common reasons tasks were sent back last batch. They now
 7. **Use the right app and spelling:** Gemini (New) from the sidebar, and your locale's spelling in every turn.
 8. **Fix what the feedback asked for** before you resubmit.
 
-**Agent Gemini has no share option.** As with Dots, write N/A in the Conversation Link field, and get the PDF by asking the agent for it at the end. See [Troubleshooting](/troubleshooting/#-agent-gemini-and-dots-no-share-option). The [checklist](/checklist/) has new checks for all of this.
+**Agent Gemini has no share option.** As with Dots, write N/A in the Conversation Link field, and get the PDF by asking the agent for it at the end. See [Troubleshooting](/troubleshooting/#-conversation-link-and-pdf). The [checklist](/checklist/) has new checks for all of this.
 
 ## 11 Dec 2026 · UK tasks, and a Task simulation walkthrough
 
