@@ -504,18 +504,19 @@ details.ex-d > .md { padding: 0 16px 14px; }
   .fc-loop { right: 2px; width: 24px; }
 }
 @media print { .fc-agent, .fc-start, .fc-end, .fc-tag { background: none; color: #000; border: 2px solid #000; } }
-/* Common questions: a big title in a colour that stands out on either theme, then numbered question and answer pairs. No boxes. */
+/* Common questions: a big title in a colour that stands out on either theme, then numbered question and answer pairs. No boxes.
+   (.cq, not .qa: the decision helpers already use .qa.) */
 .ts { --qa: #7AA7FF; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .ts { --qa: #1D4ED8; } }
 :root[data-theme="light"] .ts { --qa: #1D4ED8; }
 .ts .md h3[id^="common-questions"] { margin: 34px 0 16px; font-size: 1.6rem; font-weight: 850; letter-spacing: -.01em; color: var(--qa); }
-.qa { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 4px 12px; align-items: start; margin: 0 0 16px; }
-.qa-n { font-size: 2.2rem; line-height: 1; font-weight: 850; color: var(--qa); text-align: center; }
-.qa dl { margin: 0; }
-.qa dt { font-weight: 750; color: var(--text); }
-.qa dd { margin: 4px 0 0; color: var(--text); }
-.qa dl span { font-weight: 800; color: var(--muted); }
-.qa + .qa { padding-top: 16px; border-top: 1px solid var(--border-soft); }
+.cq { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 4px 12px; align-items: start; margin: 0 0 16px; }
+.cq-n { font-size: 2.2rem; line-height: 1; font-weight: 850; color: var(--qa); text-align: center; }
+.cq dl { margin: 0; }
+.cq dt { font-weight: 750; color: var(--text); }
+.cq dd { margin: 4px 0 0; color: var(--text); }
+.cq dl span { font-weight: 800; color: var(--muted); }
+.cq + .cq { padding-top: 16px; border-top: 1px solid var(--border-soft); }
 /* A numbered list of things to try, each with a tick box and a tag for the phones it applies to. */
 .ts .md ol:has(> li.chk) { list-style: none; padding-left: 0; counter-reset: fix; display: grid; gap: 2px; }
 .ts .md ol > li.chk { counter-increment: fix; display: grid; grid-template-columns: 2.2rem 22px 7.2rem minmax(0, 1fr); gap: 10px; align-items: start; margin: 0; padding: 9px 0; background: none; border: 0; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--border-soft); }

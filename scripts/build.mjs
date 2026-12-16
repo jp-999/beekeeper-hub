@@ -155,7 +155,7 @@ function renderMd(src, page) {
   let qn = 0;
   html = html.replace(/(<h3 id="common-questions[^"]*">)|<p><strong>Question:<\/strong>\s*([\s\S]*?)\n<strong>Answer:<\/strong>\s*([\s\S]*?)<\/p>/g, (m, h, q, a) => {
     if (h) { qn = 0; return m; }
-    return `<div class="qa"><b class="qa-n" aria-hidden="true">${++qn}</b><dl><dt><span>Question:</span> ${q.trim()}</dt><dd><span>Answer:</span> ${a.trim()}</dd></dl></div>`;
+    return `<div class="cq"><b class="cq-n" aria-hidden="true">${++qn}</b><dl><dt><span>Question:</span> ${q.trim()}</dt><dd><span>Answer:</span> ${a.trim()}</dd></dl></div>`;
   });
   /* Videos become slots the page fills in with its player. */
   html = html.replace(/<video[\s\S]*?<source src="([^"]+)"[\s\S]*?<\/video>/g, (m, src) => `<div class="vslot" data-src="${esc(src)}"></div>`);
