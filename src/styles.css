@@ -481,7 +481,13 @@ details.ex-d > .md { padding: 0 16px 14px; }
 .fc-lanes::before { top: 0; }
 .fc-lanes::after { bottom: 0; }
 .fc-lane { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.fc-in, .fc-out { --ln: var(--fl); }
+.fc-in { --ln: var(--fl); }
+/* Each agent keeps its own colour all the way down to the point where the three lines meet. */
+.fc-lane { position: relative; }
+.fc-lanes[style*="--n:3"]::after { display: none; }
+.fc-lanes[style*="--n:3"] > .fc-lane:first-child::after, .fc-lanes[style*="--n:3"] > .fc-lane:last-child::after { content: ""; position: absolute; bottom: 0; height: 2px; width: calc(100% + 20px); background: var(--c); }
+.fc-lanes[style*="--n:3"] > .fc-lane:first-child::after { left: 50%; }
+.fc-lanes[style*="--n:3"] > .fc-lane:last-child::after { right: 50%; }
 /* what every agent does next */
 .fc-tail { position: relative; width: min(100%, 660px); padding: 0 34px; display: flex; flex-direction: column; align-items: center; }
 .fc-end { --c: var(--fy); --c-on: var(--fy-on); align-self: stretch; border-radius: 99px; padding: 12px 14px; }
@@ -491,7 +497,7 @@ details.ex-d > .md { padding: 0 16px 14px; }
 .fc a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 2px; }
 @media (max-width: 860px) {
   .fc-lanes { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .fc-lanes::before, .fc-lanes::after, .fc-in, .fc-out { display: none; }
+  .fc-lanes::before, .fc-lanes::after, .fc-in, .fc-out, .fc-lanes > .fc-lane::after { display: none !important; }
   .fc-lane { padding: 12px; border-radius: 16px; border: 2px solid var(--c); }
   .fc-yn:not(.fc-fin)::after, .fc-lane .fc-grow { display: none; }
   .fc-tail { padding: 0 26px; }
