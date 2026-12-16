@@ -233,6 +233,13 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       ok(fbt.shown && fbt.label === 'FAQ' && fbt.h >= 40 && fo.hash === '#troubleshooting' && fo.focus === 'faq-q' && fk.hash === '#troubleshooting' && fk.focus === 'faq-q',
         L + 'FAQ: a labelled FAQ button in the header on every page opens it ready to type, and so does the ? key', { fbt, fo, fk });
       ok(await p.evaluate(() => [...document.querySelectorAll('#rail a, #chips a')].some((a) => a.textContent.trim() === 'FAQ & troubleshooting')), L + 'FAQ: the menu names it "FAQ & troubleshooting"');
+      /* Quick-Self Help on the home page: right after Ask the QM team, sparkling, and it opens the FAQ ready to type */
+      await p.evaluate(() => { location.hash = 'home'; }); await p.waitForTimeout(350);
+      const qs = await p.evaluate(() => { const a = document.querySelector('.h-cta .h-self'), prev = a && a.previousElementSibling; return a && { text: a.textContent.trim(), href: a.getAttribute('href'), afterAsk: !!prev && prev.classList.contains('h-ask'), sparks: a.querySelectorAll('.h-spark i').length, shine: !!a.querySelector('.h-self-shine'), h: a.getBoundingClientRect().height }; });
+      await p.click('.h-cta .h-self'); await p.waitForTimeout(450);
+      const qo = await p.evaluate(() => ({ hash: location.hash, focus: (document.activeElement || {}).id }));
+      ok(qs && qs.text === 'Quick-Self Help' && qs.href === '#troubleshooting' && qs.afterAsk && qs.sparks === 6 && qs.shine && qs.h >= 44 && qo.hash === '#troubleshooting' && qo.focus === 'faq-q',
+        L + 'Quick-Self Help: on the home page after Ask the QM team, with its shine and six sparkles, opens FAQ & troubleshooting ready to type', { qs, qo });
 
       /* Common errors: one tickable row per error, like the checklist */
       await p.evaluate(() => { location.hash = 'common-errors'; }); await p.waitForTimeout(300);

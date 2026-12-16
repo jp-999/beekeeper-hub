@@ -1130,6 +1130,50 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
 }
 @keyframes faqWiggle { 30% { transform: rotate(-12deg); } 65% { transform: rotate(8deg); } }
 
+/* Quick-Self Help: the home page's sparkling way into the FAQ. A honey button with a soft glow, a light that
+   sweeps across it every few seconds, and four sparkles that twinkle around it. Still, and fully shown, for
+   people who ask for less motion. */
+.h-self { position: relative; isolation: isolate; border: 0; color: #1A1205; font-weight: 800;
+  background: linear-gradient(120deg, #FFEDB3 0%, #FCD34D 28%, #F59E0B 64%, #FBBF24 100%);
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, .6), 0 10px 26px -8px rgba(245, 158, 11, .75), inset 0 1px 0 rgba(255, 255, 255, .7); }
+.h-self:hover { background: linear-gradient(120deg, #FFF3CC 0%, #FDE68A 28%, #FBBF24 64%, #FCD34D 100%); border: 0; color: #1A1205; }
+.h-self svg { color: #1A1205; }
+.h-self:focus-visible { outline: 3px solid var(--amber-300); outline-offset: 3px; }
+.h-self::after { content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit; box-shadow: 0 0 26px 7px rgba(251, 191, 36, .6); opacity: .4; pointer-events: none; }
+.h-self-shine { position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.h-self-shine::before { content: ''; position: absolute; top: -30%; bottom: -30%; left: -60%; width: 40%; opacity: 0;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .9) 50%, rgba(255, 255, 255, 0)); transform: skewX(-20deg); }
+/* Six sparkles around the button: white-gold on dark pages, amber on light ones. */
+.h-spark { --hi: #FFF3C4; --mid: #FBBF24; --lo: #F59E0B; position: absolute; inset: 0; pointer-events: none; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .h-spark { --hi: #F59E0B; --mid: #FBBF24; --lo: #D97706; } }
+:root[data-theme="light"] .h-spark { --hi: #F59E0B; --mid: #FBBF24; --lo: #D97706; }
+.h-spark i { position: absolute; width: 14px; height: 14px; background: var(--mid);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.h-spark i:nth-child(1) { top: -11px; right: 18px; width: 18px; height: 18px; background: var(--hi); }
+.h-spark i:nth-child(2) { bottom: -9px; left: 26px; width: 15px; height: 15px; background: var(--lo); }
+.h-spark i:nth-child(3) { top: 50%; right: -10px; margin-top: -8px; width: 16px; height: 16px; background: var(--mid); }
+.h-spark i:nth-child(4) { top: -8px; left: 12px; width: 12px; height: 12px; background: var(--lo); }
+.h-spark i:nth-child(5) { bottom: -10px; right: 34%; width: 14px; height: 14px; background: var(--hi); }
+.h-spark i:nth-child(6) { top: -12px; left: 46%; width: 11px; height: 11px; background: var(--mid); }
+@media (max-width: 640px) { .h-spark i:nth-child(3) { right: 8px; top: -9px; margin-top: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .h-self { transition: transform .22s cubic-bezier(.3, 1.4, .5, 1); }
+  .h-self:hover { transform: translateY(-2px); }
+  .h-self::after { animation: selfGlow 2.6s ease-in-out infinite; }
+  .h-self-shine::before { animation: selfShine 3.4s cubic-bezier(.4, 0, .2, 1) .8s infinite; }
+  .h-spark i { transform: scale(0); animation: selfTwinkle 2.4s ease-in-out infinite; }
+  .h-spark i:nth-child(2) { animation-delay: .4s; }
+  .h-spark i:nth-child(3) { animation-delay: .8s; }
+  .h-spark i:nth-child(4) { animation-delay: 1.2s; }
+  .h-spark i:nth-child(5) { animation-delay: 1.6s; }
+  .h-spark i:nth-child(6) { animation-delay: 2s; }
+  .h-self:hover svg { animation: faqWiggle .5s ease; }
+}
+@keyframes selfGlow { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes selfShine { 0% { transform: translateX(0) skewX(-20deg); opacity: 0; } 6% { opacity: 1; } 32% { transform: translateX(440%) skewX(-20deg); opacity: 0; } 100% { transform: translateX(440%) skewX(-20deg); opacity: 0; } }
+@keyframes selfTwinkle { 0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; } 15% { transform: scale(1.2) rotate(45deg); opacity: 1; } 35% { transform: scale(.9) rotate(90deg); opacity: 1; } 55% { transform: scale(0) rotate(150deg); opacity: 0; } }
+@media print { .h-spark, .h-self-shine, .h-self::after { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -2308,7 +2352,7 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
           <div class="h-copy">
             <h1>Your Beekeeper task, one clear step at a time.</h1>
             <p>Set up, run the chats on your phone, rate, and check, with a video, a picture or an example at every step.</p>
-            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a><a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a></div>
+            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a><a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a>${D.faq && D.faq.entries.length ? `<a class="btn big h-self" href="#troubleshooting" data-faq-open aria-label="Quick-Self Help: FAQ & troubleshooting" title="FAQ & troubleshooting: type your problem, get the answer"><span class="h-self-shine" aria-hidden="true"></span>${I('faq', 21)}<span>Quick-Self Help</span><span class="h-spark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></a>` : ''}</div>
             <p class="h-sub">${D.faq && D.faq.entries.length ? `<a href="#troubleshooting">${I('search', 16)} Got a problem? Type it, get the answer</a>` : ''}${wr ? BH.ext(wr.url, `${I('meet', 16)} Stuck? Ask a QM live in the War Room`) : ''}</p>
           </div>
           <div class="h-art">${BH.art.hero()}</div>
