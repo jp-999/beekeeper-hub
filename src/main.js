@@ -60,6 +60,9 @@
     const g = /^g(\d{1,2})(?:-(.+))?$/.exec(h);
     if (g && P['g' + g[1]]) return { id: 'g' + g[1], anchor: g[2] || '' };
     if (P[h]) return { id: h, anchor: '' };
+    /* An address that moved: a page switched off opens the page that replaces it. */
+    const al = BH.ALIAS && BH.ALIAS[h.split('/')[0]];
+    if (al && P[al]) return { id: al, anchor: '' };
     /* A link to a part of a page: #troubleshooting/-resetting-an-agent, or #record/step-6 for a guide's step. */
     const s = /^([\w-]+)\/(.+)$/.exec(h);
     if (s && P[s[1]]) return { id: s[1], anchor: s[2] };

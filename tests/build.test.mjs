@@ -141,8 +141,12 @@ test('the knowledge file for the CB support sheet: every link opens a real place
   }
 });
 
+/* The guide stays in content/guides/ask.mjs, ready for when the support form is back. */
+const askGuide = (await import('../content/guides/ask.mjs')).default;
+const ASK_ON = !(data.site.features && data.site.features.askForm === false);
+
 test('Ask the QM team: the exact form link, the six real screenshots, the form\'s own wording, guidance only', () => {
-  const a = data.ask;
+  const a = askGuide;
   assert.equal(a.formUrl, 'https://docs.google.com/forms/d/e/1FAIpQLSfYu3n2uqVEV6b4ev-2yfLgqFAjzPxu8y4i0NQ-cXuBiV2i9Q/viewform');
   const shots = [...a.steps.map((s) => s.shot), ...a.routes.flatMap((r) => r.parts.map((x) => x.shot))];
   assert.equal(shots.length, 6, 'six screenshots');
@@ -158,16 +162,31 @@ test('Ask the QM team: the exact form link, the six real screenshots, the form\'
   const all = JSON.stringify(a);
   assert.ok(!/\b(sheet|spreadsheet|triage|claude|priority|admin queue)\b/i.test(all) && !/\bAI\b/.test(all), 'contributor actions and guidance only');
   const askSearch = JSON.stringify(data.search.filter((e) => e.r === 'ask'));
-  for (const [where, text] of [['the guide', all], ['its search entries', askSearch], ['Get help', data.md.help]])
+  for (const [where, text] of ASK_ON ? [['the guide', all], ['its search entries', askSearch], ['Get help', data.md.help]] : [['the guide', all]])
     assert.ok(text.includes('Task feedback or a send-back') && !/\bQC feedback\b/.test(text), `${where}: the form's label "Task feedback or a send-back"`);
   assert.ok(!/\bQC\b/.test(all + askSearch), 'the guide never says QC');
   assert.equal(a.routes[1].examples[0].lines.find((l) => l[0] === 'Describe the problem')[1],
     'Since this morning, Gemini (New) is missing from the sidebar in the Gemini app on my iPhone 15. I updated the app, restarted my phone and tried both assigned demo accounts. I still can’t start my task.', 'Route 2 example: the Agent Gemini demo account');
   const shotsField = a.steps.find((s) => s.id === 'ask-report').fields[0], privacy = shotsField.hint + ' ' + shotsField.tip;
   assert.ok((privacy.match(/crop or blur/gi) || []).length === 1 && /names, email addresses, notifications, login details and any other personal data/.test(shotsField.tip) && !/hide names/i.test(privacy), 'one privacy sentence for screenshots');
-  assert.ok(data.search.some((e) => e.r === 'ask' && e.t === 'Ask the QM team') && data.search.filter((e) => e.r === 'ask').length >= 6, 'the page and its sections are in search');
+  if (ASK_ON) assert.ok(data.search.some((e) => e.r === 'ask' && e.t === 'Ask the QM team') && data.search.filter((e) => e.r === 'ask').length >= 6, 'the page and its sections are in search');
   const kb = JSON.parse(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8'));
   assert.ok(!kb.entries.some((e) => /#ask\b/.test(e.url)) && !JSON.stringify(kb).includes(a.formUrl), 'the knowledge file is unchanged');
+});
+
+test('the support form switched off (site.json → features.askForm): the guide is out of the hub, and nothing points to the form', () => {
+  if (ASK_ON) return;
+  assert.equal(data.ask, null, 'no guide in the page');
+  assert.ok(!data.search.some((e) => e.r === 'ask'), 'no search entries for it');
+  assert.ok(!/\/ask\/|#ask|Ask the QM team|A task I'm working on|Task feedback or a send-back/.test(data.md.help), 'Get help sends CBs to a QM, not to the form');
+  const src = JSON.parse(readFileSync(join(ROOT, 'content/faq.json'), 'utf8')).entries;
+  const hidden = src.filter((e) => e.needs === 'askForm').map((e) => e.id);
+  assert.ok(hidden.length >= 5 && hidden.every((id) => !data.faq.entries.some((e) => e.id === id)), 'the FAQ answers that need the form are left out');
+  for (const e of data.faq.entries) {
+    assert.ok(!e.links.some((l) => /^#ask\b/.test(l.h)), `${e.id}: no link to the form's guide`);
+    assert.ok(!/Ask the QM team(?!\.)|support form|A task I'm working on|Task feedback or a send-back|Something else: my account/.test(e.html), `${e.id}: no step through the form`);
+  }
+  assert.ok(readFileSync(join(ROOT, 'dist/404.html'), 'utf8').includes('"ask":"help"'), 'the old /ask/ address opens Get help');
 });
 
 test('Muse\'s shareable link: step 2 sends the new prompt, its picture is in every build, and the old prompt is gone', () => {

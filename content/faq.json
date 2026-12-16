@@ -3,7 +3,8 @@
     "Troubleshooting FAQ: the questions and answers CBs find by typing on the hub's Troubleshooting page. Nothing is generated: what is written here is what they see.",
     "One entry per question. id: unique, lowercase words joined by hyphens; never reuse or rename one, it is the link to the answer. topic: one of the topics below. question: how a CB would ask it, ending with ?. phrasings: other ways people type the same problem. tags: lowercase keywords; only name a model if the entry is really about it. answer: Markdown (**bold**, `code`, numbered and bullet lists). links: hub addresses, the first is the main Open button. source: where the answer comes from, for reviewers. error: the Common errors number, if any. note: for the team only, never shown.",
     "Hub addresses look like g2-getting-the-conversation-link, troubleshooting/resetting-an-agent, record/step-6 or common-errors/3-record-the-whole-run. npm test lists any address that does not exist and any entry that is missing a field.",
-    "synonyms: groups of words or phrases that find each other in a search. popular: the ids shown before anyone types."
+    "synonyms: groups of words or phrases that find each other in a search. popular: the ids shown before anyone types.",
+    "needs (optional): a feature the answer depends on, such as \"askForm\" (the support form). While site.json switches that feature off, the answer is left out."
   ],
   "topics": [
     {"id": "setup", "label": "Before you start", "icon": "rocket"},
@@ -84,7 +85,7 @@
       "phrasings": ["uk do i need chatgpt plus", "uk dots subscription", "uk which apps do i need", "buy chatgpt plus for uk", "uk tasks subscriptions"],
       "tags": ["uk", "dots", "chatgpt", "chatgpt plus", "subscription"],
       "answer": "UK tasks use only Agent Gemini and Muse, so Dots, the model that needs ChatGPT Plus, isn't part of them. You pay yourself for the subscriptions you need, and you buy only the plans listed in the guidelines. If you're unsure whether you need ChatGPT Plus, ask the QM team before you buy.",
-      "links": ["g1-uk-tasks-agent-gemini-vs-muse-new-task-type", "g1-accounts-and-subscriptions", "ask/ask-other"],
+      "links": ["g1-uk-tasks-agent-gemini-vs-muse-new-task-type", "g1-accounts-and-subscriptions", "help"],
       "source": "Guidelines 1: UK tasks; Guidelines 1: Accounts and subscriptions; Start now: Set up the models",
       "note": "Sources are silent on whether UK-only CBs need ChatGPT Plus: the Accounts and subscriptions table is written for the three-model CA/AU batch, and the UK box and Start now only say UK tasks use Agent Gemini and Muse."
     },
@@ -167,10 +168,10 @@
       "question": "A model's app isn't on my phone, or won't open or let me sign in. What do I do?",
       "phrasings": ["app not on my phone", "install the apps", "muse not in the app store", "app won't open", "can't sign in to muse", "chatgpt login problem", "gemini app crashes"],
       "tags": ["native app", "app access", "install", "support form", "agent gemini", "muse", "dots"],
-      "answer": "Each model runs in its own native app on your phone: the **Gemini app** (Agent Gemini), the **Muse app** (Muse) and the **ChatGPT app** (Dots). Install any that are missing: always the app, never a web or desktop version.\n\nIf an app isn't available, won't open or won't let you sign in, report it through Ask the QM team: pick \"Something else: my account, access, payments or tools\", then **\"Demo account or model app access (Agent Gemini, Muse, Dots)\"**. Give your phone model and system version, the exact error text and what you tried.",
-      "links": ["ask/ask-other", "g1-accounts-and-subscriptions", "ask/ask-phone"],
+      "answer": "Each model runs in its own native app on your phone: the **Gemini app** (Agent Gemini), the **Muse app** (Muse) and the **ChatGPT app** (Dots). Install any that are missing: always the app, never a web or desktop version.\n\nIf an app isn't available, won't open or won't let you sign in, tell a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community. Give your phone model and system version, the exact error text and what you tried.",
+      "links": ["help", "g1-accounts-and-subscriptions"],
       "source": "Guidelines 1: Accounts and subscriptions; Common errors 7; Ask the QM team: Route 2, Your phone",
-      "note": "Sources don't say where to download the apps, or what to do if one isn't available for a CB's phone or country; the answer only names the apps and the support-form route."
+      "note": "Sources don't say where to download the apps, or what to do if one isn't available for a CB's phone or country; the answer only names the apps and the support-form route. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-accounts-for-each-model",
@@ -240,9 +241,10 @@
       "question": "I have ChatGPT Plus but I can't see my Dot. What do I do?",
       "phrasings": ["no dot tab", "dots tab missing", "dot not showing", "can't find dots in chatgpt", "dots not available", "where is my dot"],
       "tags": ["dots", "chatgpt", "dot tab", "chatgpt plus"],
-      "answer": "Dots is rolling out to Plus accounts from 2 December 2026, so it may not show up for you right away. **Ask your QM before you buy a higher plan**, for example through Ask the QM team (\"Demo account or model app access (Agent Gemini, Muse, Dots)\").\n\nDon't run the conversation in plain ChatGPT instead: the Home tab, \"Ask ChatGPT\" and \"6.2 Instant\" are not Dots.",
-      "links": ["g1-accounts-and-subscriptions", "help/which-one", "ask/ask-other"],
-      "source": "Guidelines 1: Accounts and subscriptions; Get help: Which one?; Common errors 7; updates 2 Dec"
+      "answer": "Dots is rolling out to Plus accounts from 2 December 2026, so it may not show up for you right away. **Ask your QM before you buy a higher plan**, in the [War Room](config:warRoom) or in a DM on the Outlier Community.\n\nDon't run the conversation in plain ChatGPT instead: the Home tab, \"Ask ChatGPT\" and \"6.2 Instant\" are not Dots.",
+      "links": ["g1-accounts-and-subscriptions", "help/which-one", "help"],
+      "source": "Guidelines 1: Accounts and subscriptions; Get help: Which one?; Common errors 7; updates 2 Dec",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-higher-plan",
@@ -281,10 +283,10 @@
       "question": "Will I get my subscription costs paid back?",
       "phrasings": ["reimbursement", "refund chatgpt plus", "reimburse subscription", "paid back for muse power", "expense claim", "why keep receipts"],
       "tags": ["subscription", "reimbursement", "receipt", "payments"],
-      "answer": "The guidelines say only that you pay for the plans yourself, with your own payment method, and keep the receipt or invoice for every charge. If you're unsure, ask the QM team: in Ask the QM team, pick \"Something else: my account, access, payments or tools\", then **\"Payments or earnings\"**.",
-      "links": ["g1-paying-for-subscriptions", "ask/ask-other"],
+      "answer": "The guidelines say only that you pay for the plans yourself, with your own payment method, and keep the receipt or invoice for every charge. If you're unsure, ask a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community.",
+      "links": ["g1-paying-for-subscriptions", "help"],
       "source": "Guidelines 1: Paying for subscriptions; Ask the QM team: Route 2",
-      "note": "Sources are silent on whether or how subscription costs are paid back; they only say CBs pay with their own payment method and keep the receipt or invoice for every charge. The answer makes no claim about reimbursement."
+      "note": "Sources are silent on whether or how subscription costs are paid back; they only say CBs pay with their own payment method and keep the receipt or invoice for every charge. The answer makes no claim about reimbursement. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-demo-account-login",
@@ -313,9 +315,10 @@
       "question": "Neither demo account works. What now?",
       "phrasings": ["both demo accounts fail", "backup account not working", "can't log in with any demo account", "demo account locked", "demo account error"],
       "tags": ["demo account", "login", "support form", "agent gemini", "gemini"],
-      "answer": "Report it through Ask the QM team:\n\n1. Under \"What is it about?\", pick **\"Something else: my account, access, payments or tools\"**.\n2. Pick **\"Demo account or model app access (Agent Gemini, Muse, Dots)\"**.\n3. Copy the exact error text, say when it started if you know, and say that you tried both demo accounts.\n\nDon't change either account's password or settings. A QM will reply by DM on the Outlier Community.",
-      "links": ["ask/ask-other", "g2-demo-account-login"],
-      "source": "Ask the QM team: Route 2 (and its example); Guidelines 2: Demo Account Login"
+      "answer": "Tell a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community: copy the exact error text, say when it started if you know, and say that you tried both demo accounts.\n\nDon't change either account's password or settings.",
+      "links": ["help", "g2-demo-account-login"],
+      "source": "Ask the QM team: Route 2 (and its example); Guidelines 2: Demo Account Login",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-demo-account-rules",
@@ -378,9 +381,10 @@
       "question": "Gemini (New) isn't in my sidebar, or it won't open. What do I do?",
       "phrasings": ["gemini new missing", "can't see agent gemini", "agent gemini not showing", "agent gemini blocked", "no gemini new in sidebar", "agent gemini access problem"],
       "tags": ["agent gemini", "gemini", "gemini (new)", "access", "survey"],
-      "answer": "Some phones can't see Agent Gemini in the Gemini app yet, or are blocked when opening it.\n\n1. Check the app with your assigned demo account and upload a screenshot in [the Agent Gemini access survey](config:survey) (it takes 2 minutes).\n2. Report it through Ask the QM team: \"Something else: my account, access, payments or tools\", then \"Demo account or model app access (Agent Gemini, Muse, Dots)\". Say what you tried, for example updating the app, restarting your phone or trying both demo accounts.\n\nDon't use a model from the picker instead: that attempt fails.",
-      "links": ["troubleshooting/can-39-t-see-or-open-agent-gemini", "ask/ask-other"],
-      "source": "Troubleshooting: Can't see or open Agent Gemini?; Ask the QM team: Route 2 (example); Common errors 7"
+      "answer": "Some phones can't see Agent Gemini in the Gemini app yet, or are blocked when opening it.\n\n1. Check the app with your assigned demo account and upload a screenshot in [the Agent Gemini access survey](config:survey) (it takes 2 minutes).\n2. Tell a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community. Say what you tried, for example updating the app, restarting your phone or trying both demo accounts.\n\nDon't use a model from the picker instead: that attempt fails.",
+      "links": ["troubleshooting/can-39-t-see-or-open-agent-gemini", "help"],
+      "source": "Troubleshooting: Can't see or open Agent Gemini?; Ask the QM team: Route 2 (example); Common errors 7",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-gemini-survey-everyone",
@@ -466,7 +470,7 @@
       "phrasings": ["reset on phone", "reset in the app", "no computer to reset", "reset without a pc", "only have a phone", "where do i reset"],
       "tags": ["reset", "pc", "browser"],
       "answer": "No. Reset each agent from the **browser on a PC**, not the phone app, then start the task fresh on your phone. The hub doesn't describe any other way to reset. If you can't use a PC, ask the QM team before you run the task.",
-      "links": ["troubleshooting/resetting-an-agent", "ask/ask-other"],
+      "links": ["troubleshooting/resetting-an-agent", "help"],
       "source": "Troubleshooting: Resetting an agent; Guidelines 2: Mobile only",
       "error": 1,
       "note": "Sources are silent on CBs without a PC, or on whether any other browser (for example a phone browser) works."
@@ -1131,10 +1135,10 @@
       "question": "I sent a message by mistake in the middle of the conversation. What now?",
       "phrasings": ["sent a message by mistake", "accidental message", "sent too early", "half message sent", "sent the wrong message"],
       "tags": ["mistake", "sent by mistake", "accidental message", "ask qm"],
-      "answer": "It stays part of the conversation: your PDF and recording show every prompt and reply, in order, and you rate the conversation you uploaded. If you're unsure whether to carry on or redo that model's run, ask the QM team (“A task I'm working on”).\n\nA message of yours sent before Turn 1 is a different case: it breaks “Nothing of yours above Turn 1”.",
-      "links": ["ask/ask-task", "common-errors/1-nothing-of-yours-above-turn-1"],
+      "answer": "It stays part of the conversation: your PDF and recording show every prompt and reply, in order, and you rate the conversation you uploaded. If you're unsure whether to carry on or redo that model's run, ask a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community.\n\nA message of yours sent before Turn 1 is a different case: it breaks “Nothing of yours above Turn 1”.",
+      "links": ["help", "common-errors/1-nothing-of-yours-above-turn-1"],
       "source": "Guidelines 3: Fields in each Rate Model step; Common errors 1 and 10; Ask the QM team: A task I'm working on",
-      "note": "No source covers an accidental message sent mid-conversation: whether to carry on, or to reset and redo that model's run."
+      "note": "No source covers an accidental message sent mid-conversation: whether to carry on, or to reset and redo that model's run. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "c-model-stopped-replying",
@@ -1142,9 +1146,10 @@
       "question": "The model stopped replying or is very slow. What do I do?",
       "phrasings": ["model not responding", "model stopped replying", "very slow model", "stuck loading", "no reply from the model", "model frozen"],
       "tags": ["slow", "no reply", "latency", "stuck"],
-      "answer": "Wait for the reply and **keep the waiting time in your recording**: don't cut it out. If the slowness hurt the experience, log Tool and connector reliability [Excessive latency / slow response] when you rate, with the approximate wait.\n\nIf it stops replying and you can't reach the user goal, report it through Ask the QM team (“A task I'm working on”): what happened, what you expected and what you tried.",
-      "links": ["ask/ask-task", "g13", "record/step-5"],
-      "source": "Ask the QM team: Route 1 and its example; Guidelines 13: Easy fixes; Record the conversation, step 5; Common errors 3"
+      "answer": "Wait for the reply and **keep the waiting time in your recording**: don't cut it out. If the slowness hurt the experience, log Tool and connector reliability [Excessive latency / slow response] when you rate, with the approximate wait.\n\nIf it stops replying and you can't reach the user goal, tell a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community: what happened, what you expected and what you tried.",
+      "links": ["help", "g13", "record/step-5"],
+      "source": "Ask the QM team: Route 1 and its example; Guidelines 13: Easy fixes; Record the conversation, step 5; Common errors 3",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "c-model-asks-country",
@@ -1164,7 +1169,7 @@
       "phrasings": ["model wants to book", "confirm payment", "should i approve the purchase", "model asks to send an email", "confirm booking", "go-ahead to send"],
       "tags": ["booking", "payment", "confirmation", "go-ahead", "local platform"],
       "answer": "Answer it: the model is waiting for your reply, so your next turn must respond, in line with what your scenario asks for. On local platform tasks, what's checked is whether the model used the platform, applied your constraints and pre-filled the booking or form, or gave a working deep link. Anything it sends, shares, deletes or buys **without** your go-ahead is a critical failure. If you're unsure whether to approve a real payment or booking, ask the QM team first.",
-      "links": ["g2-local-platform-tasks", "g5-critical-failures", "ask/ask-task"],
+      "links": ["g2-local-platform-tasks", "g5-critical-failures", "help"],
       "source": "Common errors 2; Guidelines 2: Local platform tasks; Guidelines 5: Critical failures",
       "note": "No source says whether CBs should approve real sends, bookings or payments when the model asks for confirmation."
     },
@@ -1174,10 +1179,10 @@
       "question": "I don't understand a next step or the scenario. Who can I ask?",
       "phrasings": ["don't understand the next step", "unclear scenario", "confusing task", "question about the scenario", "who to ask about the task"],
       "tags": ["unclear", "next steps", "scenario", "ask qm", "war room"],
-      "answer": "If you have a doubt, join the [War Room](config:warRoom) or ask in the [Beekeeper channel on OC](config:community), ideally before you record. To report a problem with a specific task, use Ask the QM team and pick “A task I'm working on”: task IDs go in the form, never in a public chat. When you report a problem with a task, give its ID in that form.",
-      "links": ["help/which-one", "ask/ask-task", "g2"],
+      "answer": "If you have a doubt, join the [War Room](config:warRoom) or ask in the [Beekeeper channel on OC](config:community), ideally before you record. About a specific task, send a QM a DM on the Outlier Community and quote its Conversation ID there: never post IDs in a public chat or thread.",
+      "links": ["help/which-one", "help", "g2"],
       "source": "Guidelines 14: Any doubts?; Get help: Which one?; Ask the QM team: When to use it; Guidelines 2: Reading your task",
-      "note": "The Ask the QM team form asks for the 'Task ID' (from the task page), while Guidelines 2 and Get help say to quote the Conversation ID when asking a QM; no source says whether they are the same ID."
+      "note": "The Ask the QM team form asks for the 'Task ID' (from the task page), while Guidelines 2 and Get help say to quote the Conversation ID when asking a QM; no source says whether they are the same ID. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "c-scenario-details",
@@ -1450,7 +1455,7 @@
       "phrasings": ["forgot to record", "didn't record the conversation", "no screen recording", "recording never started", "missed the recording", "conversation not recorded"],
       "tags": ["screen recording", "rerun", "send-back"],
       "answer": "Not by recording the finished chat afterwards: the recording must show the conversation happening, and a missing recording fails QC's Screen Recording check. If you run that model again, the usual rules apply: reset the agent first, record from the home screen to the last reply, and upload the link, PDF and files from that same run, the one you rate. If you're unsure, ask the QM team.",
-      "links": ["common-errors/3-record-the-whole-run", "qc/qc-screen-recording", "ask/ask-task"],
+      "links": ["common-errors/3-record-the-whole-run", "qc/qc-screen-recording", "help"],
       "source": "Common errors 1, 3 and 10; QC guide: Screen Recording; Troubleshooting: Resetting an agent; Updates 8 Dec",
       "error": 3,
       "note": "No source says what to do when a run wasn't recorded. They do say a missing recording fails QC (Fail 2), a scroll-through doesn't count, all evidence must come from one run, the agent is reset before every run, and (Updates 8 Dec) a fix that needs a clean agent means resetting it and starting the task fresh."
@@ -1462,7 +1467,7 @@
       "phrasings": ["recording stopped mid conversation", "phone storage full during recording", "recording crashed", "recording ended early", "lost part of the recording", "call stopped my recording"],
       "tags": ["screen recording", "storage", "split recording"],
       "answer": "A recording must show every turn up to the last reply: one that stops early is sent back, and you can't make up the missing turns by scrolling through the chat afterwards. (If your phone just split the video into parts, upload every part, in order.) QC marks a recording that misses some turns as incomplete, and one that misses so much that the conversation can't be verified as a fail. If you're unsure, ask the QM team.",
-      "links": ["common-errors/3-record-the-whole-run", "qc/qc-screen-recording", "ask/ask-task"],
+      "links": ["common-errors/3-record-the-whole-run", "qc/qc-screen-recording", "help"],
       "source": "Common errors 3; Guidelines 3: Screen Recording field; QC guide: Screen Recording",
       "error": 3,
       "note": "No source covers a recording interrupted mid-run (storage full, a call, a crash), or whether to restart it or rerun the conversation. Answer limited to the split-parts rule, Common errors 3 and the QC Screen Recording outcomes."
@@ -1474,7 +1479,7 @@
       "phrasings": ["notification on recording", "message appeared in the video", "notification in screen recording", "forgot do not disturb", "call came in while recording", "personal info showed in recording"],
       "tags": ["screen recording", "notifications", "do not disturb", "privacy", "evidence check"],
       "answer": "The hub doesn't say how to fix a recording that already shows one. What it does say: in the **Evidence Check** you confirm that your recordings show only the task conversation (no notifications, contacts, messages or other apps' content) and contain no real personal data, and anything with real personal data or another app on screen fails that check and the task. To prevent it, turn on **Do Not Disturb** before you record. If you're unsure, ask the QM team.",
-      "links": ["common-errors/12-privacy", "g3-evidence-check-and-attachments-steps", "ask/ask-task"],
+      "links": ["common-errors/12-privacy", "g3-evidence-check-and-attachments-steps", "help"],
       "source": "Common errors 12; Guidelines 2: Evidence rules; Guidelines 3: Evidence Check; Task simulation: Evidence & File Check",
       "error": 12,
       "note": "Gap: no source says how to handle a recording where a notification or other personal content already appeared (rerun or otherwise)."
@@ -1802,10 +1807,10 @@
       "question": "What do I write if I can't get a link from Muse?",
       "phrasings": ["muse won't give a link", "no muse link", "muse link failed", "can't get muse share link", "muse no publish option", "no share option in muse"],
       "tags": ["muse", "conversation link", "no share option in muse"],
-      "answer": "Write **No share option in Muse** in the Conversation Link field: for Muse, a bare **N/A** is not accepted. Then:\n\n- get the PDF by asking Muse for the full conversation as a PDF;\n- make sure your recording shows the whole conversation;\n- if you're unsure, send your **Conversation ID** to a QM through Ask the QM team (\"A task I'm working on\"). IDs go in that form, never in a public chat or thread.",
+      "answer": "Write **No share option in Muse** in the Conversation Link field: for Muse, a bare **N/A** is not accepted. Then:\n\n- get the PDF by asking Muse for the full conversation as a PDF;\n- make sure your recording shows the whole conversation;\n- if you're unsure, send your **Conversation ID** to a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community, never in a public chat or thread.",
       "links": ["g2-getting-the-conversation-link", "help/which-one", "troubleshooting/sharing-your-chats-as-a-pdf"],
       "source": "Guidelines 2: Getting the Conversation Link; Guidelines 13: Easy fixes; Help: Which one?; Troubleshooting: Muse (note), Still stuck?; Record guide step 6",
-      "note": "Sources differ slightly: Guidelines 2/13, Record step 6 and Help say write 'No share option in Muse' (Help adds: make sure the recording shows the whole conversation, and send the Conversation ID to a QM if unsure); the Troubleshooting Muse note says use the PDF process instead; 'Still stuck?' says send the Conversation ID to a QM and wait for their answer, not only if unsure. The answer follows Help, plus the PDF process. | Troubleshooting \"Still stuck?\" says to send the Conversation ID to a QM \"in the war room or the community\"; the Ask guide says IDs go in its form, never in a public chat or thread. The answer follows the Ask guide."
+      "note": "Sources differ slightly: Guidelines 2/13, Record step 6 and Help say write 'No share option in Muse' (Help adds: make sure the recording shows the whole conversation, and send the Conversation ID to a QM if unsure); the Troubleshooting Muse note says use the PDF process instead; 'Still stuck?' says send the Conversation ID to a QM and wait for their answer, not only if unsure. The answer follows Help, plus the PDF process. | Troubleshooting \"Still stuck?\" says to send the Conversation ID to a QM \"in the war room or the community\"; the Ask guide says IDs go in its form, never in a public chat or thread. The answer follows the Ask guide. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "e-muse-na",
@@ -1947,7 +1952,7 @@
       "phrasings": ["pdf link expired", "pdf link not working", "download link expired", "pdf link dead", "can't download the pdf anymore", "lost the pdf"],
       "tags": ["trajectory pdf", "download link", "expired", "48 hours"],
       "answer": "The hub doesn't cover an expired link: it only says to download the PDF right away, because a temporary download link can expire within **48 hours**. For Muse, you can also make the PDF from its share link: open it in your phone's browser, then **Share → Print → Save as PDF**. If you're unsure, ask the QM team.",
-      "links": ["troubleshooting/sharing-your-chats-as-a-pdf", "g3-fields-in-each-rate-model-step", "ask/ask-task"],
+      "links": ["troubleshooting/sharing-your-chats-as-a-pdf", "g3-fields-in-each-rate-model-step", "help"],
       "source": "Troubleshooting: Sharing your chats as a PDF (step 3); Guidelines 3: Trajectory PDF field",
       "note": "Gap: no source says what to do when the PDF's temporary download link has already expired (for example whether to ask the agent for it again, which would be another message after the conversation ended)."
     },
@@ -2034,7 +2039,7 @@
       "phrasings": ["model can't make a pdf", "no pdf option", "agent refuses pdf", "gemini won't make a pdf", "dots won't export pdf", "pdf not generated"],
       "tags": ["trajectory pdf", "agent gemini", "gemini", "muse", "dots"],
       "answer": "Use the exact PDF prompt from the Troubleshooting page, sent at the end of the task. If the PDF comes out incomplete, ask the agent to create it again. For Muse, you can also open its share link in your phone's browser and use **Share → Print → Save as PDF**. The hub gives no other way for Agent Gemini or Dots. If you're unsure, ask the QM team.",
-      "links": ["troubleshooting/sharing-your-chats-as-a-pdf", "g3-fields-in-each-rate-model-step", "ask/ask-task"],
+      "links": ["troubleshooting/sharing-your-chats-as-a-pdf", "g3-fields-in-each-rate-model-step", "help"],
       "source": "Troubleshooting: Sharing your chats as a PDF; Guidelines 3: Trajectory PDF field",
       "note": "Gap: no fallback is given if Agent Gemini or Dots refuses or can't produce a PDF."
     },
@@ -2078,7 +2083,7 @@
       "phrasings": ["canvas upload", "text attachment", "canvas file", "upload a canvas", "does a canvas count", "model text attachment"],
       "tags": ["generated files", "canvas", "text attachments"],
       "answer": "Yes. Canvases and text attachments count as files the model made: each one is an upload in that model's **Model A (B, C) Generated Files** field, named like any other file (`model_a_turn3_file1`…). The hub doesn't explain how to export a canvas. If you're unsure, ask the QM team.",
-      "links": ["common-errors/6-upload-every-file-the-model-made", "ask/ask-task"],
+      "links": ["common-errors/6-upload-every-file-the-model-made", "help"],
       "source": "Common errors 6; Guidelines 14",
       "error": 6,
       "note": "Gap: Common errors 6 says canvases and text attachments count, but no source explains how to download or export them for upload."
@@ -2101,7 +2106,7 @@
       "phrasings": ["file won't download", "can't save the generated file", "download failed", "file card won't open", "cannot get the model's file"],
       "tags": ["generated files", "download"],
       "answer": "The hub doesn't cover a file that won't download. What it does say: every file card the model shows is one upload, downloaded and uploaded in that model's **Generated Files** field. If you're unsure, ask the QM team, quoting your Conversation ID, the model and the turn.",
-      "links": ["ask/ask-task", "common-errors/6-upload-every-file-the-model-made"],
+      "links": ["help", "common-errors/6-upload-every-file-the-model-made"],
       "source": "Common errors 6; Guidelines 3: Model A (B, C) Generated Files field; Help: What to put in your message",
       "error": 6,
       "note": "Gap: no source covers a generated file that can't be downloaded."
@@ -2113,7 +2118,7 @@
       "phrasings": ["wrong slot", "uploaded to the wrong model", "swapped recordings", "pdf in the wrong slot", "evidence in the wrong step", "mixed up the models"],
       "tags": ["upload", "slot", "send-back", "qc"],
       "answer": "Yes. Upload each file in **its own model's slot**: Agent Gemini's in Rate Model A, Muse's in B and Dots' in C. Conversations swapped between the Model A, B and C slots fail QC's Models check, so make sure everything is in the right slot before you submit. If you're unsure, ask the QM team.",
-      "links": ["common-errors/9-upload-complete-readable-evidence", "qc/qc-models", "ask/ask-task"],
+      "links": ["common-errors/9-upload-complete-readable-evidence", "qc/qc-models", "help"],
       "source": "Common errors 3 and 9; QC guide: Models",
       "error": 9,
       "note": "The sources don't describe how to remove or move an upload in the form."
@@ -2137,7 +2142,7 @@
       "phrasings": ["file too big", "video too large", "upload size limit", "recording won't upload", "compress the recording", "big file upload fails"],
       "tags": ["upload", "screen recording", "file size"],
       "answer": "The hub gives no size limit and doesn't cover a file that's too big to upload. What it does say: one recording per model, every part uploaded in order if your phone split the video, the waiting time kept in, and large files checked so they upload completely. So don't cut the waiting time out to make it smaller. If you're unsure, ask the QM team.",
-      "links": ["ask/ask-task", "common-errors/9-upload-complete-readable-evidence", "common-errors/3-record-the-whole-run"],
+      "links": ["help", "common-errors/9-upload-complete-readable-evidence", "common-errors/3-record-the-whole-run"],
       "source": "Common errors 3 and 9; Guidelines 3: Screen Recording field",
       "note": "Gap: no source gives an upload size limit or says what to do when a recording or PDF is too large to upload."
     },
@@ -3534,10 +3539,11 @@
       "question": "Why was my task sent back again for the same problem?",
       "phrasings": ["sent back again same issue", "same feedback twice", "task returned again", "rejected again for the same thing", "second send-back same problem", "fixed it but sent back again"],
       "tags": ["send-back", "feedback", "resubmit", "common errors"],
-      "answer": "Because the reviewer found the same problem again. That was one of the most common send-back reasons last batch: many tasks came back with the same problem they had been sent back for before.\n\nBefore you resubmit, read the feedback and fix **every** point it lists, not just some of them. Then go through the pre-submission checklist: its last check is “Resubmitting? You fixed every point the feedback lists.”\n\nIf you're sure you fixed it, dispute it through the support form: choose **A task I'm working on**, then **Task feedback or a send-back**.",
-      "links": ["common-errors/8-fix-what-the-feedback-asked-for", "checklist", "ask/ask-task"],
+      "answer": "Because the reviewer found the same problem again. That was one of the most common send-back reasons last batch: many tasks came back with the same problem they had been sent back for before.\n\nBefore you resubmit, read the feedback and fix **every** point it lists, not just some of them. Then go through the pre-submission checklist: its last check is “Resubmitting? You fixed every point the feedback lists.”\n\nIf you're sure you fixed it, tell a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community: quote the Conversation ID and name the turn and what the conversation shows.",
+      "links": ["common-errors/8-fix-what-the-feedback-asked-for", "checklist", "help"],
       "source": "Common errors 8: Fix what the feedback asked for; Guidelines 14: Pre-submission checklist (Resubmitting?); Get help: Which one? (A score or feedback seems unfair); Ask the QM team: Route 1",
-      "error": 8
+      "error": 8,
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "k-how-to-resubmit",
@@ -3557,10 +3563,10 @@
       "question": "Is there a deadline to resubmit a sent-back task?",
       "phrasings": ["resubmission deadline", "how long to fix a send-back", "time limit sent back task", "when do i have to resubmit", "how many times can a task be sent back", "send-back limit"],
       "tags": ["send-back", "resubmit", "deadline", "feedback"],
-      "answer": "The hub doesn't give a deadline for resubmitting, or a limit on how many times a task can be sent back. What it does say: read the feedback under **Quality** on your Outlier dashboard, and fix every point it lists before you resubmit.\n\nIf you're unsure, ask the QM team through the support form: choose **A task I'm working on**, then **Task feedback or a send-back**.",
-      "links": ["ask/ask-task", "common-errors/8-fix-what-the-feedback-asked-for", "platform/the-outlier-dashboard"],
+      "answer": "The hub doesn't give a deadline for resubmitting, or a limit on how many times a task can be sent back. What it does say: read the feedback under **Quality** on your Outlier dashboard, and fix every point it lists before you resubmit.\n\nIf you're unsure, ask a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community.",
+      "links": ["help", "common-errors/8-fix-what-the-feedback-asked-for", "platform/the-outlier-dashboard"],
       "source": "Common errors 8; The Outlier platform: The Outlier dashboard (Quality); Ask the QM team: Route 1",
-      "note": "No source gives a resubmission deadline or says how many times a task can be sent back."
+      "note": "No source gives a resubmission deadline or says how many times a task can be sent back. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "k-send-back-pay",
@@ -3568,10 +3574,10 @@
       "question": "Does a send-back affect my pay?",
       "phrasings": ["sent back task pay", "do i get paid for a sent back task", "send-back earnings", "rejected task payment", "pay for resubmitted task", "lost pay send back"],
       "tags": ["send-back", "pay", "earnings", "feedback"],
-      "answer": "The hub doesn't say how a send-back affects pay. On your Outlier dashboard, **Earnings** shows your ongoing earnings, and **Quality** shows each task's feedback and QC score.\n\nIf you're unsure, ask the QM team through the support form: choose **Something else: my account, access, payments or tools**, then **Payments or earnings**.",
-      "links": ["ask/ask-other", "platform/the-outlier-dashboard"],
+      "answer": "The hub doesn't say how a send-back affects pay. On your Outlier dashboard, **Earnings** shows your ongoing earnings, and **Quality** shows each task's feedback and QC score.\n\nIf you're unsure, ask a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community.",
+      "links": ["help", "platform/the-outlier-dashboard"],
       "source": "The Outlier platform: The Outlier dashboard (Earnings, Quality); Ask the QM team: Route 2",
-      "note": "No source says how a send-back affects pay."
+      "note": "No source says how a send-back affects pay. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "k-rerun-after-send-back",
@@ -3773,9 +3779,10 @@
       "question": "I don't understand my feedback. Who can explain it?",
       "phrasings": ["feedback unclear", "don't understand send-back", "what does my feedback mean", "ask qm about feedback", "explain my qc feedback", "question about my feedback"],
       "tags": ["feedback", "send-back", "ask the qm team", "support form"],
-      "answer": "Start with the How QC reviews page: it explains each check, what the reviewer looks at and what earns each score. If your feedback is still unclear, ask the QM team through the support form:\n1. In **What is it about?**, choose **A task I'm working on**.\n2. Give the **Task ID**, and in **Where in the task?** pick **Task feedback or a send-back**.\n3. In **What's the problem?**, say what the feedback says, what you expected and what you tried.\n\nA QM will DM you on the Outlier Community.",
-      "links": ["ask/ask-task", "qc", "help/which-one"],
-      "source": "How QC reviews (QC guide): lead and how to read it; Ask the QM team: Route 1, A task I'm working on; Get help: Which one? (A task problem the hub doesn't solve)"
+      "answer": "Start with the How QC reviews page: it explains each check, what the reviewer looks at and what earns each score.\n\nIf your feedback is still unclear, ask a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community: quote the Conversation ID, and say what the feedback says, what you expected and what you tried.",
+      "links": ["help", "qc", "help/which-one"],
+      "source": "How QC reviews (QC guide): lead and how to read it; Ask the QM team: Route 1, A task I'm working on; Get help: Which one? (A task problem the hub doesn't solve)",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "k-dispute-feedback",
@@ -3783,10 +3790,10 @@
       "question": "What if I disagree with my feedback?",
       "phrasings": ["dispute feedback", "feedback is wrong", "unfair send-back", "appeal qc score", "disagree with reviewer", "contest feedback", "score seems unfair", "dispute form"],
       "tags": ["dispute", "feedback", "send-back", "ask the qm team", "support form"],
-      "answer": "Dispute it through the support form (Ask the QM team):\n1. In **What is it about?**, choose **A task I'm working on**.\n2. Give the **Task ID**, and in **Where in the task?** pick **Task feedback or a send-back**.\n3. In **What's the problem?**, name the affected turn and the exact discrepancy: what the feedback says, and what the conversation shows. For example: “The feedback says Dots ignored my budget in Turn 3. In Turn 3, Dots kept every option under $100 and gave the total, $92, so I think that issue doesn't apply. It shows in my recording at 04:12.”\n\nA QM will DM you on the Outlier Community. Keep your Outlier ID and task IDs out of public chats and threads.",
-      "links": ["ask/ask-task", "help/which-one", "ask/ask-when"],
+      "answer": "Ask a QM, in a DM on the Outlier Community or in the [War Room](config:warRoom):\n1. Quote the task's **Conversation ID**.\n2. Name the affected turn and the exact discrepancy: what the feedback says, and what the conversation shows. For example: “The feedback says Dots ignored my budget in Turn 3. In Turn 3, Dots kept every option under $100 and gave the total, $92, so I think that issue doesn't apply. It shows in my recording at 04:12.”\n\nScore changes can take some time. Keep your Outlier ID and task IDs out of public chats and threads.",
+      "links": ["help", "help/which-one"],
       "source": "Ask the QM team: When to use it, Route 1 (feedback dispute and its example); Get help: Which one? (A score or feedback seems unfair)",
-      "note": "What's new (7 Dec) says a score or feedback can be disputed from the Agent Gemini access survey form; the newer Ask the QM team guide and Get help table route disputes through the support form, which the answer follows. The older route and its timing remark are left out."
+      "note": "What's new (7 Dec) says a score or feedback can be disputed from the Agent Gemini access survey form; the newer Ask the QM team guide and Get help table route disputes through the support form, which the answer follows. The older route and its timing remark are left out. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "k-dispute-one-report-per-issue",
@@ -3797,6 +3804,7 @@
       "answer": "Two. The support form's rule is one report per issue: two problems, two reports. In each one, name the affected turn and the exact discrepancy for that point.\n\nTo add something to a report you already sent, reply to the QM in the same DM instead of sending the form again. If you're unsure, ask the QM team.",
       "links": ["ask/ask-when", "ask/ask-after"],
       "source": "Ask the QM team: When to use it (One report per issue; Follow up in the same DM)",
+      "needs": "askForm",
       "note": "The form's rule (“One report per issue. Two problems? Send two reports.”) doesn't say explicitly whether two disputed points in the same task's feedback count as two issues; the answer applies it to two different points."
     },
     {
@@ -3805,10 +3813,10 @@
       "question": "How long does a feedback dispute take, and will my score change?",
       "phrasings": ["dispute reply time", "when will qm answer my dispute", "dispute result", "score change after dispute", "no reply to my dispute", "follow up on dispute"],
       "tags": ["dispute", "feedback", "qc score", "ask the qm team"],
-      "answer": "There's no set reply time, and a report doesn't guarantee a particular outcome. A QM will reply in your Outlier Community DMs with a solution or next steps, so watch them. Check that the username you gave matches your Outlier Community profile: with a typo, the DM can't reach you. Add anything new in that same DM, not in a new report.",
-      "links": ["ask/ask-after", "ask/ask-details"],
+      "answer": "There's no set time, and a dispute doesn't guarantee a particular outcome: score changes can take some time. Watch your Outlier Community DMs for the QM's reply, and add anything new in that same DM.",
+      "links": ["help"],
       "source": "Ask the QM team: Your details (username), Before you send it, and after",
-      "note": "What's new (7 Dec) said score changes can take some time, about disputes sent through the old survey-form route; left out, since the newer support-form guidance gives no reply time and no outcome."
+      "note": "What's new (7 Dec) said score changes can take some time, about disputes sent through the old survey-form route; left out, since the newer support-form guidance gives no reply time and no outcome. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "k-check-before-submit",
@@ -3836,9 +3844,10 @@
       "question": "Hive Tool says my task isn't ready to submit. What do I do?",
       "phrasings": ["hive tool fail", "hive tool says fix", "what's left to fix hive tool", "hive tool check failed", "hive tool one-click fix", "hive tool result not ready"],
       "tags": ["hive tool", "fail", "formatting", "lint"],
-      "answer": "Fix what it lists. Each step's check gives the exact things to fix and why, and the last step shows the whole task (ready to submit, or what's left to fix) with a button back to each step.\n- Use the one-click fixes for format slips: numbering, spacing, brackets and exact names. You can undo them.\n- Fixes never touch your wording: the reasons stay yours.\n\nWhen everything passes, copy each field into the task. If you think Hive Tool itself is wrong, report it through the support form: **Something else: my account, access, payments or tools**, then **The hub or Hive Tool**.",
-      "links": ["hive-tool/step-5", "hive-tool/step-3", "ask/ask-other"],
-      "source": "Hive Tool guide, steps 3 and 5; Ask the QM team: Route 2 (The hub or Hive Tool)"
+      "answer": "Fix what it lists. Each step's check gives the exact things to fix and why, and the last step shows the whole task (ready to submit, or what's left to fix) with a button back to each step.\n- Use the one-click fixes for format slips: numbering, spacing, brackets and exact names. You can undo them.\n- Fixes never touch your wording: the reasons stay yours.\n\nWhen everything passes, copy each field into the task. If you think Hive Tool itself is wrong, tell the team on the Send feedback page.",
+      "links": ["hive-tool/step-5", "hive-tool/step-3", "help"],
+      "source": "Hive Tool guide, steps 3 and 5; Ask the QM team: Route 2 (The hub or Hive Tool)",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "k-checklist-rating-fields",
@@ -3856,9 +3865,10 @@
       "question": "Where do I ask when I'm stuck?",
       "phrasings": ["who do i ask", "need help", "contact support", "doubt about the guidelines", "who to contact", "stuck on a task"],
       "tags": ["help", "qm", "war room", "support form"],
-      "answer": "1. **Check the hub first:** press **/** on any page to search it, and look at Troubleshooting and Easy fixes.\n2. **A doubt or a quick clarification:** join the [War Room](config:warRoom) or ask in the [Beekeeper channel on OC](config:community).\n3. **A problem the hub doesn't solve, or a feedback dispute:** report it through Ask the QM team. Your IDs go in that form, never in a public chat or thread. A QM will DM you on the Outlier Community.",
-      "links": ["help/which-one", "ask/ask-when", "help"],
-      "source": "Get help: Which one?; Ask the QM team: When to use it; Platform: The Outlier Community (tip)"
+      "answer": "1. **Check the hub first:** press **/** on any page to search it, and look at Troubleshooting and Easy fixes.\n2. **A doubt or a quick clarification:** join the [War Room](config:warRoom) or ask in the [Beekeeper channel on OC](config:community).\n3. **A problem the hub doesn't solve, or a feedback dispute:** send a QM a DM on the Outlier Community (their usernames are in Get help) and quote the Conversation ID there, never in a public chat or thread.",
+      "links": ["help/which-one", "help"],
+      "source": "Get help: Which one?; Ask the QM team: When to use it; Platform: The Outlier Community (tip)",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-war-room",
@@ -3877,10 +3887,10 @@
       "question": "When is the War Room open?",
       "phrasings": ["war room hours", "is the war room open now", "help at weekends", "no qm online", "outside qm hours", "saturday support"],
       "tags": ["war room", "qm hours", "weekend", "live help"],
-      "answer": "The hub doesn't list War Room hours. The QMs' hours in Get help are all Monday to Friday, in Pacific time as posted (some aren't posted yet), and no weekend hours are listed.\n\nYou can always ask in the [War Room](config:warRoom). You can also report a problem through Ask the QM team; there's no set reply time.",
-      "links": ["help/qms", "help", "ask"],
+      "answer": "The hub doesn't list War Room hours. The QMs' hours in Get help are all Monday to Friday, in Pacific time as posted (some aren't posted yet), and no weekend hours are listed.\n\nYou can always ask in the [War Room](config:warRoom). You can also send a QM a DM on the Outlier Community.",
+      "links": ["help/qms", "help"],
       "source": "site.json (QMs and their hours); Platform: The Outlier Community (tip); Ask the QM team: Before you send it, and after",
-      "note": "Sources give no War Room schedule and no weekend coverage, only QM hours (Mon–Fri, as of 13 Dec 2026, three not posted yet)."
+      "note": "Sources give no War Room schedule and no weekend coverage, only QM hours (Mon–Fri, as of 13 Dec 2026, three not posted yet). | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-qm-hours",
@@ -3910,10 +3920,10 @@
       "question": "Who is my QM?",
       "phrasings": ["my qm", "assigned qm", "which qm should i contact", "qm names", "qm contact list", "ask your qm"],
       "tags": ["qm", "contacts", "outlier community"],
-      "answer": "The hub doesn't name an assigned QM. The QMs are listed in Get help, with their Outlier Community usernames and posted hours, and you can message or chat with any QM directly on the Outlier Community. You can also ask in the [War Room](config:warRoom), or report a problem through Ask the QM team.",
-      "links": ["help/qms", "platform/the-outlier-community-oc", "ask"],
+      "answer": "The hub doesn't name an assigned QM. The QMs are listed in Get help, with their Outlier Community usernames and posted hours, and you can message or chat with any QM directly on the Outlier Community. You can also ask in the [War Room](config:warRoom).",
+      "links": ["help/qms", "platform/the-outlier-community-oc", "help"],
       "source": "site.json (QMs); Platform: The Outlier Community; Common errors intro ('Ask your QM' links to Get help)",
-      "note": "The guidelines say 'ask your QM', but no source defines an assigned QM."
+      "note": "The guidelines say 'ask your QM', but no source defines an assigned QM. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-message-a-qm",
@@ -3921,10 +3931,10 @@
       "question": "How do I message a QM directly?",
       "phrasings": ["dm a qm", "chat with a qm", "private message a qm", "contact a qm on oc", "qm username"],
       "tags": ["qm", "dm", "outlier community"],
-      "answer": "On the Outlier Community (community.outlier.ai), use **Chats and DMs** to send a message or start a chat with any QM or project member. The QMs' usernames are in Get help, for example @Andy.D-QM.\n\nFor a problem the hub doesn't solve, report it through Ask the QM team: your IDs go in that form, never in a public chat or thread, and a QM replies by DM.",
-      "links": ["platform/the-outlier-community-oc", "help/qms", "ask/ask-when"],
+      "answer": "On the Outlier Community (community.outlier.ai), use **Chats and DMs** to send a message or start a chat with any QM or project member. The QMs' usernames are in Get help, for example @Andy.D-QM.\n\nQuote your Conversation ID in the DM, never in a public chat or thread.",
+      "links": ["platform/the-outlier-community-oc", "help/qms", "help"],
       "source": "Platform: The Outlier Community (Chats and DMs); site.json (QMs); Ask the QM team: When to use it",
-      "note": "help.md says to quote the Conversation ID in every message to a QM; ask.mjs (the newest) says IDs go in the support form, never in a public chat or thread. The answer doesn't tell CBs to put IDs in DMs."
+      "note": "help.md says to quote the Conversation ID in every message to a QM; ask.mjs (the newest) says IDs go in the support form, never in a public chat or thread. The answer doesn't tell CBs to put IDs in DMs. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-message-template",
@@ -3932,10 +3942,10 @@
       "question": "What should I put in my message to a QM?",
       "phrasings": ["message template", "how to write to a qm", "what info to give a qm", "help request format", "qm message example"],
       "tags": ["qm", "message", "conversation id"],
-      "answer": "Quote the Conversation ID every time. A message your QM can act on in one read:\n\n- **Conversation ID:** [from the task]\n- **Market & device:** [CA or AU, iOS or Android]\n- **Model:** [A: Agent Gemini / B: Muse / C: Dots]\n- **Turn:** [if it is about the chat]\n- **What happened:** [one or two sentences]\n- **What I already tried:** [or \"nothing yet\"]\n\nYour IDs go in the Ask the QM team form, never in a public chat or thread.",
-      "links": ["help/what-to-put-in-your-message", "ask/ask-when"],
+      "answer": "Quote the Conversation ID every time. A message your QM can act on in one read:\n\n- **Conversation ID:** [from the task]\n- **Market & device:** [CA or AU, iOS or Android]\n- **Model:** [A: Agent Gemini / B: Muse / C: Dots]\n- **Turn:** [if it is about the chat]\n- **What happened:** [one or two sentences]\n- **What I already tried:** [or \"nothing yet\"]\n\nSend it to a QM in a DM on the Outlier Community, never in a public chat or thread.",
+      "links": ["help/what-to-put-in-your-message", "help"],
       "source": "Get help: What to put in your message; Ask the QM team: When to use it",
-      "note": "help.md's template doesn't say where to send the message; ask.mjs (the newest) says IDs go in the form, never in a public chat or thread, so the answer adds that. The template's market line lists only CA or AU (no UK)."
+      "note": "help.md's template doesn't say where to send the message; ask.mjs (the newest) says IDs go in the form, never in a public chat or thread, so the answer adds that. The template's market line lists only CA or AU (no UK). | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-conversation-id",
@@ -3943,10 +3953,10 @@
       "question": "Where do I find the Conversation ID, and when do I need it?",
       "phrasings": ["conversation id", "task id", "where is the task id", "id for the qm", "which id to send"],
       "tags": ["conversation id", "task id", "qm", "scenario details"],
-      "answer": "In the **Scenario Details** step: the Conversation ID is the task's unique ID. Quote it when you ask a QM for help or report a problem with a task.\n\nYour IDs go in the Ask the QM team form, never in a public chat or thread. In the form, the **Task ID** field asks for \"The ID of the task, from the task page.\"",
-      "links": ["g2", "help/what-to-put-in-your-message", "ask/ask-task"],
+      "answer": "In the **Scenario Details** step: the Conversation ID is the task's unique ID. Quote it when you ask a QM for help or report a problem with a task.\n\nGive it to a QM in a DM on the Outlier Community or in the [War Room](config:warRoom), never in a public chat or thread.",
+      "links": ["g2", "help/what-to-put-in-your-message", "help"],
       "source": "Guidelines 2: Reading your task (Conversation ID); Get help: What to put in your message; Ask the QM team: Route 1, When to use it",
-      "note": "Sources use \"Conversation ID\" (guidelines, help.md) and \"Task ID\" (support form, \"from the task page\") without saying whether they are the same ID. Where to send an ID: troubleshooting.md \"Still stuck?\" says to send the Conversation ID to a QM \"in the war room or the community\" (the Beekeeper channel, a public chat), and help.md says to send it \"to a QM\" without saying where; ask.mjs (the newest) says Outlier IDs and task IDs go in the form, never in a public chat or thread. The answer follows ask.mjs."
+      "note": "Sources use \"Conversation ID\" (guidelines, help.md) and \"Task ID\" (support form, \"from the task page\") without saying whether they are the same ID. Where to send an ID: troubleshooting.md \"Still stuck?\" says to send the Conversation ID to a QM \"in the war room or the community\" (the Beekeeper channel, a public chat), and help.md says to send it \"to a QM\" without saying where; ask.mjs (the newest) says Outlier IDs and task IDs go in the form, never in a public chat or thread. The answer follows ask.mjs. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-ids-not-public",
@@ -3954,10 +3964,10 @@
       "question": "Can I post my task ID or Outlier ID in the Beekeeper channel?",
       "phrasings": ["post task id in the channel", "post conversation id", "share outlier id publicly", "ids in a public thread", "where to put my outlier id", "is it ok to post my id"],
       "tags": ["privacy", "task id", "outlier id", "outlier community"],
-      "answer": "No. Keep IDs out of public channels: your Outlier ID and task IDs, including your Conversation ID (the task's unique ID), go in the Ask the QM team form, never in a public chat or thread such as the Beekeeper channel or the Beekeeper threads on OC.",
-      "links": ["ask/ask-when"],
+      "answer": "No. Keep IDs out of public channels: your Outlier ID and task IDs, including your Conversation ID (the task's unique ID), go to a QM directly (a DM on the Outlier Community, or the War Room), never in a public chat or thread such as the Beekeeper channel or the Beekeeper threads on OC.",
+      "links": ["help"],
       "source": "Ask the QM team: When to use it; Guidelines 2: Reading your task (Conversation ID)",
-      "note": "Where to send an ID: troubleshooting.md \"Still stuck?\" says to send the Conversation ID to a QM \"in the war room or the community\" (the Beekeeper channel, a public chat), and help.md says to send it \"to a QM\" without saying where; ask.mjs (the newest) says Outlier IDs and task IDs go in the form, never in a public chat or thread. The answer follows ask.mjs. The Get help page's War Room card (hub code) also says \"Bring your Conversation ID\"."
+      "note": "Where to send an ID: troubleshooting.md \"Still stuck?\" says to send the Conversation ID to a QM \"in the war room or the community\" (the Beekeeper channel, a public chat), and help.md says to send it \"to a QM\" without saying where; ask.mjs (the newest) says Outlier IDs and task IDs go in the form, never in a public chat or thread. The answer follows ask.mjs. The Get help page's War Room card (hub code) also says \"Bring your Conversation ID\". | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-ask-form-when",
@@ -3967,7 +3977,8 @@
       "tags": ["support form", "ask the qm team", "qm"],
       "answer": "Use it to escalate any Beekeeper problem you couldn't solve yourself, **feedback disputes included**. Check the hub first (press **/** on any page to search it): many answers are already there. A QM will DM you on the Outlier Community with a solution or next steps.",
       "links": ["ask/ask-when", "ask"],
-      "source": "Ask the QM team: When to use it"
+      "source": "Ask the QM team: When to use it",
+      "needs": "askForm"
     },
     {
       "id": "s-ask-form-fill",
@@ -3977,7 +3988,8 @@
       "tags": ["support form", "ask the qm team", "outlier id", "username", "screenshots"],
       "answer": "1. **Your details:** \"Outlier Community username (Discourse)\" (as it shows on community.outlier.ai, for example @jane.doe: the QM replies to you there), \"Outlier ID\" (from your profile on app.outlier.ai) and \"Locale\".\n2. **Your phone:** \"Phone\", \"Phone model and system version\" and \"Is it stopping you from working right now?\".\n3. **\"Screenshots (optional)\":** up to 5, 10 MB each. Crop or blur personal data before you upload.\n4. **\"What is it about?\":** \"A task I'm working on\" or \"Something else: my account, access, payments or tools\". Each opens its own questions.",
       "links": ["ask/ask-details", "ask/ask-phone", "ask/ask-report"],
-      "source": "Ask the QM team: Your details, Your phone, Screenshots, and what it's about"
+      "source": "Ask the QM team: Your details, Your phone, Screenshots, and what it's about",
+      "needs": "askForm"
     },
     {
       "id": "s-ask-one-report-per-issue",
@@ -3987,7 +3999,8 @@
       "tags": ["support form", "ask the qm team", "report"],
       "answer": "No. Send **one report per issue**: if you have two problems, send two reports.",
       "links": ["ask/ask-when"],
-      "source": "Ask the QM team: When to use it"
+      "source": "Ask the QM team: When to use it",
+      "needs": "askForm"
     },
     {
       "id": "s-ask-follow-up",
@@ -3997,7 +4010,8 @@
       "tags": ["support form", "follow-up", "dm", "outlier community"],
       "answer": "Reply to the QM in the **same Outlier Community DM**, and add anything new there. Don't send the form again or open a new report for the same problem.",
       "links": ["ask/ask-after", "ask/ask-when"],
-      "source": "Ask the QM team: When to use it; Before you send it, and after"
+      "source": "Ask the QM team: When to use it; Before you send it, and after",
+      "needs": "askForm"
     },
     {
       "id": "s-ask-no-reply-yet",
@@ -4008,6 +4022,7 @@
       "answer": "There's **no set reply time**, and a report doesn't guarantee a particular outcome. Meanwhile:\n\n- Watch your Outlier Community DMs: a QM will reply there.\n- Check the username you gave against your Outlier Community profile: with a typo, the DM can't reach you. If it was wrong, ask the QM team, for example in the [War Room](config:warRoom).\n- To add something, add it in the QM's DM when it comes, not in a new report.",
       "links": ["ask/ask-after", "ask/ask-details"],
       "source": "Ask the QM team: Your details; Before you send it, and after",
+      "needs": "askForm",
       "note": "Sources say a username typo stops the DM but not what to do then; the answer only says to ask the QM team, for example in the War Room (\"You can always ask in the War Room\", platform.md)."
     },
     {
@@ -4016,9 +4031,10 @@
       "question": "How do I report a problem with a task I'm working on?",
       "phrasings": ["report a task problem", "a task i'm working on", "problem with my task", "model stopped replying", "task issue form"],
       "tags": ["support form", "task problem", "task id"],
-      "answer": "In Ask the QM team, under \"What is it about?\", pick **\"A task I'm working on\"**. Then give:\n\n- the **Task ID** (from the task page)\n- **Where in the task?** (the step it's about)\n- **Which model?** (Agent Gemini, Muse, Dots, or \"All of them, or none\")\n- **What's the problem?** What happened, what you expected, and what you tried\n- **Where did you look before asking?**\n\nFor a feedback dispute, pick \"Task feedback or a send-back\" as the step.",
-      "links": ["ask/ask-task", "help/which-one"],
-      "source": "Ask the QM team: Route 1; Get help: Which one?"
+      "answer": "Tell a QM: send a DM on the Outlier Community (their usernames are in Get help), or ask in the [War Room](config:warRoom). A message a QM can act on in one read:\n\n- the task's **Conversation ID**\n- the step it's about, and which model\n- what happened, what you expected and what you tried\n- where you looked before asking\n\nNever post IDs in a public chat or thread.",
+      "links": ["help", "help/which-one"],
+      "source": "Ask the QM team: Route 1; Get help: Which one?",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-ask-account-route",
@@ -4026,9 +4042,10 @@
       "question": "Where do I report an account, access or payment problem?",
       "phrasings": ["account problem", "access problem", "payment issue", "can't see tasks", "can't open tasks", "something else route"],
       "tags": ["support form", "account", "access", "payments"],
-      "answer": "In Ask the QM team, under \"What is it about?\", pick **\"Something else: my account, access, payments or tools\"**. Then choose the kind of problem:\n\n- I was disabled or removed\n- I can't see or open tasks\n- Payments or earnings\n- Demo account or model app access (Agent Gemini, Muse, Dots)\n- The hub or Hive Tool\n- Something else\n\nDescribe what happened and any message you saw: copy the exact error text, and say when it started if you know.",
-      "links": ["ask/ask-other"],
-      "source": "Ask the QM team: Route 2"
+      "answer": "Tell a QM, in a DM on the Outlier Community or in the [War Room](config:warRoom): describe what happened and any message you saw (copy the exact error text), and say when it started if you know.\n\nYour earnings are under **Earnings** on the Outlier dashboard.",
+      "links": ["help"],
+      "source": "Ask the QM team: Route 2",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-disabled-removed",
@@ -4036,9 +4053,10 @@
       "question": "I was disabled or removed from the project. Who do I contact?",
       "phrasings": ["disabled from the project", "removed from beekeeper", "account disabled", "lost access to the project", "why was i removed"],
       "tags": ["removal", "disabled", "support form", "access"],
-      "answer": "Report it through Ask the QM team: pick \"Something else: my account, access, payments or tools\", then **\"I was disabled or removed\"**, and describe what happened, copying any message you saw.\n\nThe hub names these as leading to removal: attempting a task outside your own locale or phone operating system, using the project accounts for personal use, and reusing another person's evidence.",
-      "links": ["ask/ask-other", "g1"],
-      "source": "Ask the QM team: Route 2; Guidelines 1 (caution boxes); Common errors 4"
+      "answer": "Contact a QM, in a DM on the Outlier Community or in the [War Room](config:warRoom), and describe what happened, copying any message you saw.\n\nThe hub names these as leading to removal: attempting a task outside your own locale or phone operating system, using the project accounts for personal use, and reusing another person's evidence.",
+      "links": ["help", "g1"],
+      "source": "Ask the QM team: Route 2; Guidelines 1 (caution boxes); Common errors 4",
+      "note": "Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-earnings-payments",
@@ -4046,10 +4064,10 @@
       "question": "Where can I see my earnings, and who do I ask about payments?",
       "phrasings": ["earnings", "how much have i earned", "payment problem", "not paid", "pay rate", "where is my money"],
       "tags": ["earnings", "payments", "outlier dashboard", "support form"],
-      "answer": "Your ongoing earnings, across projects, are under **Earnings** on the Outlier dashboard (app.outlier.ai/dashboard). For a question or problem about payments or earnings, ask the QM team: in Ask the QM team, pick \"Something else: my account, access, payments or tools\", then **\"Payments or earnings\"**.",
-      "links": ["platform/the-outlier-dashboard", "ask/ask-other"],
+      "answer": "Your ongoing earnings, across projects, are under **Earnings** on the Outlier dashboard (app.outlier.ai/dashboard). For a question or problem about payments or earnings, ask a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community.",
+      "links": ["platform/the-outlier-dashboard", "help"],
       "source": "Platform: The Outlier dashboard; Ask the QM team: Route 2",
-      "note": "No pay rates in the sources; the answer gives none."
+      "note": "No pay rates in the sources; the answer gives none. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-outlier-dashboard",
@@ -4128,10 +4146,10 @@
       "question": "Something in the hub or Hive Tool is wrong, unclear or not working. How do I tell you?",
       "phrasings": ["hub feedback", "report a hub mistake", "hub is out of date", "hive tool bug", "hive tool not working", "suggest an idea"],
       "tags": ["hub", "hive tool", "feedback", "support form"],
-      "answer": "- **Something in the hub is unclear, wrong, out of date or missing:** tell the team on the Send feedback page.\n- **A problem with the hub or Hive Tool:** report it through Ask the QM team: pick \"Something else: my account, access, payments or tools\", then **\"The hub or Hive Tool\"**, and describe what happened and any message you saw.",
-      "links": ["feedback", "ask/ask-other"],
+      "answer": "- **Something in the hub is unclear, wrong, out of date or missing:** tell the team on the Send feedback page.\n- **Something not working in the hub or Hive Tool:** tell the team on the Send feedback page too, with what happened and any message you saw.",
+      "links": ["feedback", "help"],
       "source": "Send feedback page; Ask the QM team: Route 2",
-      "note": "The Send feedback page is described only in the hub's page code, not in the content sources, and site.json feedbackForm is null, so the answer only points to the page."
+      "note": "The Send feedback page is described only in the hub's page code, not in the content sources, and site.json feedbackForm is null, so the answer only points to the page. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     },
     {
       "id": "s-videos-first-task",
@@ -4210,10 +4228,10 @@
       "question": "Troubleshooting didn't solve my problem. What next?",
       "phrasings": ["still stuck", "nothing worked", "troubleshooting didn't help", "can't get muse's link at all", "next step after troubleshooting"],
       "tags": ["help", "troubleshooting", "qm", "conversation id", "support form"],
-      "answer": "- **Can't get Muse's link at all?** Write \"No share option in Muse\" in the Conversation Link field (for Muse, a bare N/A is not accepted) and make sure your recording shows the whole conversation. Then send your Conversation ID to a QM through Ask the QM team (\"A task I'm working on\") and wait for their answer. IDs go in the form, never in a public chat or thread. Don't paste a private or address-bar link.\n- **Anything else:** check Easy fixes and Get help, then report what the hub doesn't solve through Ask the QM team.",
-      "links": ["troubleshooting/still-stuck", "ask/ask-task", "help/which-one"],
+      "answer": "- **Can't get Muse's link at all?** Write \"No share option in Muse\" in the Conversation Link field (for Muse, a bare N/A is not accepted) and make sure your recording shows the whole conversation. Then send your Conversation ID to a QM, in the [War Room](config:warRoom) or in a DM on the Outlier Community, and wait for their answer. Never post IDs in a public chat or thread, and don't paste a private or address-bar link.\n- **Anything else:** check Easy fixes and Get help, then ask a QM in the [War Room](config:warRoom) or in a DM on the Outlier Community.",
+      "links": ["troubleshooting/still-stuck", "help", "help/which-one"],
       "source": "Troubleshooting: Still stuck?; Get help: Which one?; Guidelines 2: Getting the Conversation Link; Ask the QM team: When to use it, Route 1",
-      "note": "Where to send an ID: troubleshooting.md \"Still stuck?\" says to send the Conversation ID to a QM \"in the war room or the community\" (the Beekeeper channel, a public chat), and help.md says to send it \"to a QM\" without saying where; ask.mjs (the newest) says Outlier IDs and task IDs go in the form, never in a public chat or thread. The answer follows ask.mjs."
+      "note": "Where to send an ID: troubleshooting.md \"Still stuck?\" says to send the Conversation ID to a QM \"in the war room or the community\" (the Beekeeper channel, a public chat), and help.md says to send it \"to a QM\" without saying where; ask.mjs (the newest) says Outlier IDs and task IDs go in the form, never in a public chat or thread. The answer follows ask.mjs. | Rewritten while the support form is switched off (site.json features.askForm = false); when it is back, point this answer to Ask the QM team again."
     }
   ]
 }

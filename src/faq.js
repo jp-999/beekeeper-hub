@@ -344,7 +344,7 @@
         <h3>${esc(e.q)}</h3>
         <div class="md faq-a">${e.html}</div>
         <div class="faq-go">${linkRow(e)}</div>
-        <footer class="faq-af"><button type="button" class="btn sm ghost faq-copy">${I('copy', 16)} Copy a link to this answer</button><a href="#ask">${I('flag', 16)} Still stuck? Ask the QM team</a></footer>`;
+        <footer class="faq-af"><button type="button" class="btn sm ghost faq-copy">${I('copy', 16)} Copy a link to this answer</button>${D.ask ? `<a href="#ask">${I('flag', 16)} Still stuck? Ask the QM team</a>` : `<a href="#help">${I('meet', 16)} Still stuck? Get help from a QM</a>`}</footer>`;
       if (reduced()) return;
       const h1 = ans.getBoundingClientRect().height;
       if (h0 && Math.abs(h1 - h0) > 2) ans.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 240, easing: ease });
@@ -402,7 +402,7 @@
       if (n && n !== lastN && !reduced()) { const c = BH.$('.faq-n', status); if (c) c.animate([{ transform: 'scale(.6)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.3, 1.5, .5, 1)' }); }
       lastN = n;
       empty.hidden = !!n;
-      if (!n) empty.innerHTML = `<span class="faq-sad" aria-hidden="true">${BH.art.bee()}</span><div><b>No results found</b><p>Check the spelling, try fewer or other words${topic ? ', or search every topic' : ''}. Still stuck? <a href="#ask">Ask the QM team</a>.</p></div>`;
+      if (!n) empty.innerHTML = `<span class="faq-sad" aria-hidden="true">${BH.art.bee()}</span><div><b>No results found</b><p>Check the spelling, try fewer or other words${topic ? ', or search every topic' : ''}. Still stuck? ${D.ask ? '<a href="#ask">Ask the QM team</a>' : '<a href="#help">Get help from a QM</a>'}.</p></div>`;
       paintList();
       paintAnswer(items[active] || null, !!memo.pin);
       paintHub(text);

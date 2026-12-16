@@ -28,12 +28,15 @@ const guides = {};
 for (const id of GUIDE_IDS) guides[id] = await load(id);
 const start = await load('start');
 const ask = await load('ask');
+/* The support form (Ask the QM team) can be switched off in site.json → features.askForm: the guide, its menu entry,
+   its buttons, its search entries and the FAQ answers that need it are then left out, and its address opens Get help. */
+const ASK_ON = !(site.features && site.features.askForm === false);
 
 /* Old hub addresses, as used in the Markdown, and the page each one is now. */
 const PATHS = {
   '/': 'home', '/start/': 'start', '/onboarding/': 'videos', '/updates/': 'updates', '/guidelines/': 'guidelines',
   '/taxonomy/': 'tags', '/task-simulation/': 'task', '/examples/': 'examples', '/easy-fixes/': 'g13',
-  '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help', '/ask/': 'ask',
+  '/common-errors/': 'common-errors', '/qc-guide/': 'qc', '/checklist/': 'checklist', '/troubleshooting/': 'troubleshooting', '/contact/': 'help', '/ask/': ASK_ON ? 'ask' : 'help',
   '/platform/': 'platform'
 };
 
@@ -147,11 +150,13 @@ add('start', start.title, start.summary + ' ' + start.journey.map((s) => s.title
 for (const s of start.journey) add('start', s.title, [s.text, s.warn || ''].join(' '), { p: 'Start now', a: 'j-' + s.id });
 /* Ask the QM team: the page, and each of its sections, words a contributor might search for included. */
 const askFields = (fields) => fields.map((f) => [f.q, f.hint, ...(f.options || []), f.tip].filter(Boolean).join(' ')).join(' ');
-add('ask', ask.title, [ask.summary, ask.when.text, 'Support form: report a problem, get help, escalate, feedback dispute, send-back, DM from a QM.'].join(' '), { p: 'Help' });
-add('ask', ask.when.title, [ask.when.text, ...ask.when.rules.map((r) => r.text)].join(' '), { p: ask.title, a: ask.when.id });
-for (const st of ask.steps) add('ask', st.title, askFields(st.fields), { p: ask.title, a: st.id });
-for (const r of ask.routes) add('ask', r.title, [r.lead, ...r.parts.map((x) => askFields(x.fields)), r.dispute || '', ...r.examples.map((e) => e.lines.map((l) => l.join(': ')).join(' '))].join(' '), { p: ask.title + ' · ' + r.label, a: r.id });
-add('ask', ask.after.title, ask.after.items.map((i) => i.text).join(' '), { p: ask.title, a: ask.after.id });
+if (ASK_ON) {
+  add('ask', ask.title, [ask.summary, ask.when.text, 'Support form: report a problem, get help, escalate, feedback dispute, send-back, DM from a QM.'].join(' '), { p: 'Help' });
+  add('ask', ask.when.title, [ask.when.text, ...ask.when.rules.map((r) => r.text)].join(' '), { p: ask.title, a: ask.when.id });
+  for (const st of ask.steps) add('ask', st.title, askFields(st.fields), { p: ask.title, a: st.id });
+  for (const r of ask.routes) add('ask', r.title, [r.lead, ...r.parts.map((x) => askFields(x.fields)), r.dispute || '', ...r.examples.map((e) => e.lines.map((l) => l.join(': ')).join(' '))].join(' '), { p: ask.title + ' · ' + r.label, a: r.id });
+  add('ask', ask.after.title, ask.after.items.map((i) => i.text).join(' '), { p: ask.title, a: ask.after.id });
+}
 for (const m of start.models) add('start', m.name + ': what you need', [m.app, m.need, ...m.facts].join('. '), { p: 'Start now', a: 'j-models' });
 for (const g of Object.values(guides)) {
   add(g.id, g.title, g.summary + ' ' + (g.inShort || []).join(' '));
@@ -247,7 +252,12 @@ const faqTopics = new Set((faqSrc.topics || []).map((t) => t.id));
 const ceAnchors = {};
 for (const m of md.commonErrors.matchAll(/<h2 id="((\d+)-[^"]*)">/g)) ceAnchors[+m[2]] = m[1];
 const faqIds = new Set();
-const faqEntries = (faqSrc.entries || []).map((e, i) => {
+const FEATURES = { askForm: ASK_ON };
+const faqEntries = (faqSrc.entries || []).filter((e) => {
+  if (!e || !e.needs) return true;
+  if (!(e.needs in FEATURES)) { faqWarn(`${e.id}: "needs" must be one of ${Object.keys(FEATURES).join(', ')}`); return true; }
+  return FEATURES[e.needs];
+}).map((e, i) => {
   const at = `entry ${i + 1}${e && e.id ? ' (' + e.id + ')' : ''}`;
   if (!e || typeof e !== 'object') { faqWarn(`${at} is not an entry`); return null; }
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.id || '')) faqWarn(`${at}: the id must be lowercase words joined by hyphens`);
@@ -268,7 +278,7 @@ for (const g of faqSrc.synonyms || []) if (!Array.isArray(g) || g.length < 2 || 
 const faq = { hubUrl: HUB_URL, topics: faqSrc.topics, popular: faqSrc.popular || [], synonyms: faqSrc.synonyms || [], errors: ceAnchors, entries: faqEntries };
 
 /* ---------- assemble ---------- */
-const data = { site, start, ask, guides, guidelines, intro, updates, md, sim, qc, search, faq, built: site.updated };
+const data = { site, start, ask: ASK_ON ? ask : null, guides, guidelines, intro, updates, md, sim, qc, search, faq, built: site.updated };
 
 const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 const IMG = /media\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg)/g;
