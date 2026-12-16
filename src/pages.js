@@ -549,7 +549,7 @@
   };
 
   P.troubleshooting = {
-    title: 'Troubleshooting', group: 'help', icon: 'tool', summary: 'Find the answer to a problem in your task, or follow the step-by-step fixes below: links, PDFs, resetting an agent and Agent Gemini access.',
+    title: 'Troubleshooting', nav: D.faq && D.faq.entries.length ? 'FAQ & troubleshooting' : 'Troubleshooting', group: 'help', icon: 'tool', summary: 'Find the answer to a problem in your task, or follow the step-by-step fixes below: links, PDFs, resetting an agent and Agent Gemini access.',
     render(host) {
       host.innerHTML = head(this) + (BH.faqWidget ? '<div class="faq-host"></div><h2 class="sec-h" id="fixes">Step-by-step fixes</h2>' : '') + cards(D.md.troubleshooting);
       if (BH.faqWidget) BH.faqWidget(BH.$('.faq-host', host));

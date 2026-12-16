@@ -1117,6 +1117,19 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
 }
 @media print { .faq-box, .faq-topics, .faq-status, .faq-more, .faq-cap, .faq-list, .faq-hub, .faq-af { display: none !important; } }
 
+/* The FAQ button in the header: on every page, at every size */
+.top-faq { flex: none; min-height: 40px; height: 40px; padding: 0 14px; gap: 7px; border-radius: 12px; box-shadow: 0 2px 10px color-mix(in srgb, var(--amber-500) 30%, transparent); }
+.top-faq svg { width: 19px; height: 19px; }
+.top-faq span { font-weight: 800; letter-spacing: .01em; }
+.top-faq:focus-visible { outline: 3px solid var(--amber-300); outline-offset: 2px; }
+@media (max-width: 640px) { .top-faq { padding: 0 11px; gap: 5px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .top-faq { transition: transform .2s cubic-bezier(.3, 1.4, .5, 1), box-shadow .2s ease, background-color .2s ease; }
+  .top-faq:hover { transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--amber-500) 38%, transparent); }
+  .top-faq:hover svg { animation: faqWiggle .5s ease; }
+}
+@keyframes faqWiggle { 30% { transform: rotate(-12deg); } 65% { transform: rotate(8deg); } }
+
 </style>
 </head>
 <body>
@@ -1201,6 +1214,7 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c1.9.7 3.1 2.5 3.5 5.2"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    faq: '<path d="M4 4.5h16v11.5H9.5l-5.5 4z"/><path d="M9.8 8.6a2.3 2.3 0 0 1 4.4.9c0 1.5-2.2 1.9-2.2 3.3"/><path d="M12 15.4h.01"/>',
     meet: '<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
     ext: '<path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -2188,6 +2202,8 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
       const at = pin ? items.findIndex((e) => e.id === pin) : -1;
       if (at >= 0) { if (at >= SHOW(true)) { all = true; paintList(); } pick(at, 'restore'); }
     } else run(true);
+    /* Opened with the FAQ button or the ? key: ready to type. */
+    if (BH.faqFocus) { BH.faqFocus = false; setTimeout(() => input.focus({ preventScroll: !phone() }), 80); }
   };
 
   /* For the hub's top search: the best answers, ready to show first. */
@@ -2749,7 +2765,7 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
   };
 
   P.troubleshooting = {
-    title: 'Troubleshooting', group: 'help', icon: 'tool', summary: 'Find the answer to a problem in your task, or follow the step-by-step fixes below: links, PDFs, resetting an agent and Agent Gemini access.',
+    title: 'Troubleshooting', nav: D.faq && D.faq.entries.length ? 'FAQ & troubleshooting' : 'Troubleshooting', group: 'help', icon: 'tool', summary: 'Find the answer to a problem in your task, or follow the step-by-step fixes below: links, PDFs, resetting an agent and Agent Gemini access.',
     render(host) {
       host.innerHTML = head(this) + (BH.faqWidget ? '<div class="faq-host"></div><h2 class="sec-h" id="fixes">Step-by-step fixes</h2>' : '') + cards(D.md.troubleshooting);
       if (BH.faqWidget) BH.faqWidget(BH.$('.faq-host', host));
@@ -2794,6 +2810,7 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
     <header class="top"><div class="top-in">
       <a class="brand" href="#home" aria-label="Beekeeper Hub, home">${BH.logo()}<span>Beekeeper Hub</span></a>
       <div class="top-search" role="search">${I('search', 20)}<input id="q" type="search" placeholder="Search the hub" aria-label="Search the hub" autocomplete="off" aria-controls="sr" aria-expanded="false"><kbd>/</kbd><div class="sr" id="sr" role="listbox" hidden></div></div>
+      ${D.faq && D.faq.entries.length ? `<a class="btn pri top-faq" href="#troubleshooting" data-faq-open title="FAQ: type your problem, get the answer (press ?)" aria-label="FAQ: type your problem and get the answer">${I('faq', 19)}<span>FAQ</span></a>` : ''}
       <nav class="top-links" aria-label="Quick links">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn ghost') : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</nav>
       <button class="theme-btn" id="theme" type="button">${I('moon', 20).replace('<svg ', '<svg class="ic-moon" ')}${I('sun', 20).replace('<svg ', '<svg class="ic-sun" ')}</button>
     </div></header>
@@ -2808,7 +2825,7 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
   function fmtDate(s) { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
 
   BH.$('#rail').innerHTML = BH.GROUPS.map((g) => `<div class="rail-h">${esc(g.label)}</div>` + g.pages.map((id) => `<a class="nav-a" href="#${id}" data-page="${id}">${I(P[id].icon, 19)}<span>${esc(navName(id))}</span></a>`).join('')).join('') +
-    `<p class="rail-foot">${I('bulb', 14)} Press <b>/</b> to search the whole hub.</p>`;
+    `<p class="rail-foot">${I('bulb', 14)} Press <b>/</b> to search the whole hub${D.faq && D.faq.entries.length ? ', or <b>?</b> to ask the FAQ' : ''}.</p>`;
   /* ---------- light and dark ---------- */
   const tb = BH.$('#theme');
   const paintTheme = () => {
@@ -2891,6 +2908,8 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
 
   /* ---------- search ---------- */
   const q = BH.$('#q'), sr = BH.$('#sr');
+  /* A narrow phone has room for one word in the box, beside the FAQ button. */
+  if (root.matchMedia && root.matchMedia('(max-width: 420px)').matches) q.placeholder = 'Search';
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const IDX = D.search.map((e) => Object.assign({}, e, { nt: norm(e.t), nx: norm(e.x), np: norm(e.p || '') }));
   let hits = [], sel = -1;
@@ -2963,9 +2982,27 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
     d.showModal();
   });
 
+  /* The FAQ button (and the ? key): open the FAQ with its search box ready to type in. */
+  BH.openFaq = () => {
+    if (parse().id === 'troubleshooting' && BH.$('#faq-q')) {
+      const box = BH.$('.faq-box');
+      if (box) box.scrollIntoView({ block: 'center', behavior: BH.reduced() ? 'auto' : 'smooth' });
+      BH.$('#faq-q').focus({ preventScroll: true });
+      return;
+    }
+    BH.faqFocus = true;
+    root.location.hash = 'troubleshooting';
+  };
+  doc.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('[data-faq-open]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    BH.openFaq();
+  });
   doc.addEventListener('keydown', (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((doc.activeElement || {}).tagName || '');
     if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); q.focus(); }
+    if (e.key === '?' && !typing && !e.ctrlKey && !e.metaKey && BH.faqWidget) { e.preventDefault(); BH.openFaq(); }
   });
 
   BH.route(false);

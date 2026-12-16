@@ -222,6 +222,17 @@ const isMedia = (t) => /Failed to load resource/.test(t);
       await p.locator('#sr a.sr-faq').first().click(); await p.waitForTimeout(450);
       ok(topHit && topHit.faq && (await p.evaluate(() => (document.querySelector('.faq-ans:not([hidden]) h3') || {}).textContent)) === topHit.t, L + 'FAQ: the hub\'s top search shows answers first, typos and all, and opens them', topHit);
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), L + 'FAQ: nothing wider than the screen');
+      /* The FAQ button in the header: on every page, labelled, and it opens the FAQ ready to type; so does the ? key */
+      await p.evaluate(() => { BH.faqMemo.q = ''; BH.faqMemo.pin = ''; location.hash = 'rubric'; }); await p.waitForTimeout(250);
+      const fbt = await p.evaluate(() => { const a = document.querySelector('.top-faq'), r = a.getBoundingClientRect(); return { shown: r.width > 0 && r.top >= 0 && r.right <= innerWidth, label: a.textContent.trim(), h: r.height }; });
+      await p.click('.top-faq'); await p.waitForTimeout(450);
+      const fo = await p.evaluate(() => ({ hash: location.hash, focus: (document.activeElement || {}).id }));
+      await p.evaluate(() => { document.activeElement.blur(); location.hash = 'checklist'; }); await p.waitForTimeout(250);
+      await p.keyboard.press('Shift+Slash'); await p.waitForTimeout(450);
+      const fk = await p.evaluate(() => ({ hash: location.hash, focus: (document.activeElement || {}).id }));
+      ok(fbt.shown && fbt.label === 'FAQ' && fbt.h >= 40 && fo.hash === '#troubleshooting' && fo.focus === 'faq-q' && fk.hash === '#troubleshooting' && fk.focus === 'faq-q',
+        L + 'FAQ: a labelled FAQ button in the header on every page opens it ready to type, and so does the ? key', { fbt, fo, fk });
+      ok(await p.evaluate(() => [...document.querySelectorAll('#rail a, #chips a')].some((a) => a.textContent.trim() === 'FAQ & troubleshooting')), L + 'FAQ: the menu names it "FAQ & troubleshooting"');
 
       /* Common errors: one tickable row per error, like the checklist */
       await p.evaluate(() => { location.hash = 'common-errors'; }); await p.waitForTimeout(300);

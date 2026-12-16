@@ -1103,3 +1103,16 @@ mark { background: color-mix(in srgb, var(--amber-500) 35%, transparent); color:
   .faq-t:hover { transform: translateY(-1px); }
 }
 @media print { .faq-box, .faq-topics, .faq-status, .faq-more, .faq-cap, .faq-list, .faq-hub, .faq-af { display: none !important; } }
+
+/* The FAQ button in the header: on every page, at every size */
+.top-faq { flex: none; min-height: 40px; height: 40px; padding: 0 14px; gap: 7px; border-radius: 12px; box-shadow: 0 2px 10px color-mix(in srgb, var(--amber-500) 30%, transparent); }
+.top-faq svg { width: 19px; height: 19px; }
+.top-faq span { font-weight: 800; letter-spacing: .01em; }
+.top-faq:focus-visible { outline: 3px solid var(--amber-300); outline-offset: 2px; }
+@media (max-width: 640px) { .top-faq { padding: 0 11px; gap: 5px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .top-faq { transition: transform .2s cubic-bezier(.3, 1.4, .5, 1), box-shadow .2s ease, background-color .2s ease; }
+  .top-faq:hover { transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--amber-500) 38%, transparent); }
+  .top-faq:hover svg { animation: faqWiggle .5s ease; }
+}
+@keyframes faqWiggle { 30% { transform: rotate(-12deg); } 65% { transform: rotate(8deg); } }

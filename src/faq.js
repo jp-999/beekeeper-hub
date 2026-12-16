@@ -477,6 +477,8 @@
       const at = pin ? items.findIndex((e) => e.id === pin) : -1;
       if (at >= 0) { if (at >= SHOW(true)) { all = true; paintList(); } pick(at, 'restore'); }
     } else run(true);
+    /* Opened with the FAQ button or the ? key: ready to type. */
+    if (BH.faqFocus) { BH.faqFocus = false; setTimeout(() => input.focus({ preventScroll: !phone() }), 80); }
   };
 
   /* For the hub's top search: the best answers, ready to show first. */
