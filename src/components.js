@@ -36,6 +36,35 @@
     setTimeout(() => box.remove(), 4200);
   };
 
+  /* Two bees buzz around the home page's Quick-Self Help button: one loops all the way round it, turning to face
+     where it flies, the other hovers in a figure-eight above its corner. Their paths follow the button's size, so they
+     fit a computer and a phone alike. With less motion asked for, one bee just sits on the corner. */
+  BH.selfBees = (btn) => {
+    const box = btn && BH.$('.h-bees', btn);
+    if (!box || BH.reduced() || !btn.animate) return;
+    const b1 = BH.$('.b1', box), b2 = BH.$('.b2', box);
+    let anims = [];
+    const fly = () => {
+      const w = btn.offsetWidth, h = btn.offsetHeight;
+      if (!w) return;
+      anims.forEach((a) => a.cancel());
+      const S = 30, SH = S * 56 / 64, f = (n) => n.toFixed(1);
+      const rx = w / 2 + 22, ry = h / 2 + 19, cx = w / 2 - S / 2, cy = h / 2 - SH / 2, loop = [], hover = [];
+      for (let i = 0; i <= 72; i++) {
+        const t = i / 72, a = -Math.PI / 2 + t * 2 * Math.PI;
+        loop.push({ offset: t, transform: `translate(${f(cx + rx * Math.cos(a))}px, ${f(cy + ry * Math.sin(a) + Math.sin(t * Math.PI * 16) * 2.2)}px) scaleX(${Math.sin(a) < 0 ? 1 : -1})` });
+      }
+      for (let i = 0; i <= 40; i++) {
+        const t = i / 40, a = t * 2 * Math.PI;
+        hover.push({ offset: t, transform: `translate(${f(w - 58 + 16 * Math.sin(a))}px, ${f(-SH + 2 + 6 * Math.sin(2 * a))}px) scaleX(${Math.cos(a) >= 0 ? 1 : -1})` });
+      }
+      anims = [b1.animate(loop, { duration: 7200, iterations: Infinity }), b2.animate(hover, { duration: 2600, iterations: Infinity })];
+    };
+    box.classList.add('flying');
+    fly();
+    if ('ResizeObserver' in root) { let last = btn.offsetWidth; const beeSize = new root.ResizeObserver(() => { if (btn.offsetWidth !== last) { last = btn.offsetWidth; fly(); } }); beeSize.observe(btn); }
+  };
+
   BH.callout = (c) => `<div class="callout ${esc(c.kind || 'note')}">${c.title ? `<h3>${esc(c.title)}</h3>` : ''}<p>${BH.rich(c.text)}</p></div>`;
 
   /* ---------- the pictures inside a step ---------- */

@@ -23,7 +23,7 @@
     { id: 'rate', label: 'Rate', icon: 'star', pages: ['satisfaction', 'rubric', 'country-fit', 'ranking', 'tags'] },
     { id: 'check', label: 'Check', icon: 'check', pages: ['hive-tool', 'common-errors', 'checklist', 'examples', 'qc'] },
     { id: 'fix', label: 'Troubleshooting', tab: 'Fix', icon: 'tool', pages: TS.issues.map((t) => t.route) },
-    { id: 'help', label: 'Help', icon: 'help', pages: ['help', 'ask', 'guidelines', 'feedback'] }
+    { id: 'help', label: 'Help', icon: 'help', pages: ['help', ...(D.ask ? ['ask'] : []), 'troubleshooting', 'guidelines', 'feedback'] }
   ];
 
   const head = (p, extra) => `<header class="ph"><span class="ph-ic">${I(p.icon, 28)}</span><div><h1>${esc(p.title)}</h1>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}${extra ? `<div class="meta">${extra}</div>` : ''}</div></header>`;
@@ -105,8 +105,8 @@
           <div class="h-copy">
             <h1>Your Beekeeper task, one clear step at a time.</h1>
             <p>Set up, run the chats on your phone, rate, and check, with a video, a picture or an example at every step.</p>
-            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a><a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a></div>
-            <p class="h-sub">${wr ? BH.ext(wr.url, `${I('meet', 16)} Stuck? Ask a QM live in the War Room`) : ''}</p>
+            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a>${D.ask ? `<a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a>` : ''}${D.faq && D.faq.entries.length ? `<a class="btn big h-self" href="#troubleshooting" data-faq-open aria-label="Quick-Self Help: FAQ & troubleshooting" title="FAQ & troubleshooting: type your problem, get the answer"><span class="h-self-shine" aria-hidden="true"></span>${I('faq', 21)}<span>Quick-Self Help</span><span class="h-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="h-bees" aria-hidden="true"><span class="h-bee b1">${BH.art.bee()}</span><span class="h-bee b2">${BH.art.bee()}</span></span></a>` : ''}</div>
+            <p class="h-sub">${D.faq && D.faq.entries.length ? `<a href="#troubleshooting">${I('search', 16)} Got a problem? Type it, get the answer</a>` : ''}${wr ? BH.ext(wr.url, `${I('meet', 16)} Stuck? Ask a QM live in the War Room`) : ''}</p>
           </div>
           <div class="h-art">${BH.art.hero()}</div>
         </section>
@@ -147,6 +147,7 @@
           <div class="upd">${D.updates.slice(0, 3).map((u, i) => `<a href="#updates" data-anchor="u-${i}"><time>${esc(u.date)}</time><span>${esc(u.title)}</span></a>`).join('')}</div>
         </section>`;
       BH.art.play(BH.$('.hero-art', host));
+      if (BH.selfBees) BH.selfBees(BH.$('.h-self', host));
     }
   };
 
@@ -485,7 +486,8 @@
       const s = D.site, wr = BH.link('warRoom');
       const oh = s.officeHours || {};
       host.innerHTML = head(this) + `
-        <section class="wr ask-card"><span class="ic">${I('flag', 28)}</span><div><h2>Ask the QM team</h2><p>A problem the hub doesn’t solve, or a feedback dispute? Here’s how to report it.</p></div><a class="btn pri" href="#ask">Ask the QM team</a></section>
+        ${D.faq && D.faq.entries.length ? `<section class="wr faq-card"><span class="ic">${I('search', 28)}</span><div><h2>Type your problem</h2><p>The Troubleshooting FAQ shows the answer as you type: ${D.faq.entries.length} answers from Common errors, the guidelines and this hub.</p></div><a class="btn pri" href="#troubleshooting">Search the FAQ</a></section>` : ''}
+        ${D.ask ? `<section class="wr ask-card"><span class="ic">${I('flag', 28)}</span><div><h2>Ask the QM team</h2><p>A problem the hub doesn’t solve, or a feedback dispute? Here’s how to report it.</p></div><a class="btn pri" href="#ask">Ask the QM team</a></section>` : ''}
         ${wr ? `<section class="wr"><span class="ic">${I('meet', 28)}</span><div><h2>War Room</h2><p>Ask a QM live. Bring your Conversation ID.</p></div>${BH.ext(wr.url, `Join ${I('ext', 16)}`, 'btn pri')}</section>` : ''}
         <h2 class="sec-h" id="office-hours">Office hours</h2>
         ${oh.sessions && oh.sessions.length ? `<div class="qms">${oh.sessions.map((x) => `<div class="qm"><b>${esc(x.title || 'Office hours')}</b><div class="hrs">${I('clock', 16)}<span>${esc(x.when)}</span></div>${x.url ? BH.ext(x.url, `Join ${I('ext', 14)}`) : ''}</div>`).join('')}</div>` : `<p>${esc(oh.note || '')} ${BH.link('threadsHub') ? BH.ext(BH.link('threadsHub').url, 'See the Beekeeper threads ' + I('ext', 14)) : ''}</p>`}
@@ -510,7 +512,9 @@
   };
 
   /* ---------- Ask the QM team: how to report a problem through the support form ---------- */
-  P.ask = {
+  /* Switched off (site.json → features.askForm): no page, and its old address opens Get help. */
+  BH.ALIAS = D.ask ? {} : { ask: 'help' };
+  if (D.ask) P.ask = {
     title: 'Ask the QM team', group: 'help', icon: 'flag', summary: D.ask.summary,
     render(host) {
       const a = D.ask, rich = BH.rich;
@@ -561,10 +565,12 @@
   };
 
   P.troubleshooting = {
-    title: 'Troubleshooting', group: 'fix', icon: 'tool', summary: 'The Conversation Link and the PDF for each agent, resetting an agent, and what to do when you can’t see Agent Gemini. Each issue has its own page.',
+    title: 'Troubleshooting', nav: D.faq && D.faq.entries.length ? 'FAQ & troubleshooting' : 'Troubleshooting', group: 'help', icon: 'tool', summary: 'Find the answer to a problem in your task, or open the step-by-step fixes below: links, PDFs, resetting an agent and Agent Gemini access.',
     render(host) {
-      host.innerHTML = head(this) + (TS.intro.trim() ? md(TS.intro) : '') +
+      /* The typed FAQ first, then a link to each issue's own page (they are also in the Troubleshooting menu). */
+      host.innerHTML = head(this) + (BH.faqWidget ? '<div class="faq-host"></div><h2 class="sec-h" id="fixes">Step-by-step fixes</h2>' : '') + (TS.intro.trim() ? md(TS.intro) : '') +
         `<div class="toc ts-toc">${TS.issues.map((t, i) => `<a href="#${esc(t.route)}"><b>${i + 1}</b>${esc(t.title)}</a>`).join('')}</div>${TS.stuck}`;
+      if (BH.faqWidget) BH.faqWidget(BH.$('.faq-host', host));
     }
   };
   /* One page per issue, at the address its section always had: #troubleshooting/resetting-an-agent. */

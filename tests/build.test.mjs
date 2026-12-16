@@ -1,13 +1,14 @@
 // Content and link checks: npm test
 // Builds the hub, then checks that every page, section link, anchor, picture and video it uses exists.
 import { test } from 'node:test';
+import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { data, warnings, claudeMissing, MEDIA_BASE } = await import('../scripts/build.mjs');
+const { data, warnings, claudeMissing, MEDIA_BASE, TS_RETIRED } = await import('../scripts/build.mjs');
 
 const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'ask', 'troubleshooting', 'guidelines', 'feedback', 'platform'];
 /* Each "## " issue on Troubleshooting is a page of its own, at #troubleshooting/<issue>. */
@@ -26,10 +27,13 @@ function resolves(route, anchor) {
     return null;
   }
   const t = /^troubleshooting\/([\w-]+)$/.exec(route);
+  /* A part's old short address (troubleshooting/<part>) and the two parts the flow chart replaced still open a real place. */
+  if (t && ISSUES.indexOf(t[1]) < 0 && (ids(data.md.troubleshooting).has(t[1]) || TS_RETIRED.indexOf(t[1]) >= 0)) return null;
   if (t) return ISSUES.indexOf(t[1]) < 0 ? `no troubleshooting issue "${t[1]}"` : anchor && !ids(data.md.troubleshooting).has(anchor) ? `no "${anchor}" on ${route}` : null;
   const st = /^([\w-]+)\/step-(\d+)$/.exec(route);
   if (st && data.guides[st[1]]) return +st[2] >= 1 && +st[2] <= data.guides[st[1]].steps.length ? null : `no step ${st[2]} in ${st[1]}`;
   if (PAGES.indexOf(route) < 0) return `no page "${route}"`;
+  if (route === 'troubleshooting' && TS_RETIRED.indexOf(anchor) >= 0) return null;
   if (anchor) {
     const html = { 'common-errors': data.md.commonErrors, troubleshooting: data.md.troubleshooting, help: data.md.help }[route];
     if (html && !ids(html).has(anchor)) return `no "${anchor}" on ${route}`;
@@ -150,8 +154,12 @@ test('the knowledge file for the CB support sheet: every link opens a real place
   }
 });
 
+/* The guide stays in content/guides/ask.mjs, ready for when the support form is back. */
+const askGuide = (await import('../content/guides/ask.mjs')).default;
+const ASK_ON = !(data.site.features && data.site.features.askForm === false);
+
 test('Ask the QM team: the exact form link, the six real screenshots, the form\'s own wording, guidance only', () => {
-  const a = data.ask;
+  const a = askGuide;
   assert.equal(a.formUrl, 'https://docs.google.com/forms/d/e/1FAIpQLSfYu3n2uqVEV6b4ev-2yfLgqFAjzPxu8y4i0NQ-cXuBiV2i9Q/viewform');
   const shots = [...a.steps.map((s) => s.shot), ...a.routes.flatMap((r) => r.parts.map((x) => x.shot))];
   assert.equal(shots.length, 6, 'six screenshots');
@@ -167,16 +175,31 @@ test('Ask the QM team: the exact form link, the six real screenshots, the form\'
   const all = JSON.stringify(a);
   assert.ok(!/\b(sheet|spreadsheet|triage|claude|priority|admin queue)\b/i.test(all) && !/\bAI\b/.test(all), 'contributor actions and guidance only');
   const askSearch = JSON.stringify(data.search.filter((e) => e.r === 'ask'));
-  for (const [where, text] of [['the guide', all], ['its search entries', askSearch], ['Get help', data.md.help]])
+  for (const [where, text] of ASK_ON ? [['the guide', all], ['its search entries', askSearch], ['Get help', data.md.help]] : [['the guide', all]])
     assert.ok(text.includes('Task feedback or a send-back') && !/\bQC feedback\b/.test(text), `${where}: the form's label "Task feedback or a send-back"`);
   assert.ok(!/\bQC\b/.test(all + askSearch), 'the guide never says QC');
   assert.equal(a.routes[1].examples[0].lines.find((l) => l[0] === 'Describe the problem')[1],
     'Since this morning, Gemini (New) is missing from the sidebar in the Gemini app on my iPhone 15. I updated the app, restarted my phone and tried both assigned demo accounts. I still can’t start my task.', 'Route 2 example: the Agent Gemini demo account');
   const shotsField = a.steps.find((s) => s.id === 'ask-report').fields[0], privacy = shotsField.hint + ' ' + shotsField.tip;
   assert.ok((privacy.match(/crop or blur/gi) || []).length === 1 && /names, email addresses, notifications, login details and any other personal data/.test(shotsField.tip) && !/hide names/i.test(privacy), 'one privacy sentence for screenshots');
-  assert.ok(data.search.some((e) => e.r === 'ask' && e.t === 'Ask the QM team') && data.search.filter((e) => e.r === 'ask').length >= 6, 'the page and its sections are in search');
+  if (ASK_ON) assert.ok(data.search.some((e) => e.r === 'ask' && e.t === 'Ask the QM team') && data.search.filter((e) => e.r === 'ask').length >= 6, 'the page and its sections are in search');
   const kb = JSON.parse(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8'));
   assert.ok(!kb.entries.some((e) => /#ask\b/.test(e.url)) && !JSON.stringify(kb).includes(a.formUrl), 'the knowledge file is unchanged');
+});
+
+test('the support form switched off (site.json → features.askForm): the guide is out of the hub, and nothing points to the form', () => {
+  if (ASK_ON) return;
+  assert.equal(data.ask, null, 'no guide in the page');
+  assert.ok(!data.search.some((e) => e.r === 'ask'), 'no search entries for it');
+  assert.ok(!/\/ask\/|#ask|Ask the QM team|A task I'm working on|Task feedback or a send-back/.test(data.md.help), 'Get help sends CBs to a QM, not to the form');
+  const src = JSON.parse(readFileSync(join(ROOT, 'content/faq.json'), 'utf8')).entries;
+  const hidden = src.filter((e) => e.needs === 'askForm').map((e) => e.id);
+  assert.ok(hidden.length >= 5 && hidden.every((id) => !data.faq.entries.some((e) => e.id === id)), 'the FAQ answers that need the form are left out');
+  for (const e of data.faq.entries) {
+    assert.ok(!e.links.some((l) => /^#ask\b/.test(l.h)), `${e.id}: no link to the form's guide`);
+    assert.ok(!/Ask the QM team(?!\.)|support form|A task I'm working on|Task feedback or a send-back|Something else: my account/.test(e.html), `${e.id}: no step through the form`);
+  }
+  assert.ok(readFileSync(join(ROOT, 'dist/404.html'), 'utf8').includes('"ask":"help"'), 'the old /ask/ address opens Get help');
 });
 
 test('Muse\'s shareable link: step 2 sends the new prompt, its picture is in every build, and the old prompt is gone', () => {
@@ -188,6 +211,74 @@ test('Muse\'s shareable link: step 2 sends the new prompt, its picture is in eve
   for (const f of ['dist/index.html', 'dist/beekeeper-hub.html', 'dist/claude/index.html', 'dist/kb.json'])
     assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('pull together the full chat'), `${f}: no trace of the old prompt`);
   assert.ok(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8').includes('can you please turn this full chat into a shareable link without changing anything?'), 'the knowledge file has the new prompt');
+});
+
+/* The FAQ's search, run exactly as the page runs it (src/faq.js), on the real data. */
+const faqWin = { BH: { data, esc: (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), icon: () => '' } };
+vm.runInNewContext(readFileSync(join(ROOT, 'src/faq.js'), 'utf8'), { window: faqWin });
+const ENG = faqWin.BH.faqEngine, FAQ = faqWin.BH.faq;
+
+test('the FAQ search: capitals, typos, filler words, plurals, word order and synonyms; it narrows as you type', () => {
+  const docs = [
+    { id: 'g', t: 'Where do I find the Agent Gemini share link?' }, { id: 'm', t: 'How do I get a shareable link from Muse?' },
+    { id: 'p', t: 'My PDF is cut off. What do I do?' }, { id: 'r', t: 'When do I start the screen recording?' },
+    { id: 'd', t: 'Where is the Dot tab in ChatGPT?' }, { id: 's', t: 'Gemini (New) is missing from the sidebar' },
+    { id: 'x', t: 'How do I rank the models side by side?' }
+  ];
+  const ix = ENG.makeIndex(docs, (d, bag) => { bag(d.t, 3); return ENG.fold(d.t); });
+  const run = (q) => ENG.find(ix, q);
+  const ids = (q) => run(q).items.map((d) => d.id).sort().join(',');
+  const top = (q) => (run(q).items[0] || {}).id;
+  assert.equal(ids('Gemini'), 'g,s', 'only the Gemini questions');
+  assert.equal(ids('gemini link'), 'g', 'a second word narrows the list');
+  assert.equal(ids('GEMINI LINK'), 'g', 'capitals don’t matter');
+  assert.equal(ids('link gemini'), 'g', 'word order doesn’t matter');
+  assert.equal(top('Where can I find the Gemini share link please?'), 'g', 'a whole question finds it');
+  assert.equal(ids('gemni lnk'), 'g', 'typos are forgiven');
+  assert.equal(run('gemni lnk').fixes.map((f) => f[1]).join(' '), 'gemini link', 'and the search says what it used');
+  assert.equal(ids('gem'), 'g,s', 'a word being typed already matches');
+  assert.ok(ids('links').includes('g') && ids('links').includes('m'), 'plurals');
+  assert.ok(ids('recorded').includes('r'), 'other forms of a word');
+  assert.ok(ids('video').includes('r') && ids('url').includes('g'), 'synonyms from the data file');
+  assert.equal(ids('pdf cutoff'), 'p', 'words written together or apart');
+  assert.equal(ids('sxs'), 'x', 'a phrase and its short form');
+  assert.equal(ids('dots tab'), 'd');
+  assert.equal(run('xyzzy quux').mode, 'none', 'nothing found is said so');
+  assert.equal(run('how do I').mode, 'empty', 'filler words alone are not a search');
+  assert.ok(ENG.mark('Where is the Agent Gemini link?', run('gemni link').means).includes('<mark>Gemini</mark>'), 'matched words are highlighted, typos included');
+});
+
+test('the FAQ finds the right answer first for what CBs type, typos and all', () => {
+  const top = (q) => (FAQ.search(q).items[0] || {}).id;
+  for (const [q, id] of [
+    ['gemini link', 'e-gemini-link'], ['Where can I find the Gemini agent link?', 'e-gemini-link'], ['gemni lnk', 'e-gemini-link'], ['GEMINI LINK', 'e-gemini-link'],
+    ['muse link', 'e-muse-link-how'], ['how do i get the muse share link', 'e-muse-link-how'], ['how do i make the pdf', 'e-pdf-prompt'],
+    ['how to reset agent gemini', 's-reset-agent-gemini'], ['can i retype turn 1', 'c-turn1-retype-dictate'], ['file naming', 'e-files-naming'],
+    ['detail of issues format', 'r-detail-format'], ['sent back again', 'k-sent-back-same-problem'], ['who do i ask', 's-where-to-ask']
+  ]) assert.equal(top(q), id, `"${q}" finds ${id} first`);
+  const gem = FAQ.search('Gemini').items;
+  /* "Model A" is Agent Gemini: the data file's synonyms say so. */
+  assert.ok(gem.length > 10 && gem.every((e) => /gemini|\bmodel[ _]a\b/i.test([e.q, ...e.ph, ...e.tags].join(' '))), 'typing "Gemini" shows only Gemini questions');
+  const link = FAQ.search('Gemini link').items;
+  assert.ok(link.length < gem.length && link.every((e) => gem.includes(e)), '"Gemini link" narrows the Gemini questions');
+  assert.equal(FAQ.search('xyzzy quux').mode, 'none', 'no results is said so');
+});
+
+test('the FAQ data: every entry complete and linked, every Common error answered, contributor guidance only', () => {
+  const F = data.faq;
+  assert.ok(F.entries.length >= 350, `a large FAQ: ${F.entries.length} entries`);
+  for (let n = 1; n <= 12; n++) assert.ok(F.entries.filter((e) => e.error === n).length >= 2, `Common error ${n} has at least two answers`);
+  for (const t of F.topics) assert.ok(F.entries.filter((e) => e.topic === t.id).length >= 8, `topic ${t.id} has answers`);
+  const topics = new Set(F.topics.map((t) => t.id));
+  for (const e of F.entries) {
+    assert.ok(topics.has(e.topic) && /\?$/.test(e.q) && e.ph.length >= 3 && e.tags.length >= 2 && e.html.length > 20 && e.links.length, `${e.id} is complete`);
+    /* A place is real if the router finds it, or the hub's own search lists it (sections a page draws itself, such as Get help's QM list). */
+    for (const l of e.links) { const m = /^#([\w-]+?)(?:\/(.+))?$/.exec(l.h); assert.ok(m && l.l && (!resolves(m[1], m[2]) || data.search.some((x) => x.r === m[1] && x.a === m[2])), `${e.id}: ${l.h} opens a real place`); }
+    assert.ok(!/\b(spreadsheet|triage|claude|admin queue)\b/i.test(e.q + ' ' + e.html), `${e.id}: contributor guidance only`);
+  }
+  for (const id of F.popular) assert.ok(F.entries.some((e) => e.id === id), `popular: ${id}`);
+  const kb = readFileSync(join(ROOT, 'dist/kb.json'), 'utf8');
+  assert.ok(!kb.includes('faq-'), 'the knowledge file is unchanged');
 });
 
 test('the old hub\'s addresses still lead to the same page', () => {
