@@ -22,7 +22,7 @@
     { id: 'task', label: 'Task', icon: 'task', pages: ['task', 'role', 'record'] },
     { id: 'rate', label: 'Rate', icon: 'star', pages: ['satisfaction', 'rubric', 'country-fit', 'ranking', 'tags'] },
     { id: 'check', label: 'Check', icon: 'check', pages: ['hive-tool', 'common-errors', 'checklist', 'examples', 'qc'] },
-    { id: 'fix', label: 'Troubleshooting', tab: 'Fix', icon: 'tool', pages: TS.issues.map((t) => t.route) },
+    { id: 'fix', label: 'Troubleshooting', tab: 'Fix', icon: 'tool', pages: [...(BH.faqWidget && D.faq && D.faq.entries.length ? ['faq'] : []), ...TS.issues.map((t) => t.route)] },
     { id: 'help', label: 'Help', icon: 'help', pages: ['help', ...(D.ask ? ['ask'] : []), 'troubleshooting', 'guidelines', 'feedback'] }
   ];
 
@@ -105,8 +105,8 @@
           <div class="h-copy">
             <h1>Your Beekeeper task, one clear step at a time.</h1>
             <p>Set up, run the chats on your phone, rate, and check, with a video, a picture or an example at every step.</p>
-            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a>${D.ask ? `<a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a>` : ''}${D.faq && D.faq.entries.length ? `<a class="btn big h-self" href="#troubleshooting" data-faq-open aria-label="Quick-Self Help: FAQ & troubleshooting" title="FAQ & troubleshooting: type your problem, get the answer"><span class="h-self-shine" aria-hidden="true"></span>${I('faq', 21)}<span>Quick-Self Help</span><span class="h-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="h-bees" aria-hidden="true"><span class="h-bee b1">${BH.art.bee()}</span><span class="h-bee b2">${BH.art.bee()}</span></span></a>` : ''}</div>
-            <p class="h-sub">${D.faq && D.faq.entries.length ? `<a href="#troubleshooting">${I('search', 16)} Got a problem? Type it, get the answer</a>` : ''}${wr ? BH.ext(wr.url, `${I('meet', 16)} Stuck? Ask a QM live in the War Room`) : ''}</p>
+            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a>${D.ask ? `<a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a>` : ''}${D.faq && D.faq.entries.length ? `<a class="btn big h-self" href="#faq" data-faq-open aria-label="Quick-Self Help: type your problem, get the answer" title="Quick-Self Help: type your problem, get the answer"><span class="h-self-shine" aria-hidden="true"></span>${I('faq', 21)}<span>Quick-Self Help</span><span class="h-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="h-bees" aria-hidden="true"><span class="h-bee b1">${BH.art.bee()}</span><span class="h-bee b2">${BH.art.bee()}</span></span></a>` : ''}</div>
+            <p class="h-sub">${D.faq && D.faq.entries.length ? `<a href="#faq">${I('search', 16)} Got a problem? Type it, get the answer</a>` : ''}${wr ? BH.ext(wr.url, `${I('meet', 16)} Stuck? Ask a QM live in the War Room`) : ''}</p>
           </div>
           <div class="h-art">${BH.art.hero()}</div>
         </section>
@@ -486,7 +486,7 @@
       const s = D.site, wr = BH.link('warRoom');
       const oh = s.officeHours || {};
       host.innerHTML = head(this) + `
-        ${D.faq && D.faq.entries.length ? `<section class="wr faq-card"><span class="ic">${I('search', 28)}</span><div><h2>Type your problem</h2><p>The Troubleshooting FAQ shows the answer as you type: ${D.faq.entries.length} answers from Common errors, the guidelines and this hub.</p></div><a class="btn pri" href="#troubleshooting">Search the FAQ</a></section>` : ''}
+        ${D.faq && D.faq.entries.length ? `<section class="wr faq-card"><span class="ic">${I('search', 28)}</span><div><h2>Type your problem</h2><p>Quick-Self Help shows the answer as you type: ${D.faq.entries.length} answers from Common errors, the guidelines and this hub.</p></div><a class="btn pri" href="#faq">Open Quick-Self Help</a></section>` : ''}
         ${D.ask ? `<section class="wr ask-card"><span class="ic">${I('flag', 28)}</span><div><h2>Ask the QM team</h2><p>A problem the hub doesn’t solve, or a feedback dispute? Here’s how to report it.</p></div><a class="btn pri" href="#ask">Ask the QM team</a></section>` : ''}
         ${wr ? `<section class="wr"><span class="ic">${I('meet', 28)}</span><div><h2>War Room</h2><p>Ask a QM live. Bring your Conversation ID.</p></div>${BH.ext(wr.url, `Join ${I('ext', 16)}`, 'btn pri')}</section>` : ''}
         <h2 class="sec-h" id="office-hours">Office hours</h2>
@@ -565,12 +565,31 @@
   };
 
   P.troubleshooting = {
-    title: 'Troubleshooting', nav: D.faq && D.faq.entries.length ? 'FAQ & troubleshooting' : 'Troubleshooting', group: 'help', icon: 'tool', summary: 'Find the answer to a problem in your task, or open the step-by-step fixes below: links, PDFs, resetting an agent and Agent Gemini access.',
+    title: 'Troubleshooting', group: 'help', icon: 'tool', summary: 'The step-by-step fixes: links, PDFs, resetting an agent and Agent Gemini access.',
     render(host) {
-      /* The typed FAQ first, then a link to each issue's own page (they are also in the Troubleshooting menu). */
-      host.innerHTML = head(this) + (BH.faqWidget ? '<div class="faq-host"></div><h2 class="sec-h" id="fixes">Step-by-step fixes</h2>' : '') + (TS.intro.trim() ? md(TS.intro) : '') +
+      /* A link to each issue's own page (they are also in the Troubleshooting menu). The typed FAQ has its own page: Quick-Self Help. */
+      host.innerHTML = head(this) + (P.faq ? `<p class="more">${I('faq', 16)} Another problem? <a href="#faq" data-faq-open>Type it in Quick-Self Help</a></p>` : '') + (TS.intro.trim() ? md(TS.intro) : '') +
         `<div class="toc ts-toc">${TS.issues.map((t, i) => `<a href="#${esc(t.route)}"><b>${i + 1}</b>${esc(t.title)}</a>`).join('')}</div>${TS.stuck}`;
-      if (BH.faqWidget) BH.faqWidget(BH.$('.faq-host', host));
+    }
+  };
+  /* Quick-Self Help: the typed FAQ (src/faq.js) on a page of its own. Type a problem, get the written answer.
+     The examples under it (content/faq.json → examples) fill the box when tapped. */
+  if (BH.faqWidget && D.faq && D.faq.entries.length) P.faq = {
+    title: 'Quick-Self Help', group: 'fix', icon: 'faq', summary: 'Type your problem and get the answer. Different from the search at the top, which looks through the hub’s pages.',
+    render(host) {
+      const ex = D.faq.examples || [];
+      host.innerHTML = `<p class="crumb"><a href="#troubleshooting">Troubleshooting</a> › Quick-Self Help</p>${head(this)}<div class="faq-host"></div>
+        ${ex.length ? `<p class="faq-try"><b>Try one:</b>${ex.map((x) => `<button type="button" class="faq-t" data-faq-try="${esc(x)}">${esc(x)}</button>`).join('')}</p>` : ''}${TS.stuck}`;
+      BH.faqWidget(BH.$('.faq-host', host));
+      const tries = BH.$('.faq-try', host);
+      if (tries) tries.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-faq-try]'), q = BH.$('#faq-q', host);
+        if (!b || !q) return;
+        q.value = b.getAttribute('data-faq-try');
+        q.dispatchEvent(new Event('input', { bubbles: true }));
+        q.focus({ preventScroll: true });
+        BH.$('.faq-box', host).scrollIntoView({ block: 'start', behavior: BH.reduced() ? 'auto' : 'smooth' });
+      });
     }
   };
   /* One page per issue, at the address its section always had: #troubleshooting/resetting-an-agent. */

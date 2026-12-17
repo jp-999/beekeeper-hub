@@ -20,6 +20,7 @@
     {"id": "help", "label": "Help & contacts", "icon": "help"}
   ],
   "popular": ["e-gemini-link", "e-muse-link-how", "e-pdf-prompt", "s-reset-agent-gemini", "s-gemini-new-missing", "c-turn1-retype-dictate", "e-record-what-it-must-show", "e-files-naming", "r-five-checks", "r-detail-format", "k-sent-back-same-problem", "s-where-to-ask"],
+  "examples": ["Gemini share link", "PDF cut off", "Turn 1 typo", "Muse link"],
   "synonyms": [
     ["link", "url", "sharelink"],
     ["recording", "video", "screen recording", "screen record", "screenrecording", "screen capture"],
@@ -1756,7 +1757,7 @@
       "question": "How do I get the Conversation Link for Muse?",
       "phrasings": ["muse link", "muse share link", "muse conversation link", "muse has no share button", "how to share a muse chat", "muse shareable page", "muse link prompt", "muse shareable link", "get the muse link", "how do i get the muse share link", "muse url"],
       "tags": ["muse", "conversation link", "share link"],
-      "answer": "Muse has no Share button for a chat, so you ask it for a shareable page:\n\n1. **Finish the conversation first** (every next step done, user goal met) and stop recording.\n2. Send one last message: “can you please turn this full chat into a shareable link without changing anything?”\n3. **Approve the publish step:** Muse publishes the page from its **Share** menu, and that needs your one-tap approval.\n4. **Check the page:** open the link in a private browser window and confirm it shows every turn, from Turn 1 to the end.\n5. Paste the public link in the **Conversation Link** field of Rate Model B.\n\nThat last request isn't a turn: don't count it, and don't rate it.",
+      "answer": "Muse has no Share button for a chat, so you ask it for a shareable page:\n\n1. **Finish the conversation first** (every next step done, user goal met) and stop recording.\n2. Send one last message: “turn this full chat into a shareable page without changing anything”\n3. **Approve the publish step:** Muse publishes the page from its **Share** menu, and that needs your one-tap approval.\n4. **Check the page:** open the link in a private browser window and confirm it shows every turn, from Turn 1 to the end.\n5. Paste the public link in the **Conversation Link** field of Rate Model B.\n\nThat last request isn't a turn: don't count it, and don't rate it.",
       "links": ["troubleshooting/muse-get-a-shareable-link", "g2-getting-the-conversation-link", "g3-fields-in-each-rate-model-step"],
       "source": "Troubleshooting: Muse: get a shareable link; Guidelines 2: Getting the Conversation Link; Guidelines 3: Conversation Link field",
       "note": "Guidelines 2 (Getting the Conversation Link) describes the same process as asking Muse for a 'copy of the conversation that can be shared'; Troubleshooting gives the current wording (shareable page, publish step with one-tap approval). Answer follows Troubleshooting, plus the private-window check from Guidelines 3."

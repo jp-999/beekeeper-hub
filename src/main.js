@@ -13,7 +13,7 @@
     <header class="top"><div class="top-in">
       <a class="brand" href="#home" aria-label="Beekeeper Hub, home">${BH.logo()}<span>Beekeeper Hub</span></a>
       <div class="top-search" role="search">${I('search', 20)}<input id="q" type="search" placeholder="Search the hub" aria-label="Search the hub" autocomplete="off" aria-controls="sr" aria-expanded="false"><kbd>/</kbd><div class="sr" id="sr" role="listbox" hidden></div></div>
-      ${D.faq && D.faq.entries.length ? `<a class="btn pri top-faq" href="#troubleshooting" data-faq-open title="FAQ: type your problem, get the answer (press ?)" aria-label="FAQ: type your problem and get the answer">${I('faq', 19)}<span>FAQ</span></a>` : ''}
+      ${D.faq && D.faq.entries.length ? `<a class="btn pri top-faq" href="#faq" data-faq-open title="FAQ: type your problem, get the answer (press ?)" aria-label="FAQ: type your problem and get the answer">${I('faq', 19)}<span>FAQ</span></a>` : ''}
       <nav class="top-links" aria-label="Quick links">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn ghost') : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</nav>
       <button class="theme-btn" id="theme" type="button">${I('moon', 20).replace('<svg ', '<svg class="ic-moon" ')}${I('sun', 20).replace('<svg ', '<svg class="ic-sun" ')}</button>
     </div></header>
@@ -65,6 +65,9 @@
     if (al && P[al]) return { id: al, anchor: '' };
     /* A link to a part of a page: #troubleshooting/-resetting-an-agent, or #record/step-6 for a guide's step. */
     /* A troubleshooting issue is a page of its own, so a part of it is one level deeper: #troubleshooting/resetting-an-agent/muse. */
+    /* A link to one FAQ answer from before Quick-Self Help had its own page: #troubleshooting/faq-<id>. */
+    const fq = /^troubleshooting\/(faq-.+)$/.exec(h);
+    if (fq && P.faq) return { id: 'faq', anchor: fq[1] };
     const t = /^(troubleshooting\/[\w-]+)\/(.+)$/.exec(h);
     if (t && P[t[1]]) return { id: t[1], anchor: t[2] };
     const moved = /^troubleshooting\/([\w-]+)$/.exec(h);
@@ -152,7 +155,7 @@
     if (!text) { hits = []; sel = -1; sr.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
     const fa = BH.faqTop ? BH.faqTop(text, 3) : null;
     const pr = BH.faq ? BH.faq.hub(text) : null;
-    const answers = fa ? fa.items.map((e) => ({ r: 'troubleshooting', a: 'faq-' + e.id, t: e.q, x: e.x, p: 'Answer · ' + topicOf(e), faq: e })) : [];
+    const answers = fa ? fa.items.map((e) => ({ r: 'faq', a: 'faq-' + e.id, t: e.q, x: e.x, p: 'Answer · ' + topicOf(e), faq: e })) : [];
     const pages = pr ? (pr.mode === 'none' ? [] : pr.items) : find(text);
     hits = answers.concat(pages.slice(0, 12 - answers.length)); sel = -1;
     const hl = (s, e) => (e.faq && fa ? BH.faq.mark(s, fa.r.means) : pr ? BH.faq.mark(s, pr.means) : mark(s, words));
@@ -195,14 +198,14 @@
 
   /* The FAQ button (and the ? key): open the FAQ with its search box ready to type in. */
   BH.openFaq = () => {
-    if (parse().id === 'troubleshooting' && BH.$('#faq-q')) {
+    if (parse().id === 'faq' && BH.$('#faq-q')) {
       const box = BH.$('.faq-box');
       if (box) box.scrollIntoView({ block: 'center', behavior: BH.reduced() ? 'auto' : 'smooth' });
       BH.$('#faq-q').focus({ preventScroll: true });
       return;
     }
     BH.faqFocus = true;
-    root.location.hash = 'troubleshooting';
+    root.location.hash = 'faq';
   };
   doc.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('[data-faq-open]');

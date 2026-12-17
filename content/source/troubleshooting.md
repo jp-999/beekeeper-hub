@@ -9,9 +9,13 @@
   They are numbered 1, 2, 3 on the page. [text](/role/#step-14) opens a guide at a step.
   A ```flow block draws the flow chart, one box per line: "start:", then each "agent Name" with
   its own indented "ask:", "yes:" and "no:" (a "stop:" indented under one of them is a warning
-  on that track; an agent with only a "no:" goes straight to it), then the shared "step:" with
+  on that track; an agent with only a "no:" has no question: that box is shown on its own, with no Yes or No label, as for Agent Gemini and Dots), then the shared "step:" with
   its "prompt:" (shown with a Copy button), "ask:", "yes:" and "no:". Text after " | " is the
-  small second line; "no: ... | back" loops back to the step. Keep every box to a few words.
+  small second line; "no: ... | back" loops back to the step. An agent can open with its own
+  "do:" box and "prompt:" (with a Copy button); its "no: ... | back" then loops back to that box
+  and does not go on to the PDF step, as Muse does. "yes: ... | end" ends the column there,
+  apart from the others. "agent Name | B #2" shows the letter B in the header and keeps colour 2
+  (1 blue, 2 gold, 3 green: the hub's model colours). Keep every box to a few words.
   Links: [text](config:warRoom) uses an address from site.config.ts, [text](section:2) opens a
   guidelines section, and [text](/contact/) links to a hub page.
 -->
@@ -26,17 +30,17 @@ At the end of the task, each agent needs two things: what goes in the **Conversa
 
 ```flow
 start: The conversation is finished | Which agent is it?
-agent Agent Gemini
-  ask: Shareable link option?
-  yes: Copy it into the Conversation Link field
-  no: Write **N/A** in the Conversation Link field
-agent Muse
-  ask: Did Muse give you the [published page](/troubleshooting/#-conversation-link-and-pdf/muse-get-a-shareable-link) link?
-  yes: Copy it into the Conversation Link field
-  no: Write **"No share option in Muse"** in the Conversation Link field
-    stop: Offers a PDF link? | Don't accept it
-agent Dots
+agent Agent Gemini | A
+  no: The share link option is gone | Write **N/A** in the Conversation Link field and go on to the prompt
+agent Dots | C #3
   no: Write **N/A** in the Conversation Link field | Dots never has a shareable link option
+agent Muse | B #2
+  do: Ask Muse for the page: send this prompt
+  prompt: turn this full chat into a shareable page without changing anything
+  ask: Did Muse give you the [published page](/troubleshooting/#-conversation-link-and-pdf/muse-get-a-shareable-link) link?
+  yes: Paste it in the Conversation Link field | end
+  no: Send the prompt again | back
+    stop: Got a PDF link? | That is not the page: don't accept it
 step: Create the PDF: send this prompt
 prompt: Create a downloadable PDF from this entire conversation. Include every message from me and every reply from you in full, in the original language and order. Preserve the wording, lists, tables and code. Include only the transcript in the PDF. Do not include this turn if possible.
 ask: Are the words exact, 1:1, between the PDF and the conversation? | Including any code or text the goal asked for
@@ -63,7 +67,7 @@ no: Ask the agent to create it again | back
 
 Muse has no Share button for a chat. Ask Muse for a **published page** of the conversation: that page's link is the one for the Conversation Link field.
 
-1. **Ask Muse for the link.** Send one last message such as *"can you please turn this full chat into a shareable link without changing anything?"* Muse turns the full transcript into a clean, readable page.
+1. **Ask Muse for the page.** Send one last message: *"turn this full chat into a shareable page without changing anything"*. Muse turns the full transcript into a clean, readable page. If it doesn't, send it again until it does.
 2. **Approve the publish step.** Muse publishes the page from its **Share** menu. That needs your **one-tap approval** each time, and it creates a public link anyone with the link can open. Approve it.
 3. **Check the page.** Open the link and confirm it shows the whole conversation, every turn from Turn 1 to the end.
 4. **Paste the public link in the Conversation Link field.**
@@ -78,7 +82,7 @@ A finished Muse share page is a public link like this one: [muse.ai/s/lottery-ti
 | --- | --- | --- |
 | **What Muse says** | It publishes a page from its **Share** menu and asks for your **one-tap approval** | It offers to make a **PDF** with a **temporary download link** |
 | **The link** | A public page link that stays live | A download link that expires in 2 days (48 hours) |
-| **What you do** | Approve, check the page, paste its link in the Conversation Link field | Don't accept it. No page? Write **"No share option in Muse"**, then create the PDF with the prompt in the chart |
+| **What you do** | Approve, check the page, paste its link in the Conversation Link field | Don't accept it: it is not the page. Send the prompt again until you get the page |
 
 > [!NOTE]
 > This last request is only for getting the link. **Do not count it as a turn, and do not rate it** — your turn numbers refer to the real conversation only (see [the rating template](section:3)).

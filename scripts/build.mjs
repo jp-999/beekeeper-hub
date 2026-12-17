@@ -78,20 +78,24 @@ function linkTo(href, page) {
 /* The flow chart of a ```flow block, read from top to bottom: a start, one column per agent with its own
    Yes / No, then the steps every agent shares. One box per line: "start:", "agent Name" with its indented
    "ask:", "yes:", "no:" (and a "stop:" indented under one of them), then "step:", "ask:", "yes:", "no:".
-   " | " starts a box's small second line; "no: … | back" loops back to the step. */
+   " | " starts a box's small second line; "no: … | back" loops back to the step. An agent can open with
+   its own "do:" box and "prompt:" (shown with a Copy button); its "no: … | back" then loops back to that
+   box and does not go on to the shared steps. "yes: … | end" ends that agent's column there: it stands
+   apart and does not join the shared steps. "agent Name | B #2" shows the letter B in the
+   column's header and keeps colour 2 wherever the column sits (1 blue, 2 gold, 3 green: the hub's model colours). */
 function flowChart(src, inline, page) {
   const top = { agents: [] };
   let agent = null, last = null;
   for (const raw of src.split('\n')) {
     const line = raw.trim();
     if (!line) continue;
-    const a = /^agent\s+(.+)$/.exec(line);
-    if (a) { agent = { name: esc(a[1].trim()) }; top.agents.push(agent); last = null; continue; }
-    const m = /^(start|ask|yes|no|step|stop|prompt):\s*(.+)$/.exec(line);
+    const a = /^agent\s+(.+?)(?:\s+#([123]))?$/.exec(line);
+    if (a) { const [nm, letter] = a[1].trim().split(/\s+\|\s+/); agent = { name: esc(nm), letter: letter ? esc(letter) : '', colour: a[2] }; top.agents.push(agent); last = null; continue; }
+    const m = /^(start|do|ask|yes|no|step|stop|prompt):\s*(.+)$/.exec(line);
     if (!m) { warnings.push(`${page}: flow chart: cannot read the line "${line}"`); continue; }
-    if (m[1] === 'prompt') { top.prompt = m[2]; continue; }
+    if (m[1] === 'prompt') { (agent && /^\s/.test(raw) ? agent : top).prompt = m[2]; continue; }
     const [main, sub] = m[2].split(/\s+\|\s+/);
-    const node = { text: inline(main), sub: sub && sub !== 'back' ? inline(sub) : '', back: sub === 'back' };
+    const node = { text: inline(main), sub: sub && sub !== 'back' && sub !== 'end' ? inline(sub) : '', back: sub === 'back', end: sub === 'end' };
     if (!/^\s/.test(raw)) agent = null;
     if (m[1] === 'stop') { if (last) last.stop = node; else warnings.push(`${page}: flow chart: "stop:" needs a "yes:" or "no:" above it`); continue; }
     (agent || top)[m[1]] = node;
@@ -105,13 +109,16 @@ function flowChart(src, inline, page) {
   if (warnings.some((w) => w.startsWith(`${page}: flow chart:`))) return '';
   const L = '<i class="fc-l"></i>', A = '<i class="fc-l fc-ar"></i>', G = '<i class="fc-l fc-grow"></i>';
   const ask = (n) => `<div class="fc-ask"><div><b>${n.text}</b>${n.sub ? `<small>${n.sub}</small>` : ''}</div></div>`;
-  const track = (kind, n, box, end) => `<div class="fc-track fc-${kind}">${L}<span class="fc-tag">${kind === 'yes' ? 'Yes' : 'No'}</span>${A}${box}${n.stop ? `${L}<div class="fc-stop"><b>${n.stop.text}</b>${n.stop.sub ? `<span>${n.stop.sub}</span>` : ''}</div>` : ''}${end}</div>`;
-  const box = (n) => `<div class="fc-box">${n.text}${n.sub ? `<small>${n.sub}</small>` : ''}</div>`;
-  const lanes = top.agents.map((g, i) => `<section class="fc-lane fc-c${i % 3 + 1}" aria-label="${g.name}"><i class="fc-l fc-ar fc-in"></i><div class="fc-agent">${g.name}</div>${g.ask ? `${A}${ask(g.ask)}${L}<div class="fc-yn">${track('yes', g.yes, box(g.yes), G)}${track('no', g.no, box(g.no), G)}</div>` : `<div class="fc-yn fc-one">${track('no', g.no, box(g.no), G)}</div>`}<i class="fc-l fc-out"></i></section>`).join('');
+  /* On a track that loops back, the warning comes first, so the loop leaves from the last box. */
+  const track = (kind, n, box, end) => { const stop = n.stop ? `<div class="fc-stop"><b>${n.stop.text}</b>${n.stop.sub ? `<span>${n.stop.sub}</span>` : ''}</div>` : ''; return `<div class="fc-track fc-${kind}">${L}<span class="fc-tag">${kind === 'yes' ? 'Yes' : 'No'}</span>${A}${n.back && stop ? `${stop}${A}${box}` : `${box}${stop ? L + stop : ''}`}${end}</div>`; };
+  const box = (n) => `<div class="fc-box${n.back ? ' fc-again' : ''}">${n.text}${n.sub ? `<small>${n.sub}</small>` : ''}${n.back ? '<small>Then check again</small>' : ''}</div>`;
+  const prompt = (p) => p ? `<blockquote class="fc-prompt">${esc(p)}</blockquote><button class="btn sm pri" type="button" data-copy="${esc(p)}">Copy the prompt</button>` : '';
+  const asked = (g) => `${g.do ? `<div class="fc-step fc-do"><b>${g.do.text}</b>${prompt(g.prompt)}</div>${A}` : ''}${ask(g.ask)}${L}<div class="fc-yn${g.yes.end ? ' fc-term' : g.no.back ? ' fc-nb' : ''}">${track('yes', g.yes, g.yes.end ? `<div class="fc-end">${g.yes.text}</div>` : box(g.yes), g.yes.end ? '' : G)}${track('no', g.no, box(g.no), g.no.back ? '' : G)}</div>`;
+  const lanes = top.agents.map((g, i) => `<section class="fc-lane fc-c${g.colour || i % 3 + 1}${g.yes && g.yes.end ? ' fc-solo' : ''}" aria-label="${g.name}"><i class="fc-l fc-ar fc-in"></i><div class="fc-agent">${g.letter ? `<span class="fc-letter">${g.letter}</span>` : ''}<span>${g.name}</span></div>${g.ask ? `${A}${g.no.back ? `<div class="fc-rep">${asked(g)}<i class="fc-back"></i></div>` : asked(g)}` : `<div class="fc-yn fc-one"><div class="fc-track fc-no">${A}${box(g.no)}${G}</div></div>`}<i class="fc-l fc-out"></i></section>`).join('');
   return `<div class="fc" role="group" aria-label="Flow chart: ${esc(text(top.start.text))}">
 <div class="fc-start">${top.start.text}</div>${L}${top.start.sub ? `<p class="fc-which">${top.start.sub}</p>${L}` : ''}
 <div class="fc-lanes" style="--n:${top.agents.length}">${lanes}</div>${A}
-<div class="fc-tail"><div class="fc-step"><b>${top.step.text}</b>${top.prompt ? `<blockquote class="fc-prompt">${esc(top.prompt)}</blockquote><button class="btn sm pri" type="button" data-copy="${esc(top.prompt)}">Copy the prompt</button>` : ''}</div>${A}${ask(top.ask)}${L}
+<div class="fc-tail"><div class="fc-step"><b>${top.step.text}</b>${prompt(top.prompt)}</div>${A}${ask(top.ask)}${L}
 <div class="fc-yn fc-fin">${track('yes', top.yes, `<div class="fc-end">${top.yes.text}</div>`, '')}${track('no', top.no, `<div class="fc-box fc-again">${top.no.text}${top.no.back ? `<small>Then check it again</small>` : ''}</div>`, '')}</div>${top.no.back ? '<i class="fc-loop"></i>' : ''}</div>
 </div>\n`;
 }
@@ -360,7 +367,7 @@ const faqEntries = (faqSrc.entries || []).filter((e) => {
 }).filter(Boolean);
 for (const id of faqSrc.popular || []) if (!faqIds.has(id)) faqWarn(`popular: no entry "${id}"`);
 for (const g of faqSrc.synonyms || []) if (!Array.isArray(g) || g.length < 2 || g.some((x) => typeof x !== 'string' || !x.trim())) faqWarn(`synonyms: ${JSON.stringify(g)} must be a list of two or more words`);
-const faq = { hubUrl: HUB_URL, topics: faqSrc.topics, popular: faqSrc.popular || [], synonyms: faqSrc.synonyms || [], errors: ceAnchors, entries: faqEntries };
+const faq = { hubUrl: HUB_URL, topics: faqSrc.topics, popular: faqSrc.popular || [], examples: faqSrc.examples || [], synonyms: faqSrc.synonyms || [], errors: ceAnchors, entries: faqEntries };
 
 /* ---------- assemble ---------- */
 const data = { site, start, ask: ASK_ON ? ask : null, guides, guidelines, intro, updates, md, sim, qc, search, faq, built: site.updated };

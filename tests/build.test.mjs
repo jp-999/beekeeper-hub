@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { data, warnings, claudeMissing, MEDIA_BASE, TS_RETIRED } = await import('../scripts/build.mjs');
 
-const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'ask', 'troubleshooting', 'guidelines', 'feedback', 'platform'];
+const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'ask', 'troubleshooting', 'faq', 'guidelines', 'feedback', 'platform'];
 /* Each "## " issue on Troubleshooting is a page of its own, at #troubleshooting/<issue>. */
 const ISSUES = [...data.md.troubleshooting.matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]).filter((id) => id !== 'still-stuck');
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
@@ -202,21 +202,35 @@ test('the support form switched off (site.json → features.askForm): the guide 
   assert.ok(readFileSync(join(ROOT, 'dist/404.html'), 'utf8').includes('"ask":"help"'), 'the old /ask/ address opens Get help');
 });
 
-test('Muse\'s shareable link: step 2 sends the new prompt, its picture is in every build, and the old prompt is gone', () => {
+test('Muse\'s shareable link: step 1 and the flow chart send the "shareable page" prompt, its picture is in every build, and the old prompts are gone', () => {
   const page = data.md.troubleshooting;
-  assert.ok(page.includes('Send one last message such as <em>&quot;can you please turn this full chat into a shareable link without changing anything?&quot;</em>'), 'step 2 sends the new prompt');
+  assert.ok(page.includes('Send one last message: <em>&quot;turn this full chat into a shareable page without changing anything&quot;</em>'), 'step 1 sends the new prompt');
+  assert.ok(page.includes('data-copy="turn this full chat into a shareable page without changing anything"'), 'the flow chart has the same prompt with a Copy button');
   const pics = [...page.matchAll(/<img src="(media\/troubleshooting\/[^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(pics, ['media/troubleshooting/muse-publish-step.png'], 'one picture: Muse\'s reply about the publish step');
   for (const p of pics) assert.ok(existsSync(join(ROOT, p)) && existsSync(join(ROOT, 'dist', p)) && existsSync(join(ROOT, 'dist/claude', p)), `${p} is in the repo and the builds`);
   for (const f of ['dist/index.html', 'dist/beekeeper-hub.html', 'dist/claude/index.html', 'dist/kb.json'])
     assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('pull together the full chat'), `${f}: no trace of the old prompt`);
-  assert.ok(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8').includes('can you please turn this full chat into a shareable link without changing anything?'), 'the knowledge file has the new prompt');
+  assert.ok(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8').includes('turn this full chat into a shareable page without changing anything'), 'the knowledge file has the new prompt');
+  for (const f of ['dist/index.html', 'dist/beekeeper-hub.html', 'dist/claude/index.html', 'dist/kb.json'])
+    assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('into a shareable link without changing anything'), `${f}: no trace of the earlier "shareable link" prompt`);
 });
 
 /* The FAQ's search, run exactly as the page runs it (src/faq.js), on the real data. */
 const faqWin = { BH: { data, esc: (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), icon: () => '' } };
 vm.runInNewContext(readFileSync(join(ROOT, 'src/faq.js'), 'utf8'), { window: faqWin });
 const ENG = faqWin.BH.faqEngine, FAQ = faqWin.BH.faq;
+
+test('Quick-Self Help: it has its own page first in Troubleshooting, and every example under the box finds an answer', () => {
+  assert.ok(Array.isArray(data.faq.examples) && data.faq.examples.length >= 3, 'content/faq.json has examples for the "Try one" row');
+  for (const x of data.faq.examples) {
+    const r = FAQ.search(x);
+    assert.ok((r.mode === 'all' || r.mode === 'closest') && r.items.length > 0, `the example "${x}" finds an answer`);
+  }
+  const pages = readFileSync(join(ROOT, 'src/pages.js'), 'utf8');
+  assert.ok(/pages: \[\.\.\.\(BH\.faqWidget && D\.faq && D\.faq\.entries\.length \? \['faq'\] : \[\]\), \.\.\.TS\.issues/.test(pages), 'Quick-Self Help is the first page of the Troubleshooting menu');
+  assert.ok(readFileSync(join(ROOT, 'src/main.js'), 'utf8').includes("/^troubleshooting\\/(faq-.+)$/"), 'an older link to one answer (#troubleshooting/faq-…) still opens it');
+});
 
 test('the FAQ search: capitals, typos, filler words, plurals, word order and synonyms; it narrows as you type', () => {
   const docs = [

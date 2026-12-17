@@ -414,7 +414,7 @@
       memo.pin = e.id;
       select(i);
       paintAnswer(e, true);
-      try { root.history.replaceState(null, '', '#troubleshooting/faq-' + e.id); } catch (err) { /* not allowed here: the link still works */ }
+      try { root.history.replaceState(null, '', '#faq/faq-' + e.id); } catch (err) { /* not allowed here: the link still works */ }
       if (how === 'restore') return;
       const r = ans.getBoundingClientRect();
       if (r.top < 70 || r.top > root.innerHeight * 0.62) ans.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
@@ -463,10 +463,10 @@
     ans.addEventListener('click', (e) => {
       const c = e.target.closest('.faq-copy');
       const on = byId.get(shown.replace('+', ''));
-      if (c && on) BH.copy(F.hubUrl + '#troubleshooting/faq-' + on.id, c);
+      if (c && on) BH.copy(F.hubUrl + '#faq/faq-' + on.id, c);
     });
 
-    /* Opened from a link to one answer (#troubleshooting/faq-…), or back from a page an answer opened. */
+    /* Opened from a link to one answer (#faq/faq-…, or the older #troubleshooting/faq-…), or back from a page an answer opened. */
     const asked = /^faq-(.+)$/.exec(BH.anchor || '');
     if (asked && byId.has(asked[1]) && asked[1] !== memo.pin) { memo.pin = asked[1]; memo.q = ''; }
     const pin = memo.pin;
