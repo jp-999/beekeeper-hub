@@ -4,9 +4,25 @@
   (day, short month, year, then a middle dot and the title). Write the details below it.
 -->
 
+## 18 Dec 2026 · A clearer hub: Onboarding, Troubleshooting and menus
+
+The hub is easier to find your way around:
+
+- **Onboarding** is new: six short steps from the team's Platform Quick Guidelines (the Outlier Dashboard, the Outlier Community, the War Room, account setup and subscriptions, common questions, and what to do before your first task). It's in the menu, and on Home.
+- **Troubleshooting** has its own section: **Quick-Self Help** first, then **Can't open Gemini**, **Reset an agent** and **Link & PDF**. Press **Ctrl+F** on any page to open Quick-Self Help.
+- **Start, Task, Rate, Quality** (the old Check) and **Help** are menus that open when you need them. On a phone, the bottom bar has Home, Onboarding, Quick help and Menu.
+- **Hive Tool** has a button on Home, right of Quick-Self Help.
+
+Two rule updates from the QM team:
+
+1. **Agent Gemini's Conversation Link:** write **No share option in Gemini (New)**, the wording used in accepted tasks. Dots stays N/A. See [Link & PDF](/link-pdf/).
+2. **Muse's link must always be provided:** make its shareable page every time. Can't? Ask a QM before you submit.
+
+And a note on **required artifacts**: if they are seeded in the task, use the seeded ones. If not, create them yourself, with the help of AI, or search for them online. In every case, pay close attention to any PII.
+
 ## 14 Dec 2026 · New here? The Outlier platform, with screenshots
 
-A new page, [The Outlier platform](/platform/), shows the places you'll use on Beekeeper and what each one is for: the **Outlier dashboard** (Earnings, Missions, Quality, and the Community link), the **Outlier Community** (the Beekeeper-channel, the QM team's working hours, chats with any QM, and the War Room) and **this hub**. It's also step 2 of [Start now](/start/).
+A new page, [The Outlier platform](/platform/), shows the places you'll use on Beekeeper and what each one is for: the **Outlier dashboard** (Earnings, Missions, Quality, and the Community link), the **Outlier Community** (the Beekeeper-channel, the QM team's working hours, chats with any QM, and the War Room) and **this hub**. Since 18 Dec, these pages are part of [Onboarding](/onboarding/).
 
 ## 14 Dec 2026 · Why tasks were sent back last batch, and no share option in Agent Gemini
 
@@ -21,27 +37,27 @@ The QMs listed the most common reasons tasks were sent back last batch. They now
 7. **Use the right app and spelling:** Gemini (New) from the sidebar, and your locale's spelling in every turn.
 8. **Fix what the feedback asked for** before you resubmit.
 
-**Agent Gemini has no share option.** As with Dots, write N/A in the Conversation Link field, and get the PDF by asking the agent for it at the end. See [Troubleshooting](/troubleshooting/#-agent-gemini-and-dots-no-share-option). The [checklist](/checklist/) has new checks for all of this.
+**Agent Gemini has no share option.** As with Dots, write N/A in the Conversation Link field, and get the PDF by asking the agent for it at the end. (Since 18 Dec: write "No share option in Gemini (New)" for Agent Gemini instead. See [Link & PDF](/link-pdf/).) The [checklist](/checklist/) has new checks for all of this.
 
 ## 11 Dec 2026 · UK tasks, and a Task simulation walkthrough
 
-Two additions. **UK tasks** are a new task type: two models (**Agent Gemini vs Muse**) with a **side-by-side (SxS) preference** instead of the three-model ranking — see the UK box in [Project at a glance](section:1). And a new **[Task simulation](/task-simulation/)** walks you through a whole task from the first screen to the last: pick your locale and it shows your exact flow (three models and a ranking for CA/AU, two models and an SxS for the UK).
+Two additions. **UK tasks** are a new task type: two models (**Agent Gemini vs Muse**) with a **side-by-side (SxS) preference** instead of the three-model ranking: see the UK box in [Project at a glance](section:1). And a new **[Task simulation](/task-simulation/)** walks you through a whole task from the first screen to the last: pick your locale and it shows your exact flow (three models and a ranking for CA/AU, two models and an SxS for the UK).
 
 ## 10 Dec 2026 · Worked example: a full task, rated end to end
 
-A complete **worked example** — one scenario run across **Agent Gemini, Muse and Dots**, then rated and ranked to a **QC-approved (5/5)** standard — is now on the [Examples](/examples/) page (section 12). It's a real **CA · iOS** task (BC totaled-lease insurance → Range Rover Sport lease costs) that shows exactly how to fill every field: issues in impact order with the turns, the rubric scored on each model's final state, and a genuine tie broken on **Trust**. None of the models is perfect (3 / 3 / 4) — the skill is capturing precisely why.
+A complete **worked example** (one scenario run across **Agent Gemini, Muse and Dots**, then rated and ranked to a **QC-approved (5/5)** standard) is now on the [Examples](/examples/) page (section 12). It's a real **CA · iOS** task (BC totaled-lease insurance → Range Rover Sport lease costs) that shows exactly how to fill every field: issues in impact order with the turns, the rubric scored on each model's final state, and a genuine tie broken on **Trust**. None of the models is perfect (3 / 3 / 4): the skill is capturing precisely why.
 
 ## 9 Dec 2026 · Per-model walkthroughs (Android and iOS)
 
-Six **per-model walkthroughs** are now on the [Onboarding](/onboarding/#-per-model-walkthroughs-android-and-ios) page — a full task conversation carried out on a phone for **Agent Gemini, Muse and Dots**, on both **Android and iOS**. Watch the one that matches your model and phone before you record your own.
+Six **per-model walkthroughs** are now on the [Videos](/videos/) page: a full task conversation carried out on a phone for **Agent Gemini, Muse and Dots**, on both **Android and iOS**. Watch the one that matches your model and phone before you record your own.
 
 ## 9 Dec 2026 · Task walkthrough video
 
-A full **task walkthrough** — a whole task done end to end (opening each agent, running the conversation, and submitting your evidence and ratings) — is now on the [Onboarding](/onboarding/) page, alongside the onboarding webinar. Watch it before your first task.
+A full **task walkthrough**, a whole task done end to end (opening each agent, running the conversation, and submitting your evidence and ratings), is now on the [Videos](/videos/) page, alongside the onboarding webinar. Watch it before your first task.
 
 ## 8 Dec 2026 · How to reset an agent
 
-If a fix needs a clean agent, you can reset **Agent Gemini, Muse or Dots** — do it from the **browser on a PC**, then start the task fresh on your phone. Full steps with screenshots are on [Resetting an agent](/troubleshooting/). In short: Agent Gemini → debug options (top-right) → **"Delete Everything (RCS, Monothread, Heartbeat)"**; Muse → Settings → Data controls → **"Reset Muse"** (type the agent name); Dots → three-dots → **Advanced** → **Delete**.
+If a fix needs a clean agent, you can reset **Agent Gemini, Muse or Dots**: do it from the **browser on a PC**, then start the task fresh on your phone. Full steps with screenshots are on [Reset an agent](/reset/). In short: Agent Gemini → debug options (top-right) → **"Delete Everything (RCS, Monothread, Heartbeat)"**; Muse → Settings → Data controls → **"Reset Muse"** (type the agent name); Dots → three-dots → **Advanced** → **Delete**.
 
 ## 8 Dec 2026 · Hive Tool is live
 
@@ -49,7 +65,7 @@ If a fix needs a clean agent, you can reset **Agent Gemini, Muse or Dots** — d
 
 ## 7 Dec 2026 · Agent Gemini: no model picker
 
-There is **no model selection** for Agent Gemini — don't look for a model picker or use any model you see in one (for example Flash). To open it: turn on Do Not Disturb and start recording, open the Gemini app and sign in with your task's demo account (main first, backup only if you can't), **open the sidebar**, and select the entry named **"Gemini" (tagged "New")** at the top. The whole conversation happens in that one thread, and your recording must show you opening the sidebar and selecting Gemini (New). Muse and Dots are unchanged. See [Opening Agent Gemini (Gemini, New)](section:2#opening-agent-gemini-gemini-new).
+There is **no model selection** for Agent Gemini: don't look for a model picker or use any model you see in one (for example Flash). To open it: turn on Do Not Disturb and start recording, open the Gemini app and sign in with your task's demo account (main first, backup only if you can't), **open the sidebar**, and select the entry named **"Gemini" (tagged "New")** at the top. The whole conversation happens in that one thread, and your recording must show you opening the sidebar and selecting Gemini (New). Muse and Dots are unchanged. See [Opening Agent Gemini (Gemini, New)](section:2#opening-agent-gemini-gemini-new).
 
 **Can you see Agent Gemini?** Some phones can't see or open it yet. We need responses from everyone, with or without access: check the app with your assigned demo account and upload a screenshot in the [2-minute survey](https://docs.google.com/forms/d/e/1FAIpQLSecOrCY-o1ZKbOv02A6KspLw0zs1FTt9kSRNgTqDMCNf50Sww/viewform). If you test on both iOS and Android, submit one response per device. If you think a score or feedback was unfair, you can dispute it from the same form; score changes can take some time.
 
@@ -66,7 +82,7 @@ The hub now matches the latest Beekeeper guidelines. The big changes:
 
 The hub now matches the latest Beekeeper guidelines. What changed:
 
-- **Agent Gemini.** Open it from the Gemini app's sidebar — the **Gemini (New)** entry (no model picker). See [Opening Agent Gemini (Gemini, New)](section:2#opening-agent-gemini-gemini-new).
+- **Agent Gemini.** Open it from the Gemini app's sidebar: the **Gemini (New)** entry (no model picker). See [Opening Agent Gemini (Gemini, New)](section:2#opening-agent-gemini-gemini-new).
 - **Your demo accounts are in the task row.** Each task has its own primary and secondary demo account (primary_demo_account / primary_password). Sign in with the primary to run the task. See [Reading your task row](section:2).
 - **Critical failures cap the score.** Five failures (for example an unauthorized irreversible action, or a claim it did something it didn't) are always Issue #1 and hold Overall satisfaction to 3, 2 or 1. See [Critical failures](section:5).
 - **Muse has no share button.** Ask Muse to make a shareable copy of the finished conversation and paste that link in the Conversation Link field. See [Getting the Conversation Link](section:2#getting-the-conversation-link).

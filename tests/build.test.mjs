@@ -3,19 +3,22 @@
 import { test } from 'node:test';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { data, warnings, claudeMissing, MEDIA_BASE } = await import('../scripts/build.mjs');
+const { data, warnings, claudeMissing, MEDIA_BASE, MOVED, PAGE_IDS } = await import('../scripts/build.mjs');
 
-const PAGES = ['home', 'start', 'videos', 'updates', 'task', 'role', 'record', 'satisfaction', 'rubric', 'country-fit', 'ranking', 'tags', 'hive-tool', 'common-errors', 'checklist', 'examples', 'qc', 'help', 'ask', 'troubleshooting', 'guidelines', 'feedback', 'platform'];
+/* Every page, and the Start menu's "Outlier platform", which opens Onboarding. */
+const PAGES = [...PAGE_IDS, 'platform'];
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 const G = (n) => data.guidelines.filter((g) => g.n === n)[0];
 
 /* Does "#route" lead somewhere, and does its section exist? */
 function resolves(route, anchor) {
+  const sl = /^([\w-]+)\/(.+)$/.exec(route);
+  if (sl && !anchor) [route, anchor] = [sl[1], sl[2]];
   const g = /^g(\d{1,2})(?:-(.+))?$/.exec(route);
   if (g) {
     const sec = G(+g[1]);
@@ -26,8 +29,15 @@ function resolves(route, anchor) {
   }
   if (PAGES.indexOf(route) < 0) return `no page "${route}"`;
   if (anchor) {
-    const html = { 'common-errors': data.md.commonErrors, troubleshooting: data.md.troubleshooting, help: data.md.help }[route];
-    if (html && !ids(html).has(anchor)) return `no "${anchor}" on ${route}`;
+    const html = { 'common-errors': data.md.commonErrors, help: data.md.help }[route];
+    /* Get help draws its QM list, office hours and threads itself. */
+    if (html && !ids(html).has(anchor) && !(route === 'help' && /^(qms|office-hours|threads)$/.test(anchor))) return `no "${anchor}" on ${route}`;
+    const st = /^step-(\d+)$/.exec(anchor);
+    if (st && data.guides[route] && (+st[1] < 1 || +st[1] > data.guides[route].steps.length)) return `no step ${st[1]} in ${route}`;
+    if (route === 'start' && !data.start.journey.some((j) => 'j-' + j.id === anchor)) return `no "${anchor}" on start`;
+    /* A section a page draws itself (Onboarding, the Troubleshooting fixes) is in the hub's search, with its anchor. */
+    const drawn = { onboarding: 1, troubleshooting: 1, accounts: 1, questions: 1, 'link-pdf': 1, reset: 1 };
+    if (drawn[route] && !data.search.some((x) => x.r === route && x.a === anchor)) return `no "${anchor}" on ${route}`;
   }
   return null;
 }
@@ -59,7 +69,8 @@ test('every guide step has a title and words, and every “full rule” link res
 
 test('the Start now journey: every step has words, and its videos and links exist', () => {
   const st = data.start;
-  assert.ok(st.journey.length >= 5 && st.ready.length >= 5 && st.models.length === 3);
+  assert.ok(st.journey.length === 4 && st.ready && resolves(st.ready.route) === null && data.onboarding.models.length === 3);
+  assert.deepEqual(st.journey.map((j) => j.id), ['webinar', 'phone', 'watch', 'first'], 'the first-task path; the platform and accounts are in Onboarding');
   for (const j of st.journey) {
     assert.ok(j.id && j.icon && j.title && j.text, j.id);
     if (j.video) assert.ok(data.site.videos.some((v) => v.id === j.video), `${j.id}: ${j.video}`);
@@ -81,7 +92,7 @@ test('the decision helpers always reach an answer', () => {
 });
 
 test('every link inside the pages leads to a page or section that exists', () => {
-  const all = [data.md.commonErrors, data.md.troubleshooting, data.md.help, data.intro, ...data.guidelines.map((g) => g.html), ...data.updates.map((u) => u.html)].join('\n');
+  const all = [data.md.commonErrors, data.md.checklist, data.md.help, data.intro, ...data.guidelines.map((g) => g.html), ...data.updates.map((u) => u.html)].join('\n');
   const bad = [];
   for (const m of all.matchAll(/<a href="#([^"]+)"(?: data-anchor="([^"]+)")?/g)) {
     const why = resolves(m[1], m[2]); if (why) bad.push(`#${m[1]}${m[2] ? ' › ' + m[2] : ''}: ${why}`);
@@ -106,7 +117,7 @@ test('the three versions are built: the one file carries its pictures, the Claud
   const file = readFileSync(join(ROOT, 'dist/beekeeper-hub.html'), 'utf8');
   const claude = readFileSync(join(ROOT, 'dist/claude/index.html'), 'utf8');
   assert.ok(web.includes('data-variant="web"') && file.includes('data-variant="file"') && claude.includes('data-variant="artifact"'));
-  assert.ok(!/"media\/[^"]+\.(?:png|webp)"/.test(file), 'the one-file version uses data: pictures');
+  assert.ok(!/"media\/[^"]+\.(?:png|jpe?g|webp)"/.test(file), 'the one-file version uses data: pictures');
   assert.ok(!/"media\/[^"]+\.mp4"/.test(file), 'the one-file version streams videos from the web');
   assert.ok(/<meta name="claude:search"/.test(claude));
   /* Claude artifacts can't load files from other sites: every picture and video is in the folder. */
@@ -121,22 +132,26 @@ test('the three versions are built: the one file carries its pictures, the Claud
 test('the knowledge file for the CB support sheet: every link opens a real place in the hub', () => {
   const kb = JSON.parse(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8'));
   assert.ok(kb.entries.length >= 150 && kb.links.length >= 5, 'the hub and its key links are in it');
-  const html = { 'common-errors': data.md.commonErrors, troubleshooting: data.md.troubleshooting, help: data.md.help, platform: data.md.platform };
+  const html = { 'common-errors': data.md.commonErrors, help: data.md.help };
   const pagesJs = readFileSync(join(ROOT, 'src/pages.js'), 'utf8');
   for (const e of kb.entries) {
     assert.ok(e.title && e.text.length > 10 && !/\*\*/.test(e.text) && !/^\p{Extended_Pictographic}/u.test(e.title), `${e.url} has a clean title and text`);
     assert.ok(e.url.startsWith(kb.hub + '#'), `${e.url} is a hub address`);
     const h = e.url.slice(kb.hub.length + 1), m = /^([\w-]+)\/(.+)$/.exec(h);
     if (!m) { assert.equal(resolves(h), null, `${e.url} opens a page`); continue; }
+    if (m[1] === 'troubleshooting' && m[2] !== 'still-stuck') {
+      const [issue, part] = m[2].split('/');
+      assert.equal(resolves('troubleshooting/' + issue, part), null, `${e.url} opens an issue's page`); continue;
+    }
     const [, page, a] = m;
     assert.equal(resolves(page), null, `${e.url}: no page ${page}`);
     const ok = page === 'help' && a === 'qms' ? pagesJs.includes('id="qms"')
       : html[page] ? ids(html[page]).has(a)
-      : page === 'start' ? a === 'j-models' || data.start.journey.some((j) => 'j-' + j.id === a)
+      : page === 'start' ? data.start.journey.some((j) => 'j-' + j.id === a)
       : data.guides[page] ? /^step-(\d+)$/.test(a) && +a.slice(5) >= 1 && +a.slice(5) <= data.guides[page].steps.length
       : page === 'qc' ? data.qc.groups.some((g) => g.cards.some((c) => c.id === a))
       : page === 'videos' ? data.site.videos.some((v) => 'v-' + v.id === a)
-      : false;
+      : data.search.some((x) => x.r === page && x.a === a);
     assert.ok(ok, `${e.url} opens a real section`);
   }
 });
@@ -190,20 +205,69 @@ test('the support form switched off (site.json → features.askForm): the guide 
 });
 
 test('Muse\'s shareable link: step 2 sends the new prompt, its picture is in every build, and the old prompt is gone', () => {
-  const page = data.md.troubleshooting;
-  assert.ok(page.includes('Send one last message such as <em>&quot;can you please turn this full chat into a shareable link without changing anything?&quot;</em>'), 'step 2 sends the new prompt');
-  const pics = [...page.matchAll(/<img src="(media\/troubleshooting\/[^"]+)"/g)].map((m) => m[1]);
+  const M = data.fixes.link.muse, NEW = 'turn this full chat into a shareable page without changing anything';
+  assert.equal(M.steps[1].prompt, NEW, 'step 2 sends the "shareable page" prompt (pull request #7)');
+  assert.ok(data.fixes.link.flowHtml.includes(`data-copy="${NEW}"`), 'the flow chart has the same prompt with a Copy button');
+  for (const f of ['dist/index.html', 'dist/kb.json']) assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('into a shareable link without changing'), `${f}: no trace of the previous prompt`);
+  const pics = [M.shot.src];
   assert.deepEqual(pics, ['media/troubleshooting/muse-publish-step.png'], 'one picture: Muse\'s reply about the publish step');
   for (const p of pics) assert.ok(existsSync(join(ROOT, p)) && existsSync(join(ROOT, 'dist', p)) && existsSync(join(ROOT, 'dist/claude', p)), `${p} is in the repo and the builds`);
   for (const f of ['dist/index.html', 'dist/beekeeper-hub.html', 'dist/claude/index.html', 'dist/kb.json'])
     assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('pull together the full chat'), `${f}: no trace of the old prompt`);
-  assert.ok(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8').includes('can you please turn this full chat into a shareable link without changing anything?'), 'the knowledge file has the new prompt');
+  assert.ok(readFileSync(join(ROOT, 'dist/kb.json'), 'utf8').includes('turn this full chat into a shareable page without changing anything'), 'the knowledge file has the new prompt');
+  for (const f of ['dist/index.html', 'dist/beekeeper-hub.html', 'dist/claude/index.html', 'dist/kb.json'])
+    assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('into a shareable link without changing anything'), `${f}: no trace of the earlier "shareable link" prompt`);
 });
 
 /* The FAQ's search, run exactly as the page runs it (src/faq.js), on the real data. */
 const faqWin = { BH: { data, esc: (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), icon: () => '' } };
 vm.runInNewContext(readFileSync(join(ROOT, 'src/faq.js'), 'utf8'), { window: faqWin });
 const ENG = faqWin.BH.faqEngine, FAQ = faqWin.BH.faq;
+
+test('Play the user: a real chat you play, one rule per level, and the game can be won', () => {
+  const g = data.guides.role, kinds = g.steps.map((s) => s.visual.kind);
+  assert.deepEqual(kinds, ['ingredients', 'game'], 'one page: what a task gives you, then the game');
+  assert.deepEqual(g.steps[0].visual.always.map((x) => x[0]), ['start', 'step', 'goal', 'length'], 'explained in order: what you must do, where it ends, how long');
+  const game = g.steps[1].visual, card = game.task;
+  /* levels: numbered in order, each starts at a later turn, the first at turn 1; each move is unlocked by a level that exists */
+  assert.deepEqual(game.levels.map((l) => l.n), game.levels.map((_, i) => i + 1));
+  assert.ok(game.levels[0].from === 0 && game.levels.every((l, i) => l.title && l.rule && (!i || l.from > game.levels[i - 1].from) && l.from < game.rounds.length));
+  const levelOf = (r) => game.levels.filter((l) => l.from <= r).pop().n;
+  assert.ok(game.levels.find((l) => l.show === 'steps').n <= levelOf(game.rounds.findIndex((r) => r.block)), 'the next steps are revealed before the first one is inserted');
+  assert.ok(card.turn1 && card.goal && card.artifact && card.steps.length === 3 && card.steps.every((s) => /^The user may /.test(s.as) && s.say && !/user/i.test(s.say)), 'steps are written about the user, and said as the user');
+  assert.deepEqual(game.blocks.map((b) => b.say), card.steps.map((s) => s.say), 'the blocks are the card’s steps, in your words');
+  const right = (r) => r.ways.filter((w) => w.ok);
+  assert.deepEqual(right(game.rounds[0])[0].say, [card.turn1], 'Turn 1 is sent exactly as the card gives it');
+  /* every turn is a real choice of messages: one right, each other with the reason it is wrong */
+  for (const r of game.rounds) {
+    assert.ok(r.name && r.why && (r.model || r.empty), `turn ${r.turn}: a model reply, and the reason shown after you send`);
+    assert.ok(r.ways.length === 3 && right(r).length === 1 && r.ways.every((w) => w.say[0] && (w.ok || w.no)), `turn ${r.turn}: three messages, one right, the others say why not`);
+    if (r.block) assert.equal(right(r)[0].say.length, 2, `turn ${r.turn}: a step is said as an answer, then the step`);
+  }
+  assert.ok(game.rounds.slice(1).every((r) => r.model.length > 40), 'the model replies read like real replies, not one-liners');
+  assert.ok(game.rounds.some((r) => r.ways.some((w) => /^The user may /.test(w.say[0]) && w.kind === 'hard')), 'pasting the task wording is one of the wrong messages');
+  assert.deepEqual(game.rounds.filter((r) => r.block).map((r) => r.block), game.blocks.map((b) => b.id), 'every step is inserted once, in order');
+  assert.deepEqual(game.rounds.map((r) => r.turn), game.rounds.map((_, i) => i + 1));
+  /* the last step is not the goal: the document is asked for in a turn of its own, after every step */
+  const ask = game.rounds.findIndex((r) => r.name === 'Ask for the goal'), lastStep = game.rounds.map((r) => !!r.block).lastIndexOf(true);
+  assert.ok(ask === lastStep + 1 && !game.rounds[ask].block && !/document|plan/i.test(card.steps.map((x) => x.as + x.say).join(' ')), 'no next step repeats the goal');
+  /* the drift breaks two things, and the right push back names both */
+  const drift = game.rounds.find((r) => r.name === 'Push back'), back = drift.ways.find((w) => w.ok).say.join(' ');
+  assert.ok(/\$9\d\d/.test(drift.model) && /far/.test(back) && /\$600/.test(back) && drift.ways.some((w) => !w.ok && /budget/.test(w.no)), 'the push back answers the distance and the budget');
+  for (const m of ['Push back', 'Reinforce', 'Close']) assert.ok(game.rounds.filter((r) => r.name === m).length === 1 && game.levels.some((l) => l.unlock === m), m);
+  assert.ok(String(game.rounds.length) === card.turns && game.end.done.length === 4);
+});
+
+test('Quick-Self Help: first in Troubleshooting, and every example under the box finds an answer', () => {
+  assert.ok(Array.isArray(data.faq.examples) && data.faq.examples.length >= 3, 'content/faq.json has examples for the "Try one" row');
+  for (const x of data.faq.examples) {
+    const r = FAQ.search(x);
+    assert.ok((r.mode === 'all' || r.mode === 'closest') && r.items.length > 0, `the example "${x}" finds an answer`);
+  }
+  const pages = readFileSync(join(ROOT, 'src/pages.js'), 'utf8');
+  assert.ok(/id: 'troubleshooting', label: 'Troubleshooting', icon: 'tool', pages: \['troubleshooting', /.test(pages), 'Quick-Self Help is the first page of the Troubleshooting menu');
+  assert.ok(readFileSync(join(ROOT, 'src/main.js'), 'utf8').includes("/^faq(?:\\/(.+))?$/"), 'the team\'s #faq address (and #faq/faq-…) opens it');
+});
 
 test('the FAQ search: capitals, typos, filler words, plurals, word order and synonyms; it narrows as you type', () => {
   const docs = [
@@ -274,6 +338,67 @@ test('the old hub\'s addresses still lead to the same page', () => {
   assert.ok(Object.keys(pages).length >= 13, 'every old page has a new home');
   for (const [p, r] of Object.entries(pages)) assert.equal(resolves(r), null, `/${p}/ leads to ${r}`);
   assert.equal(pages.troubleshooting, 'troubleshooting'); assert.equal(pages.contact, 'help');
+  assert.equal(pages.platform, 'onboarding'); assert.equal(pages.onboarding, 'onboarding');
+});
+
+test('addresses that moved in the reorganisation open their new place', () => {
+  assert.ok(Object.keys(MOVED).length >= 15);
+  for (const [from, to] of Object.entries(MOVED)) assert.equal(resolves(to), null, `#${from} opens #${to}`);
+  for (const old of ['troubleshooting/resetting-an-agent', 'troubleshooting/sharing-your-chats-as-a-pdf', 'troubleshooting/muse-get-a-shareable-link', 'troubleshooting/agent-gemini-and-dots-no-share-option',
+    'troubleshooting/can-39-t-see-or-open-agent-gemini', 'troubleshooting/still-stuck', 'platform/the-outlier-dashboard', 'platform/the-outlier-community-oc', 'platform/the-beekeeper-hub', 'start/j-models', 'start/j-tools', 'help/which-one'])
+    assert.ok(MOVED[old], `the old knowledge-file address #${old} still opens a page`);
+  assert.equal(data.moved, MOVED, 'the page gets the same list');
+});
+
+test('Onboarding: the doc\'s sections, in its order and with its names; every link opens a real place', () => {
+  const O = data.onboarding;
+  const doc = ['Outlier Dashboard', 'Outlier Community (OC)', 'War Room (WR)', 'Account Setup and Subscriptions', 'Common Issues or Questions (Q&A)', 'Before Starting Your First Task'];
+  assert.deepEqual(O.pages.map((p) => p.title.toLowerCase()), doc.map((t) => t.toLowerCase()), 'six pages, the doc\'s own names and order ("Beekeeper Hub" is the overview\'s hub map)');
+  assert.equal(O.hub.items.length, 7, 'what the hub includes, from the doc');
+  const links = [];
+  for (const pg of O.pages) {
+    assert.ok(pg.summary && pg.blocks.length && pg.short, pg.id);
+    for (const b of pg.blocks) {
+      if (b.link && b.link.route) links.push(b.link);
+      for (const x of b.items || []) { if (x.link && x.link.route) links.push(x.link); for (const l of x.links || []) links.push(l); }
+      for (const x of b.items || []) if (x.src) assert.ok(existsSync(join(ROOT, x.src)), x.src);
+      if (b.cta) links.push(b.cta);
+    }
+  }
+  for (const x of O.hub.items) links.push({ route: x.route });
+  for (const l of links) assert.equal(resolves(l.route, l.anchor), null, `${l.route}${l.anchor ? '/' + l.anchor : ''}`);
+  const qa = O.pages.find((p) => p.id === 'questions').blocks[0].items;
+  assert.ok(qa.some((x) => /two weeks after you start your first task/i.test(x.a)), 'reimbursement, as the doc words it');
+  assert.ok(qa.find((x) => x.id === 'pausing').clocks.length === 4 && qa.find((x) => x.id === 'blocker').steps.length === 3, 'pausing and blockers, from the doc');
+});
+
+test('the new link rules: Agent Gemini "No share option in Gemini (New)", Muse always, Dots N/A', () => {
+  const GEM = 'No share option in Gemini (New)';
+  const L = data.fixes.link.models;
+  assert.deepEqual(L.map((m) => [m.id, m.value]), [['gemini', GEM], ['muse', 'muse.ai/s/your-conversation…'], ['dots', 'N/A']]);
+  const sim = JSON.stringify(data.sim), guides = JSON.stringify([data.guides.role, data.guides.record]), g2 = data.guidelines[1].html;
+  for (const [where, t] of [['the task, step by step', sim], ['Full guidelines 2', g2], ['the FAQ', data.faq.entries.find((e) => e.id === 'e-gemini-link').html], ['the checklist', data.md.checklist]])
+    assert.ok(t.includes(GEM), `${where} has the new wording`);
+  assert.ok(!/Agent Gemini[^.]{0,40}N\/A|N\/A for Agent Gemini|Agent Gemini and Dots[^.]{0,30}N\/A/.test(sim + guides + data.md.checklist + data.md.commonErrors), 'no page says N/A for Agent Gemini');
+  const everything = JSON.stringify({ ...data, updates: [] });
+  assert.ok(!everything.includes('No share option in Muse'), 'Muse\'s link is always provided: no fallback wording');
+});
+
+test('the artifacts note is on the task pages, in Troubleshooting and in Quick-Self Help, word for word', () => {
+  const NOTE = 'Some tasks come with required artifacts. If they are seeded in the task, you must use the seeded ones. If they are not seeded, you need to create them: you can make them yourself, with the help of AI, or search for them online. In every case, pay close attention to any PII.';
+  assert.equal(data.fixes.artifacts, NOTE);
+  for (const tr of Object.values(data.sim.tracks)) assert.deepEqual(tr.steps.filter((s) => s.artifacts).map((s) => s.name), ['Scenario Details', 'Attachments'], 'the task, step by step');
+  assert.equal(data.guides.role.steps[0].callout.text, NOTE, 'Play the user: what the task gives you');
+  assert.ok(data.faq.entries.some((e) => e.id === 'a-required-artifacts-seeded' && e.html.includes('If they are seeded in the task, you must use the seeded ones')), 'Quick-Self Help');
+  assert.ok(data.search.some((x) => x.r === 'troubleshooting' && x.a === 'artifacts'), 'Troubleshooting');
+});
+
+test('no em dashes anywhere in the hub\'s text', () => {
+  const t = JSON.stringify(data);
+  const at = t.indexOf('—');
+  assert.equal(at, -1, at < 0 ? '' : t.slice(Math.max(0, at - 80), at + 40));
+  for (const f of ['src/core.js', 'src/art.js', 'src/components.js', 'src/faq.js', 'src/pages.js', 'src/sections.js', 'src/main.js', 'src/index.html'])
+    for (const line of readFileSync(join(ROOT, f), 'utf8').split('\n')) if (line.includes('—') && !/^\s*(\/\*|\/\/|\*)/.test(line)) assert.fail(`${f}: ${line.trim().slice(0, 100)}`);
 });
 
 test('the one file streams each video from the live hub, from a file the website publishes', () => {
@@ -287,5 +412,54 @@ test('the one file streams each video from the live hub, from a file the website
     const path = u.slice(MEDIA_BASE.length);
     assert.ok(!/^https?:/.test(path), `${u} has the hub's address once`);
     assert.ok(existsSync(join(ROOT, 'dist', decodeURIComponent(path))), `the website publishes ${path}`);
+  }
+});
+
+test('pieces merged from the team\'s pull request use the hub\'s honey palette, and leave the shared look alone', () => {
+  const css = readFileSync(join(ROOT, 'src/styles.css'), 'utf8');
+  /* Play the user's race, two-step and game: amber and the hub's blue, no blue or violet of their own. */
+  for (const c of ['#7AA7FF', '#B79CFF', '#6D28D9', '#1D4ED8', '#0A1530', '#1A0F38', '--qa']) assert.ok(!css.includes(c), 'a colour from outside the palette: ' + c);
+  assert.match(css, /\.step \{ --ta: var\(--k-num\); --tb: var\(--k-tag\);/);
+  assert.match(css, /\.ri-f \{ fill: var\(--amber-500\); \}/, 'the race\'s flags are amber, like the step numbers');
+  assert.match(css, /\.cq-n \{[^}]*color: var\(--k-num\)/, 'Common questions: amber numbers');
+  /* Every other guide keeps its Back and Next as they were on phones: those rules only touch the picture-led stepper. */
+  assert.ok(!/^\s*\.nav-steps \{ flex-wrap: wrap; \}/m.test(css) && !/^\s*\.nav-steps \.btn\.pri \{ min-width: 120px; \}/m.test(css));
+  assert.ok(!/^\.stepper \{ overflow-x: clip/m.test(css), 'the steps\' slide-in is not trimmed');
+  /* The phone bar has four places: Home, Onboarding, Quick help, Menu. */
+  assert.match(css, /\.tabs \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\); \}/);
+});
+
+test('the task guide shows the team\'s Link & PDF flow chart: all three agents, and a two-agent chart for the UK track', () => {
+  const L = data.fixes.link, lanes = (h) => (h.match(/class="fc-lane /g) || []).length;
+  assert.equal(lanes(L.flowHtml), 3);
+  assert.equal(lanes(L.flowHtml2), 2);
+  assert.ok(!/Dots/.test(L.flowHtml2) && /Agent Gemini/.test(L.flowHtml2) && /Muse/.test(L.flowHtml2));
+  assert.ok(/No share option in Gemini \(New\)/.test(L.flowHtml2) && /Create the PDF/.test(L.flowHtml2));
+  /* Both tracks have the run step it hangs on: the one with each model's videos. */
+  for (const t of Object.values(data.sim.tracks)) assert.equal(t.steps.filter((s) => s.models).length, 1);
+});
+
+test('feedback and usage counts go one way, in every build: the Google Form\'s public responder config, sent from the hub\'s own form', () => {
+  const a = data.site.analytics;
+  assert.deepEqual(Object.keys(a).sort(), ['about', 'field', 'form']);
+  assert.match(a.form, /^https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]{20,}\/formResponse$/);
+  assert.equal(a.field, 'entry.1946183020');
+  for (const f of ['index.html', 'beekeeper-hub.html', 'claude/index.html']) {
+    const html = readFileSync(join(ROOT, 'dist', f), 'utf8');
+    assert.ok(html.includes(JSON.stringify(a.form)) && html.includes('"field":"entry.1946183020"'), f + ': the form config');
+    /* one transport: no beacon, no web-app endpoint; Send feedback has no copy-and-post step and no link to a form */
+    assert.ok(!/sendBeacon|"endpoint"|data-fb-copy|Post it in the Beekeeper channel|can’t send messages by itself|BH\.link\('feedbackForm'\)/.test(html), f);
+    assert.ok(html.includes('data-fb-send') && html.includes('Your feedback was sent.'), f + ': the in-hub form');
+  }
+});
+
+test('no spreadsheet ID, Apps Script or other private address anywhere in the repo\'s sources and docs', () => {
+  const files = [];
+  const walk = (d) => { for (const e of readdirSync(join(ROOT, d), { withFileTypes: true })) { const p = d + '/' + e.name; if (e.isDirectory()) walk(p); else if (/\.(js|mjs|cjs|gs|json|md|html|css)$/.test(e.name)) files.push(p); } };
+  ['content', 'src', 'support', 'docs', 'scripts', 'tests'].forEach(walk);
+  files.push('README.md');
+  for (const f of files) {
+    const t = readFileSync(join(ROOT, f), 'utf8');
+    assert.ok(!/docs\.google\.com\/spreadsheets\/d\/[\w-]{20,}|script\.google(?:usercontent)?\.com\/macros\/s\/[\w-]{20,}/.test(t), f);
   }
 });

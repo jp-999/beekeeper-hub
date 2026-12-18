@@ -246,36 +246,40 @@
   const ease = 'cubic-bezier(.2, .8, .2, 1)';
   const PLACEHOLDER = 'e.g. Gemini share link, PDF cut off, Turn 1 typo';
   /* Remembered while the hub is open, so Back from a page an answer opened returns to the same answer. */
-  const memo = BH.faqMemo = BH.faqMemo || { q: '', topic: '', pin: '' };
+  const pageMemo = BH.faqMemo = BH.faqMemo || { q: '', topic: '', pin: '' };
 
-  BH.faqWidget = (host) => {
+  /* opts.id: the prefix of its element ids (two can be on screen at once). opts.overlay: the Ctrl+F window, which starts
+     fresh each time and leaves the page's address and scroll alone. opts.bee: the bee that hops when answers change. */
+  BH.faqWidget = (host, opts) => {
+    const o = opts || {}, P = o.id || 'faq', overlay = !!o.overlay;
+    const memo = overlay ? { q: '', topic: '', pin: '' } : pageMemo;
     const popular = (F.popular || []).map((id) => byId.get(id)).filter(Boolean);
     const count = (id) => F.entries.filter((e) => e.topic === id).length;
     host.innerHTML = `
-      <section class="faq" aria-labelledby="faq-h">
-        <div class="faq-top">
+      <section class="faq${overlay ? ' in-spot' : ''}" aria-label="Quick-Self Help">
+        ${overlay ? '' : `<div class="faq-top">
           <span class="faq-bee" aria-hidden="true">${BH.art.bee()}</span>
-          <div><h2 id="faq-h">What’s the problem?</h2><p>Type it in your own words, typos and all. The answer shows as you type.</p></div>
-        </div>
+          <div><h2 id="${P}-h">What’s the problem?</h2><p>Type it in your own words, typos and all. The answer shows as you type.</p></div>
+        </div>`}
         <div class="faq-box">
           ${I('search', 22)}
           <span class="faq-in" hidden></span>
-          <input id="faq-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="faq-list" aria-describedby="faq-status" aria-label="Describe your problem"
+          <input id="${P}-q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${P}-list" aria-describedby="${P}-status" aria-label="Describe your problem"
             placeholder="${PLACEHOLDER}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="160">
           <button type="button" class="faq-x" aria-label="Clear the search" hidden>${I('x', 18)}</button>
         </div>
-        <p class="faq-status" id="faq-status" role="status" aria-live="polite"></p>
+        <p class="faq-status" id="${P}-status" role="status" aria-live="polite"></p>
         <div class="faq-topics" role="group" aria-label="Browse by topic">${F.topics.map((t) => `<button type="button" class="faq-t" data-topic="${esc(t.id)}" aria-pressed="false">${I(t.icon || 'list', 16)}<span>${esc(t.label)}</span><i>${count(t.id)}</i></button>`).join('')}</div>
-        <p class="faq-cap" id="faq-cap"></p>
-        <ul class="faq-list" id="faq-list" role="listbox" aria-label="Matching questions"></ul>
+        <p class="faq-cap" id="${P}-cap"></p>
+        <ul class="faq-list" id="${P}-list" role="listbox" aria-label="Matching questions"></ul>
         <button type="button" class="faq-more btn sm" hidden></button>
         <div class="faq-empty" hidden></div>
         <article class="faq-ans" hidden tabindex="-1"></article>
         <div class="faq-hub" hidden></div>
       </section>`;
     const $ = (s) => BH.$(s, host);
-    const input = $('#faq-q'), list = $('#faq-list'), ans = $('.faq-ans'), status = $('#faq-status'), cap = $('#faq-cap');
-    const more = $('.faq-more'), empty = $('.faq-empty'), hub = $('.faq-hub'), clear = $('.faq-x'), pill = $('.faq-in'), bee = $('.faq-bee'), box = $('.faq');
+    const input = $(`#${P}-q`), list = $(`#${P}-list`), ans = $('.faq-ans'), status = $(`#${P}-status`), cap = $(`#${P}-cap`);
+    const more = $('.faq-more'), empty = $('.faq-empty'), hub = $('.faq-hub'), clear = $('.faq-x'), pill = $('.faq-in'), bee = o.bee || $('.faq-bee'), box = $('.faq');
     let topic = '', items = [], active = -1, all = false, shown = '', res = null, hubTimer = 0, lastN = -1;
 
     function setTopic(id) {
@@ -291,7 +295,7 @@
     function select(i) {
       active = i;
       BH.$$('li[data-id]', list).forEach((li) => li.setAttribute('aria-selected', String(+li.getAttribute('data-i') === i)));
-      if (i >= 0 && BH.$(`li[data-i="${i}"]`, list)) input.setAttribute('aria-activedescendant', 'faq-o-' + i);
+      if (i >= 0 && BH.$(`li[data-i="${i}"]`, list)) input.setAttribute('aria-activedescendant', `${P}-o-${i}`);
       else input.removeAttribute('aria-activedescendant');
     }
 
@@ -304,7 +308,7 @@
       if (!reduced()) BH.$$('li[data-id]', list).forEach((li) => before.set(li.getAttribute('data-id'), li.getBoundingClientRect().top));
       list.innerHTML = view.map((e, i) => {
         const t = TOPICS.get(e.topic) || {};
-        return `<li role="option" id="faq-o-${i}" data-id="${esc(e.id)}" data-i="${i}" aria-selected="false">
+        return `<li role="option" id="${P}-o-${i}" data-id="${esc(e.id)}" data-i="${i}" aria-selected="false">
           <span class="faq-q">${res && res.means ? mark(e.q, hl(res)) : esc(e.q)}</span>
           <span class="faq-meta">${e.error ? `<b>Common error ${e.error}</b>` : ''}<span>${esc(t.label || '')}</span></span>
         </li>`;
@@ -334,7 +338,7 @@
       if (key === shown) return;
       const same = shown.replace('+', '') === e.id;
       shown = key;
-      if (pinned) ans.id = 'faq-' + e.id; else ans.removeAttribute('id');
+      if (pinned && !overlay) ans.id = 'faq-' + e.id; else ans.removeAttribute('id');
       if (same) return;
       const h0 = ans.hidden ? 0 : ans.getBoundingClientRect().height;
       const t = TOPICS.get(e.topic) || {};
@@ -353,7 +357,7 @@
 
     /* The bee gives a little hop when the answers change. */
     function hop() {
-      if (reduced() || !bee.animate || bee.getAnimations().length) return;
+      if (reduced() || !bee || !bee.animate || bee.getAnimations().length) return;
       bee.animate([{ transform: 'none' }, { transform: 'translateY(-5px) rotate(-7deg)' }, { transform: 'none' }], { duration: 420, easing: ease });
     }
 
@@ -406,6 +410,8 @@
       paintList();
       paintAnswer(items[active] || null, !!memo.pin);
       paintHub(text);
+      /* Private counts (off until the team's collector is set): what was typed, once the typing pauses. */
+      if (BH.track && !keep) BH.track.search(text, n, items[0] && items[0].id, overlay ? 'ctrl-f' : 'page');
     }
 
     function pick(i, how) {
@@ -414,6 +420,8 @@
       memo.pin = e.id;
       select(i);
       paintAnswer(e, true);
+      if (BH.track && how !== 'restore') { BH.track.searchNow(overlay ? 'ctrl-f' : 'page'); BH.track('qsh_answer', { answer: e.id, via: overlay ? 'ctrl-f' : 'page' }); }
+      if (overlay) { if (how !== 'restore') ans.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); return; }
       try { root.history.replaceState(null, '', '#troubleshooting/faq-' + e.id); } catch (err) { /* not allowed here: the link still works */ }
       if (how === 'restore') return;
       const r = ans.getBoundingClientRect();
@@ -423,14 +431,14 @@
     /* While typing, the box glides up once if the live answer would be out of sight below it. */
     let lifted = false;
     const keepInView = () => {
-      if (lifted || ans.hidden || phone()) return;
+      if (overlay || lifted || ans.hidden || phone()) return;
       const a = ans.getBoundingClientRect(), b = $('.faq-box').getBoundingClientRect();
       if (a.top > root.innerHeight - 160 && b.top > 120) { lifted = true; $('.faq-box').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); }
     };
     input.addEventListener('blur', () => { lifted = false; });
     input.addEventListener('input', () => { run(false); hop(); keepInView(); });
     /* On a phone the box moves up to the top of the screen, leaving room for the answers above the keyboard. */
-    input.addEventListener('focus', () => { if (phone()) setTimeout(() => $('.faq-box').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }), 60); });
+    input.addEventListener('focus', () => { if (phone() && !overlay) setTimeout(() => $('.faq-box').scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }), 60); });
     input.addEventListener('keydown', (e) => {
       const view = BH.$$('li[data-id]', list).length;
       if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && view) {
@@ -446,7 +454,8 @@
           pick(Math.max(active, 0), 'enter');
           if (root.matchMedia('(pointer: coarse)').matches) input.blur();
         }
-      } else if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; memo.pin = ''; run(false); }
+      } else if (e.key === 'Escape' && overlay) { e.preventDefault(); if (o.onEscape) o.onEscape(); }
+      else if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; memo.pin = ''; run(false); }
     });
     list.addEventListener('click', (e) => { const li = e.target.closest('li[data-id]'); if (li) pick(+li.getAttribute('data-i'), 'click'); });
     clear.addEventListener('click', () => { input.value = ''; memo.pin = ''; run(false); input.focus(); });
@@ -466,8 +475,8 @@
       if (c && on) BH.copy(F.hubUrl + '#troubleshooting/faq-' + on.id, c);
     });
 
-    /* Opened from a link to one answer (#troubleshooting/faq-…), or back from a page an answer opened. */
-    const asked = /^faq-(.+)$/.exec(BH.anchor || '');
+    /* Opened from a link to one answer (#troubleshooting/faq-…, or #faq/faq-…), or back from a page an answer opened. */
+    const asked = overlay ? null : /^faq-(.+)$/.exec(BH.anchor || '');
     if (asked && byId.has(asked[1]) && asked[1] !== memo.pin) { memo.pin = asked[1]; memo.q = ''; }
     const pin = memo.pin;
     setTopic(memo.topic);
@@ -478,7 +487,57 @@
       if (at >= 0) { if (at >= SHOW(true)) { all = true; paintList(); } pick(at, 'restore'); }
     } else run(true);
     /* Opened with the FAQ button or the ? key: ready to type. */
-    if (BH.faqFocus) { BH.faqFocus = false; setTimeout(() => input.focus({ preventScroll: !phone() }), 80); }
+    if (BH.faqFocus && !overlay) { BH.faqFocus = false; setTimeout(() => input.focus({ preventScroll: !phone() }), 80); }
+    return {
+      focus: () => input.focus({ preventScroll: true }),
+      reset: () => { input.value = ''; memo.pin = ''; setTopic(''); run(false); }
+    };
+  };
+
+  /* ---------- Quick-Self Help, anywhere: Ctrl+F (⌘F on a Mac) opens it over the page, in place of the browser's find.
+     Pressed again while it is open, it closes and lets the browser's own find open. ---------- */
+  const nav = root.navigator || {};
+  const MAC = /Mac|iPhone|iPad/.test(nav.platform || nav.userAgent || '');
+  let spot = null;
+  function spotMake() {
+    if (spot) return spot;
+    const d = doc.createElement('dialog');
+    d.className = 'spot';
+    d.setAttribute('aria-label', 'Quick-Self Help');
+    d.innerHTML = `<div class="spot-panel">
+        <header class="spot-h"><span class="spot-bee" aria-hidden="true">${BH.art.bee()}</span><div><b>Quick-Self Help</b><small>Type your problem: the answer shows as you type.</small></div><button type="button" class="spot-x" aria-label="Close">${I('x', 20)}</button></header>
+        <div class="spot-body"></div>
+        <footer class="spot-f"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> show the answer</span><span><kbd>Esc</kbd> close</span><span class="spot-again"><kbd>${MAC ? '⌘' : 'Ctrl'}</kbd><kbd>F</kbd> again: your browser’s own find</span></footer>
+      </div>`;
+    doc.body.appendChild(d);
+    /* Esc closes the window straight away, even with words typed (a search box would only clear them). */
+    const w = BH.faqWidget(BH.$('.spot-body', d), { id: 'spot', overlay: true, bee: BH.$('.spot-bee', d), onEscape: () => BH.faqSpot.close() });
+    spot = { d, w, back: null, timer: 0 };
+    d.addEventListener('cancel', (e) => { e.preventDefault(); BH.faqSpot.close(); });
+    d.addEventListener('click', (e) => {
+      if (e.target === d || e.target.closest('.spot-x')) { BH.faqSpot.close(); return; }
+      /* A link to a page of the hub: go there, and the window gets out of the way. */
+      const a = e.target.closest('a[href^="#"]');
+      if (a) BH.faqSpot.close(true);
+    });
+    return spot;
+  }
+  BH.faqSpot = {
+    isOpen: () => !!(spot && spot.d.open && !spot.d.classList.contains('closing')),
+    open() {
+      const s = spotMake();
+      clearTimeout(s.timer);
+      s.d.classList.remove('closing');
+      if (!s.d.open) { s.back = doc.activeElement; s.w.reset(); s.d.showModal(); if (BH.track) BH.track('qsh_open', { via: 'ctrl-f' }); }
+      setTimeout(() => s.w.focus(), 20);
+    },
+    close(navigating) {
+      if (!spot || !spot.d.open) return;
+      const s = spot, done = () => { s.d.classList.remove('closing'); if (s.d.open) s.d.close(); if (!navigating && s.back && s.back.focus) s.back.focus({ preventScroll: true }); };
+      if (reduced()) { done(); return; }
+      s.d.classList.add('closing');
+      s.timer = setTimeout(done, 150);
+    }
   };
 
   /* For the hub's top search: the best answers, ready to show first. */

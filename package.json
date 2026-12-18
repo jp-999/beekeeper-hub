@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/build.test.mjs",
-    "test:ui": "node tests/ui.cjs"
+    "test:ui": "node tests/ui.cjs",
+    "test:support": "node --test support/test-support.mjs support/test-collector.mjs"
   },
   "devDependencies": {
     "marked": "15.0.12"

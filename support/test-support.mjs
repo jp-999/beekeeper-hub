@@ -124,7 +124,7 @@ test('calling Claude: retries when busy, explains a bad key, survives a dropped 
 });
 
 test('end to end: a problem gets a fix with links, or hub links when the AI is unavailable', () => {
-  const answer = { reply: 'Hi {{USER}}, write N/A: see [Agent Gemini and Dots: no share option](' + kb.hub + '#troubleshooting/agent-gemini-and-dots-no-share-option).',
+  const answer = { reply: 'Hi {{USER}}, write "No share option in Gemini (New)": see [Link & PDF: Agent Gemini](' + kb.hub + '#link-pdf/link-gemini).',
     needs_admin: false, needs_qm: false, team_note: '', links: [] };
   const fakes = (key, http) => ({
     PropertiesService: { getScriptProperties: () => ({ getProperty: () => key }) },

@@ -1,6 +1,6 @@
 {
   "name": "Beekeeper Hub",
-  "updated": "2026-12-14",
+  "updated": "2026-12-18",
   "links": {
     "guidelines": {
       "label": "Official Beekeeper guidelines",
@@ -266,5 +266,10 @@
   "qmsAsOf": "2026-12-13",
   "features": {
     "askForm": false
+  },
+  "analytics": {
+    "form": "https://docs.google.com/forms/d/e/1FAIpQLScJ3wYBFK1YSHdL4Mo50mlEo2eXxlFKGmqTAqBiJvT-9btdMg/formResponse",
+    "field": "entry.1946183020",
+    "about": "Private usage counts and feedback for the hub's admins. The hub posts its anonymous JSON to this Google Form's public formResponse address, under its one field (Hub submission); the form only carries it to the private tracker sheet, where support/hub-collector.gs (onHubFormSubmit) checks it and writes the rows. Only this public responder config belongs here. Empty form or field: nothing is sent. See support/README.md."
   }
 }

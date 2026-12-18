@@ -73,7 +73,11 @@
     if (Array.isArray(v)) return `<div class="visuals">${v.map(BH.visual).join('')}</div>`;
     if (v.kind === 'video') return BH.video(BH.videoById(v.video));
     if (v.kind === 'phone') return `<figure class="phonefig">${BH.art.phone(v.variant)}${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`;
-    if (v.kind === 'models') return BH.art.models(BH.data.start.models);
+    if (v.kind === 'models') return BH.art.models(BH.data.onboarding.models);
+    /* What goes in each model's Conversation Link field (Troubleshooting · Link & PDF has the steps). */
+    if (v.kind === 'linkfields') { const L = BH.data.fixes && BH.data.fixes.link; return L ? `<div class="linkfields">${L.models.map((m) => `<div class="lf ${esc(m.tone)}"><span class="mb">${esc(m.letter)}</span><span><small>${esc(m.name)} · ${esc(L.field)}</small><code>${esc(m.value)}</code></span></div>`).join('')}</div>` : ''; }
+    /* The three apps, one line each: where each model runs. */
+    if (v.kind === 'apps') return `<ul class="apps">${BH.data.onboarding.models.map((m) => `<li class="${esc(m.tone)}"><span class="mb">${esc(m.letter)}</span><b>${esc(m.name)}</b><small>${esc(m.app)}</small></li>`).join('')}</ul>`;
     if (v.kind === 'eligible') return BH.art.eligible();
     if (v.kind === 'perModel') {
       const os = BH.state.pref.os || 'Android';
@@ -110,15 +114,33 @@
     /* Play the user: one line of numbered turns, filled in step by step. Turns still to come are empty
        dashed circles, the model drifting is a red circle off the line, and one bubble shows what is said
        on the newest beat. Drawn twice: left to right, and top to bottom for phones. */
-    /* Play the user, first step: what the task gives you, in real text so it wraps in any font.
-       Each task step sits in its own box. */
-    if (v.kind === 'storymap' && v.intro) {
-      const n = v.intro, arr = `<span class="si-arr" aria-hidden="true">${I('arrow', 24)}</span>`;
-      const row = (r) => `<div class="si-row"><span class="si-b k-${esc(r[0])}">${esc(r[1])}</span><div><b>${esc(r[2])}</b>${Array.isArray(r[3]) ? `<div class="si-steps">${r[3].map((s, i) => `<span><i>Step ${i + 1}</i>${esc(s)}</span>`).join('')}</div>` : `<p>${esc(r[3])}</p>`}</div></div>`;
-      const you = `<svg viewBox="0 0 100 100" width="84" height="84" aria-hidden="true"><circle cx="50" cy="50" r="46" class="sm-c sm-k-start"/><circle cx="50" cy="38" r="13" class="sm-fig"/><path class="sm-fig" d="M26 78a24 22 0 0 1 48 0z"/></svg>`;
-      const phone = `<svg viewBox="0 0 76 124" width="58" height="94" aria-hidden="true"><rect x="4" y="4" width="68" height="116" rx="13" class="sm-c sm-k-step"/><circle cx="18" cy="19" r="5" class="sm-rec"/><rect x="32" y="30" width="30" height="13" rx="6" class="sm-say"/><rect x="14" y="50" width="32" height="13" rx="6" class="sm-bub"/><rect x="28" y="70" width="34" height="13" rx="6" class="sm-say"/><rect x="14" y="90" width="28" height="13" rx="6" class="sm-bub"/></svg>`;
-      return `<figure class="smap si"><div class="si-card"><h3>${esc(n.gives)}</h3>${n.rows.map(row).join('')}</div>${arr}<div class="si-do">${you}<b>${esc(n.plan)}</b><small>${esc(n.planNote)}</small></div>${arr}<div class="si-do">${phone}<b>${esc(n.rec)}</b></div></figure>`;
+    /* Play the user, first step: the task as a race. One picture of the course, then one line per ingredient
+       that starts with the same icon and says why it is there. */
+    if (v.kind === 'ingredients') {
+      const why = (r, opt) => `<li class="${opt ? 'opt' : ''}">${BH.art.raceIcon(r[0], r[0] === 'step' ? '1' : '')}<p><b>${esc(r[1])}</b> ${esc(r[2])}</p></li>`;
+      return `<figure class="smap race-fig">${BH.art.race(v)}</figure><!--more-->
+        <div class="race-why"><h3>${esc(v.alwaysTitle)}</h3><ul>${v.always.map((r) => why(r)).join('')}</ul><h3>${esc(v.sometimesTitle)}</h3><ul>${v.sometimes.map((r) => why(r, true)).join('')}</ul></div>`;
     }
+    /* Play the user: the two-step. One message of yours in two parts, first the answer, then the steer. */
+    if (v.kind === 'twostep') {
+      const bare = (x) => esc(String(x || '').replace(/[“”]/g, ''));
+      return `<figure class="two" role="img" aria-label="${esc(v.alt)}"><p class="two-key"><span class="two-a"><i>1</i> Answer the model</span><span class="two-s"><i>2</i> Then steer</span></p>${v.rows.map((r) => `<div class="two-row"><small>${esc(r[0])} → <b${r[3] ? '' : ' class="a"'}>${esc(r[2])}</b></small><p class="two-say">“<span class="two-a">${bare(r[1])}</span>${r[3] ? ` <span class="two-s">${bare(r[3])}</span>` : ''}”</p></div>`).join('')}</figure>`;
+    }
+    /* Play the user: the made-up task, laid out as Scenario Details gives it, each line with its race icon. */
+    if (v.kind === 'taskcard') {
+      const k = v.task, row = (icon, n, label, body, opt) => `<div class="tc-row${opt ? ' opt' : ''}">${BH.art.raceIcon(icon, n || '')}<div><small>${esc(label)}</small>${body}</div></div>`;
+      return `<figure class="tcard" aria-label="${esc(v.alt)}"><p class="tc-tag">${esc(v.tag)}</p>
+        ${row('start', '', 'Turn 1: initial prompt', `<p class="tc-q">“${esc(k.turn1)}”</p>`)}
+        ${row('step', '1', 'Next steps', `<ol>${k.steps.map((s) => `<li>${esc(s.as)}</li>`).join('')}</ol>`)}
+        ${row('length', '', 'Reference Turn Count', `<p>${esc(k.turns)}</p>`)}
+        ${row('goal', '', 'User goal', `<p>${esc(k.goal)}</p>`)}
+        ${row('parcel', '', 'Artifact', `<p>${esc(k.artifact)}</p>`, true)}</figure>`;
+    }
+    /* Play the user: each next step as the task writes it, and the same step as you would say it. */
+    if (v.kind === 'rewrites') {
+      return `<figure class="rws" aria-label="${esc(v.alt)}"><div class="rws-h"><small>${esc(v.from)}</small><small>${esc(v.to)}</small></div>${v.rows.map((r) => `<div class="rws-row">${BH.art.raceIcon('step', String(r[0]))}<p class="rws-as">${esc(r[1])}</p><span class="rws-arr" aria-hidden="true">${I('arrow', 20)}</span><p class="rws-say">“${esc(r[2])}”</p></div>`).join('')}</figure>`;
+    }
+    if (v.kind === 'game') { BH.gameData = v; const s = { r: 0, lv: 0 }; return `<div class="game" data-s="${esc(JSON.stringify(s))}">${BH.gameInner(v, s)}</div>`; }
     if (v.kind === 'storymap') {
       const st = v.stage || 1, R = 24, all = v.beats.concat([{ k: 'goal', label: st >= v.goal.at ? v.goal.done : v.goal.label, at: v.goal.at }]);
       const on = (b) => b.at <= st, off = (b) => b.k === 'off';
@@ -127,18 +149,22 @@
       const tx = (x, y, s, cls, a) => `<text x="${x}" y="${y}" class="${cls}"${a ? ` text-anchor="${a}"` : ''}>${esc(s)}</text>`;
       const seg = (a, b, cls) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, x2 = b.x - ux * (R + 6), y2 = b.y - uy * (R + 6); return `<path class="${cls}"${cls === 'sm-out' ? '' : ' pathLength="1"'} d="M${a.x + ux * (R + 3)} ${a.y + uy * (R + 3)}L${x2} ${y2}"/><path class="${cls}-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>`; };
       const kind = (a, b) => off(b) ? 'sm-out' : off(a) ? 'sm-in' : 'sm-road';
+      /* The race's flags on the road: the start flag on Turn 1, a milestone flag on each task step, the goal flag at the end. */
+      let stepNo = 0;
+      const flagOf = {}; all.forEach((b) => { if (b.k === 'start') flagOf[b.at] = ['start']; else if (b.k === 'step') flagOf[b.at] = ['step', ++stepNo]; else if (b.k === 'goal') flagOf[b.at] = ['goal']; });
+      const flag = (b, p, tall) => { const f = flagOf[b.at]; return f ? `<g class="sm-flag${on(b) ? '' : ' ahead'}" transform="${tall ? `translate(${p.x + 28} ${p.y - 15}) scale(.74)` : `translate(${p.x + 14} ${p.y - 50}) scale(.9)`}">${BH.art.ri(f[0], f[1])}</g>` : ''; };
       const node = (b, p) => b.k === 'goal' ? `<path class="sm-goal${on(b) ? ' on' : ''}" d="M${p.x} ${p.y - 28}l28 28-28 28-28-28z"/>${on(b) ? `<path class="sm-doc" d="M${p.x - 8} ${p.y - 11}h10l6 6v16h-16z"/>` : ''}`
         : !on(b) ? `<circle cx="${p.x}" cy="${p.y}" r="${R}" class="sm-c sm-ghost${b === nextUp ? ' sm-next' : ''}"/>`
-        : `<circle cx="${p.x}" cy="${p.y}" r="${R}" class="sm-c sm-k-${b.k}"/>${tx(p.x, p.y + 6.5, off(b) ? '✕' : b.turn, 'sm-num sm-num-' + b.k, 'middle')}${b.clip ? `<path class="sm-clip" transform="translate(${p.x + 15} ${p.y - 41})" d="M0 8v-5a3 3 0 0 1 6 0v11a2 2 0 0 1-4 0v-8"/>` : ''}`;
+        : `<circle cx="${p.x}" cy="${p.y}" r="${R}" class="sm-c sm-k-${b.k}"/>${tx(p.x, p.y + 6.5, off(b) ? '✕' : b.turn, 'sm-num sm-num-' + b.k, 'middle')}${b.clip ? `<path class="sm-clip" transform="translate(${p.x - 22} ${p.y + 12})" d="M0 8v-5a3 3 0 0 1 6 0v11a2 2 0 0 1-4 0v-8"/>` : ''}`;
       const draw = (cls, vb, P, base, lab, say, skip) => {
         let s = base, k = 0;
         all.forEach((b, i) => {
           if (!on(b) && off(b)) return;
-          s += `<g class="sm-beat${b.at === st ? ` sm-now" style="--w:${k++ * 0.3}s` : ''}">${on(b) && i ? seg(P[i - 1], P[i], kind(all[i - 1], b)) : ''}${node(b, P[i])}${on(b) ? lab(b, P[i]) : ''}</g>`;
+          s += `<g class="sm-beat${b.at === st ? ` sm-now" style="--w:${k++ * 0.3}s` : ''}">${on(b) && i ? seg(P[i - 1], P[i], kind(all[i - 1], b)) : ''}${node(b, P[i])}${flag(b, P[i], cls === 'sm-tall')}${on(b) ? lab(b, P[i]) : v.plan ? lab(Object.assign({}, b, { label: b.planLabel || b.label }), P[i]) : ''}</g>`;
         });
         /* What is said on the newest beat: the model's reply first, then your message. */
         const i = all.findIndex((b) => b.at === st), nb = all[i], prev = i > 0 ? all[i - 1] : null, lines = [];
-        if (nb && !v.done) {
+        if (nb && !v.done && !v.quiet) {
           if (nb.k === 'goal') lines.push(['Model: ' + v.goal.say, 'm']);
           else if (off(nb)) lines.push(['Model: ' + nb.say, 'off']);
           else { if (prev && off(prev)) lines.push(['Model: ' + prev.say, 'off']); else if (nb.re) lines.push(['Model: ' + nb.re, 'm']); lines.push(['You: ' + nb.say, nb.k]); }
@@ -156,17 +182,73 @@
         /* Screen readers hear the map and what is said on this step. */
         return `<svg class="${cls}" viewBox="${vb}" role="img" aria-label="${esc(v.alt + (lines.length ? ' Now: ' + lines.map((l) => l[0]).join(' ') : ''))}">${s}</svg>`;
       };
-      const wide = draw('sm-wide', '0 0 940 254', all.map((b, i) => ({ x: 50 + i * 84, y: off(b) ? 136 : 192 })), '<path class="sm-base" d="M50 192H890"/>',
+      const wide = draw('sm-wide', v.quiet ? '0 104 940 150' : '0 0 940 254', all.map((b, i) => ({ x: 50 + i * 84, y: off(b) ? 136 : 192 })), `<path class="sm-base" d="M50 192H${50 + (all.length - 1) * 84}"/>`,
         (b, p) => tx(p.x, p.y + (off(b) ? 42 : 46), b.label, 'sm-l sm-l-' + b.k, 'middle'),
         (lines, p) => `<path class="sm-tail" d="M${p.x} 84V${p.y - R - 5}"/>` + lines.map((l, j) => { const w = l[0].length * 8 + 28, x = Math.max(8, Math.min(932 - w, p.x - w / 2)), y = 48 - (lines.length - 1 - j) * 42; return `<g class="sm-line" style="--j:${j}"><rect x="${x}" y="${y}" width="${w}" height="36" rx="12" class="sm-say sm-say-${l[1]}"/><text x="${x + 14}" y="${y + 23}" class="sm-st sm-st-${l[1]}" textLength="${w - 28}" lengthAdjust="spacingAndGlyphs">${esc(l[0])}</text></g>`; }).join(''),
         (a, b) => { const cx = (a.x + b.x) / 2 + 40, cy = a.y - 60, x2 = b.x - 8, y2 = b.y - 32, mx = 0.25 * (a.x + 22) + 0.5 * cx + 0.25 * x2, my = 0.25 * (a.y - 12) + 0.5 * cy + 0.25 * y2; return `<path class="sm-no" d="M${a.x + 22} ${a.y - 12}Q${cx} ${cy} ${x2} ${y2}"/><path class="sm-no-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(y2 - cy, x2 - cx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>${tx(mx + 20, my - 10, '✕ ' + v.skip.label, 'sm-l sm-l-off', 'middle')}`; });
       const tall = draw('sm-tall', `0 0 364 ${44 + (all.length - 1) * 58 + 46}`, all.map((b, i) => ({ x: off(b) ? 108 : 44, y: 44 + i * 58 })), `<path class="sm-base" d="M44 44V${44 + (all.length - 1) * 58}"/>`,
-        (b, p) => tx(p.x + 36, p.y + 5, b.label, 'sm-l sm-l-' + b.k),
+        (b, p) => tx(p.x + (flagOf[b.at] ? 60 : 36), p.y + 5, b.label, 'sm-l sm-l-' + b.k),
         (lines, p, isOff) => { const nar = isOff || lines.some((l) => l[1] === 'off'), x = nar ? 204 : 166, B = lines.map((l) => wrap(l[0], nar ? 15 : 21)), H = B.map((L) => 18 + L.length * 18), tot = H.reduce((a, c) => a + c + 6, -6); let y = Math.max(4, p.y - tot / 2); return B.map((L, j) => { const r = `<g class="sm-line" style="--j:${j}"><rect x="${x}" y="${y}" width="${356 - x}" height="${H[j]}" rx="12" class="sm-say sm-say-${lines[j][1]}"/>${L.map((l, m) => tx(x + 10, y + 23 + m * 18, l, 'sm-st sm-st-' + lines[j][1])).join('')}</g>`; y += H[j] + 6; return r; }).join(''); },
         (a, b) => { const cx = 230, cy = (a.y + b.y) / 2 + 40, x1 = a.x + 8, y1 = a.y + 28, x2 = b.x + 30, y2 = b.y - 4, mx = 0.25 * x1 + 0.5 * cx + 0.25 * x2, my = 0.25 * y1 + 0.5 * cy + 0.25 * y2; return `<path class="sm-no" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}"/><path class="sm-no-h" transform="translate(${x2} ${y2}) rotate(${Math.atan2(y2 - cy, x2 - cx) * 180 / Math.PI})" d="M0 0-9-5v10z"/>${tx(mx + 14, my + 4, '✕ ' + v.skip.label, 'sm-l sm-l-off')}`; });
       return `<figure class="smap">${v.rule ? `<div class="sm-rule">${I('alert', 22)}<span>${esc(v.rule)}</span></div>` : ''}${wide}${tall}${v.done ? `<div class="sm-done">${v.done.map((d, j) => `<span style="--j:${j}">${I('ok', 18)}<b>${esc(d[0])}</b>${esc(d[1])}</span>`).join('')}</div>` : ''}</figure>`;
     }
     return '';
+  };
+
+  /* ---------- Play the user: the game, played as a chat. One model reply at a time: pick the message you would send. ---------- */
+  const said = (send) => `<span class="two-a">${esc(send[0])}</span>${send[1] ? ` <span class="two-s">${esc(send[1])}</span>` : ''}`;
+  const sent = (R) => R.ways.filter((w) => w.ok)[0].say;
+  const levelAt = (v, r) => v.levels.filter((l) => l.from <= r).pop();
+  /* The ingredients of the task, in the order the page explains them, and how each one is being spent. */
+  const inv = (v, s) => { const k = v.task, n = v.rounds.length, over = s.r >= n, used = v.rounds.slice(0, s.r).filter((x) => x.block).map((x) => x.block);
+    const st = (on, yes, no) => `<span class="inv-s${on ? ' on' : ''}">${on ? I('ok', 14) + ' ' : ''}${esc(on ? yes : no)}</span>`;
+    const row = (icon, num, label, body, state) => `<div class="tc-row">${BH.art.raceIcon(icon, num || '')}<div><small>${esc(label)}</small>${body}${state}</div></div>`;
+    return `<section class="g-inv" aria-label="Your ingredients"><h3>Your ingredients, and how you spend them</h3><div class="tcard">
+      ${row('start', '', 'Turn 1: initial prompt', `<p class="tc-q">“${esc(k.turn1)}”</p>`, st(s.r >= 1, 'Sent first, exactly as written', 'Not sent yet'))}
+            ${row('step', '1', 'Next steps', `<ol class="inv-steps">${k.steps.map((x) => { const R = used.indexOf(x.id) >= 0 && v.rounds.filter((y) => y.block === x.id)[0]; return `<li${R ? ' class="used"' : ''}>${esc(x.as)}${R ? `<span class="inv-s on">${I('ok', 14)} Turn ${R.turn}, in your words: “${esc(sent(R).join(' '))}”</span>` : '<span class="inv-s">Not covered yet</span>'}</li>`; }).join('')}</ol>`, '')}
+      ${row('goal', '', 'User goal', `<p>${esc(k.goal)}</p>`, st(over, 'Reached', 'Not reached yet'))}
+      ${row('parcel', '', 'Artifact', `<p>${esc(k.artifact)}</p>`, st(s.r >= n - 1, 'Made by the model, after you asked for it', 'Not made yet'))}
+      ${row('length', '', 'Reference Turn Count', `<p>${esc(k.turns)}</p>`, st(over, `${n} of ${n} turns used`, `${s.r} of about ${n} turns used`))}</div></section>`; };
+  const levelCard = (v, L) => { const k = v.task;
+    const show = L.show === 'turn1' ? `<div class="g-line"><small>Turn 1: initial prompt</small><p>“${esc(k.turn1)}”</p></div>`
+      : L.show === 'turns' ? `<div class="g-line"><small>Reference Turn Count</small><p>${esc(k.turns)}</p></div>`
+      : L.show === 'steps' ? BH.visual({ kind: 'rewrites', alt: 'Each next step as the task writes it, and as you would say it.', from: 'As the task writes it', to: 'The idea, in your words', rows: k.steps.map((x, i) => [i + 1, x.as, x.say]) })
+      : L.show === 'goal' ? `<div class="g-line"><small>User goal</small><p>${esc(k.goal)}</p></div><div class="g-line"><small>Artifact</small><p>${esc(k.artifact)}</p></div>` : '';
+    return `<div class="g-card"><p class="g-lv">Level ${L.n} of ${v.levels.length}</p><h3 class="g-ask" tabindex="-1">${esc(L.title)}</h3><p class="g-rule">${BH.rich(L.rule)}</p>${show}
+      ${L.eg ? `<div class="g-line"><small><span class="two-a">1 Answer the model</span> · <span class="two-s">2 Then steer</span></small><p class="two-say">“${said(L.eg)}”</p></div>` : ''}
+      <p class="g-go">${L.unlock ? `<span class="g-new">New move: <b>${esc(L.unlock)}</b></span>` : ''}<button type="button" class="btn pri" data-g="go">Play this level</button></p></div>`; };
+  /* The conversation as it reads in the agent's chat: the model's bubbles on the left, yours on the right, and
+     under each message you sent, the move it was and why. The box stays scrolled to the newest message. */
+  const chat = (v, s, over) => { /* The two colours (answer, steer) only appear once a level has explained them. */
+    const eg = v.levels.filter((l) => l.eg)[0], two = over || !eg || s.r > eg.from || (s.r === eg.from && (s.lv || 0) >= eg.n); const R = v.rounds[s.r], b = (who, cls, body) => `<div class="g-b ${cls}"><small>${who}</small><p${cls === 'me' ? ' class="two-say"' : ''}>${body}</p></div>`;
+    const rows = v.rounds.slice(0, s.r).map((x) => { const m = sent(x); return (x.model ? b('Model', 'them', esc(x.model)) : '') + b('You', 'me', m[1] && two ? said(m) : esc(m.join(' '))) + `<p class="g-ok">${I('ok', 16)}<span><b>${esc(x.name)}.</b> ${esc(x.why)}</span></p>`; }).join('');
+    return `<div class="g-scroll${over ? ' full' : ''}"><div class="g-chat" role="log" aria-label="The conversation so far">${rows}${over ? b('Model', 'them', esc(v.end.model)) : R.model ? b('Model', 'them', esc(R.model)) : `<p class="g-empty">${esc(R.empty)}</p>`}</div></div>`; };
+  /* Under the chat, where you would type: the level's rule first, then the messages you can send. */
+  const foot = (v, s) => {
+    const n = v.rounds.length, over = s.r >= n, R = v.rounds[s.r], L = over ? null : levelAt(v, s.r);
+    if (over) return `<div class="g-foot"><p class="g-end"><b>${esc(v.end.title)}</b><span>That is the whole conversation, as you would record it.</span><button type="button" class="btn" data-g="again">Play again</button></p><div class="sm-done">${v.end.done.map((d, j) => `<span style="--j:${j}">${I('ok', 18)}<b>${esc(d[0])}</b>${esc(d[1])}</span>`).join('')}</div></div>`;
+    if ((s.lv || 0) < L.n) return `<div class="g-foot">${levelCard(v, L)}</div>`;
+    const msg = s.msg, k = R.ways.length, order = R.ways.map((_, i) => (i + R.turn) % k);
+    return `<div class="g-foot"><h3 class="g-ask" tabindex="-1">Level ${L.n} · Turn ${R.turn}: what do you send?</h3>
+      <div class="g-ways">${order.map((i) => `<button type="button" data-g="w:${i}">${esc(R.ways[i].say.join(' '))}</button>`).join('')}</div>
+      <p class="g-msg${msg ? ' ' + esc(msg[1]) : ''}" role="status">${msg ? (msg[1] === 'hard' ? I('alert', 20) : '') + `<span>${esc(msg[0])}</span>` : ''}</p></div>`;
+  };
+  BH.gameInner = (v, s) => { const n = v.rounds.length, over = s.r >= n;
+    const turns = `<ol class="g-turns" aria-hidden="true">${v.rounds.map((x, i) => `<li class="${i < s.r ? 'on' : i === s.r ? 'now' : ''}">${x.turn}</li>`).join('')}<li class="goal${over ? ' on' : ''}">${I('ok', 14)}</li></ol>`;
+    return `<div class="g-win" role="group" aria-label="${esc(v.alt)}"><div class="g-bar"><b>${I('chat', 18)} Agent chat</b>${turns}</div>${chat(v, s, over)}${foot(v, s)}</div>${inv(v, s)}`; };
+  BH.gamePick = (host, a) => {
+    const v = BH.gameData; if (!v) return;
+    let s = JSON.parse(host.getAttribute('data-s') || '{"r":0,"lv":0}'); const was = s.r, n = v.rounds.length;
+    if (a === 'again') s = { r: 0, lv: 99 };
+    else if (a === 'go') { if (s.r < n) s.lv = levelAt(v, s.r).n; }
+    else if (s.r >= n || a.indexOf('w:') !== 0) return;
+    else { const w = v.rounds[s.r].ways[+a.slice(2)]; if (!w) return; if (w.ok) s = { r: s.r + 1, lv: s.lv }; else s.msg = [w.no, w.kind || 'soft']; }
+    host.setAttribute('data-s', JSON.stringify(s));
+    /* A wrong pick only changes what is under the chat: the chat itself never jumps. */
+    const f0 = host.querySelector('.g-foot');
+    if (s.r === was && a.indexOf('w:') === 0 && f0) f0.outerHTML = foot(v, s); else host.innerHTML = BH.gameInner(v, s);
+    if (s.r >= n && was < n) host.dispatchEvent(new CustomEvent('bh:won', { bubbles: true }));
+    const f = host.querySelector('[data-g="go"], .g-ask, [data-g="again"]'); if (f) f.focus({ preventScroll: true });
   };
 
   const doDont = (s) => {
@@ -178,11 +260,15 @@
   /* A pointer to another page of the hub that shows the same thing, for example as a worked story. */
   const seeLink = (x) => x ? `<p class="more">${I('arrow', 16)} ${esc(x.text)}: <a href="#${esc(x.route)}">${esc(x.label)}</a></p>` : '';
 
-  BH.stepHtml = (s, i, total) => `
-    <article class="step" data-step="${i}">
-      <div class="step-h"><span class="num">${i + 1}</span><div><h2>${esc(s.title)}</h2>${s.text ? `<p>${BH.rich(s.text)}</p>` : ''}</div></div>
+  /* lead: the picture comes first and fills the card's width; the title and the words sit under it. */
+  BH.stepHtml = (s, i, total, lead) => { const vis = BH.visual(s.visual).split('<!--more-->'); return `
+    <article class="step${lead ? ' lead' : ''}" data-step="${i}">
+      ${lead ? `<div class="step-pic">${vis[0]}</div>` : ''}
+      <div class="step-h${s.bare ? ' sr-only' : ''}"><span class="num">${i + 1}</span><div><h2>${esc(s.title)}</h2>${s.text ? `<p>${BH.rich(s.text)}</p>` : ''}</div></div>
       <div class="step-body">
-        ${BH.visual(s.visual)}
+        ${lead ? vis.slice(1).join('') : vis.join('')}
+        ${s.two ? `<p class="two-line"><span class="two-a"><i>1</i> <b>${esc(s.two.a[0])}:</b> ${esc(s.two.a[1])}</span>${s.two.s ? `<span class="two-s"><i>2</i> <b>${esc(s.two.s[0])}:</b> ${esc(s.two.s[1])}</span>` : ''}</p>` : ''}
+        ${s.plain ? `<ul class="plain">${s.plain.map((x) => `<li><b>${esc(x[0])}</b> ${BH.rich(x[1])}</li>`).join('')}</ul>` : ''}
         ${s.list ? `<ul class="vlist">${s.list.map((x) => `<li><b>${esc(x[0])}</b><span>${BH.rich(x[1])}</span></li>`).join('')}</ul>` : ''}
         ${s.chips ? `<div class="cats">${s.chips.map((c) => `<button type="button" data-copy="${esc(c)}" title="Copy">${esc(c)}</button>`).join('')}</div>` : ''}
         ${doDont(s)}
@@ -192,12 +278,16 @@
         ${seeLink(s.see)}
         ${moreLink(s.more)}
       </div>
-    </article>`;
+    </article>`; };
 
   /* ---------- the step-by-step guide: one step at a time, or all of them ---------- */
-  BH.stepper = (host, key, steps, render) => {
+  /* opts.lead: the guide's own picture shows the progress (Play the user), so there is no switch, bar or dots:
+     one step at a time, with a plain count between Back and Next.
+     opts.end: what to show under the last step only, such as the pointer to the next guide. */
+  BH.stepper = (host, key, steps, render, opts) => {
+    const lead = !!(opts && opts.lead);
     const pos = () => Math.max(0, Math.min(steps.length - 1, BH.state.pos[key] || 0));
-    const mode = () => BH.state.pref.all ? 'all' : 'one';
+    const mode = () => !lead && BH.state.pref.all ? 'all' : 'one';
     const wrap = BH.h('<div class="stepper"></div>');
     host.appendChild(wrap);
     /* The step on screen, so the next paint can move from it: the card slides in from the side you
@@ -211,11 +301,11 @@
         shown = null;
       } else {
         const from = anim && shown !== null ? shown : at, dir = at > from ? 'next' : at < from ? 'back' : '';
-        wrap.innerHTML = `${bar('one')}
+        wrap.innerHTML = `${lead ? '' : `${bar('one')}
           <div class="prog"><div class="barw"><div class="bar"><i style="width:${pct(from)}%"></i></div><span class="bar-bee${dir === 'back' ? ' back' : ''}" style="--p:${pct(from)}">${BH.art.bee()}</span></div><span>Step ${at + 1} of ${n}</span></div>
-          <div class="dots" role="list">${steps.map((s, i) => `<button type="button" role="listitem" data-go="${i}" class="${i < at ? 'done' : ''}"${i === at ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}: ${esc(s.title || s.name)}" title="${esc(s.title || s.name)}">${i + 1}</button>`).join('')}</div>
+          <div class="dots" role="list">${steps.map((s, i) => `<button type="button" role="listitem" data-go="${i}" class="${i < at ? 'done' : ''}"${i === at ? ' aria-current="step"' : ''} aria-label="Step ${i + 1}: ${esc(s.title || s.name)}" title="${esc(s.title || s.name)}">${i + 1}</button>`).join('')}</div>`}
           ${render(steps[at], at)}
-          <div class="nav-steps">${at > 0 ? `<button class="btn" type="button" data-go="${at - 1}">${I('back', 18)} Back</button>` : '<span></span>'}${at < n - 1 ? `<button class="btn pri" type="button" data-go="${at + 1}">Next ${I('arrow', 18)}</button>` : `<span class="chip amber last-chip">${I('ok', 15)} Last step</span>`}</div>`;
+          ${nav(at)}${opts && opts.end && at === n - 1 ? opts.end : ''}`;
         const card = BH.$('.step', wrap);
         if (card) BH.$$('.step-body > *', card).forEach((c, k) => c.style.setProperty('--k', Math.min(k, 6)));
         if (anim && card && !BH.reduced()) card.classList.add('anim', dir === 'back' ? 'from-left' : 'from-right');
@@ -232,6 +322,15 @@
       }
       BH.enhance(wrap);
     }
+    /* A step that is a game is played, not read: Next stays locked until the game is won once. */
+    function locked(at) { const v = steps[at] && steps[at].visual; return !!(v && v.kind === 'game' && !(BH.state.won || {})[key]); }
+    function nav(at) { const n = steps.length;
+      return `<div class="nav-steps">${at > 0 ? `<button class="btn" type="button" data-go="${at - 1}">${I('back', 18)} Back</button>` : '<span></span>'}${lead ? `<span class="step-count">Step ${at + 1} of ${n}</span>` : ''}${at >= n - 1 ? `<span class="chip amber last-chip">${I('ok', 15)} Last step</span>` : locked(at) ? `<span class="step-lock">Finish the game to continue</span>` : `<button class="btn pri" type="button" data-go="${at + 1}">Next ${I('arrow', 18)}</button>`}</div>`; }
+    wrap.addEventListener('bh:won', () => {
+      BH.state.won = BH.state.won || {}; if (BH.state.won[key]) return; BH.state.won[key] = true; BH.save();
+      const old = BH.$('.nav-steps', wrap); if (!old || mode() !== 'one') return;
+      old.outerHTML = nav(pos()); const nx = BH.$('.nav-steps .btn.pri', wrap); if (nx) { nx.classList.add('unlocked'); BH.burst(nx, 14); }
+    });
     function bar(m) {
       return `<div class="mode"><div class="seg" role="group" aria-label="How to show the steps"><button type="button" data-mode="one" aria-pressed="${m === 'one'}">One at a time</button><button type="button" data-mode="all" aria-pressed="${m === 'all'}">All steps</button></div></div>`;
     }
@@ -246,7 +345,7 @@
     });
     wrap.addEventListener('keydown', (e) => {
       if (mode() !== 'one' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-      if (e.key === 'ArrowRight' && pos() < steps.length - 1) { BH.state.pos[key] = pos() + 1; BH.save(); paint(true); BH.$('[data-go]', wrap) && BH.$('.nav-steps .btn.pri, .nav-steps .btn', wrap).focus(); }
+      if (e.key === 'ArrowRight' && pos() < steps.length - 1 && !locked(pos())) { BH.state.pos[key] = pos() + 1; BH.save(); paint(true); BH.$('[data-go]', wrap) && BH.$('.nav-steps .btn.pri, .nav-steps .btn', wrap).focus(); }
       if (e.key === 'ArrowLeft' && pos() > 0) { BH.state.pos[key] = pos() - 1; BH.save(); paint(true); }
     });
     paint(false);
