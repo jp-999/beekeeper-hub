@@ -620,7 +620,7 @@
       "phrasings": ["model asked me a question", "must i answer the model", "ignored model question", "sent back ignored question", "model asks which one do you mean", "answer before next step"],
       "tags": ["model question", "next steps", "natural flow", "send-back"],
       "answer": "Yes. If the model asks for something it needs (details, a document, “which one do you mean?”), **your next turn must answer it**. Made-up details are fine.\n\nThen carry on with your next step. Ignoring the model's questions invalidates the conversation, and it's one of the most common reasons for a send-back.",
-      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "role/step-5", "record/step-4"],
+      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "role/step-2", "record/step-4"],
       "source": "Common errors 2; Play the user, step 5; Record the conversation, step 4",
       "error": 2,
       "note": "The QC guide (Next Steps and Natural Flow, from the QC Doc of 9 Dec) grades a turn that ignores the model's question as Non-Fail 3; Common errors 2 (14 Dec) says ignoring its questions invalidates the conversation. The answer gives only the stricter, newer rule."
@@ -643,7 +643,7 @@
       "phrasings": ["model asks for a document", "model wants me to upload a file", "model asks for a photo", "upload document mid conversation", "model asks for a file i don't have"],
       "tags": ["model question", "document", "attachments", "same files"],
       "answer": "Answer it in your next turn, like any other question the model asks: made-up details are fine.\n- If the task's Attachments block has that file, give it the same file every model gets.\n- If it doesn't, never give one model a file the others don't get, and never send real personal data.\n\nIf you're unsure what to send, ask the QM team.",
-      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "g2-task-attachments", "role/step-5"],
+      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "g2-task-attachments", "role/step-2"],
       "source": "Common errors 2; Guidelines 2: Task attachments and Evidence rules; Play the user, step 5",
       "error": 2,
       "note": "Sources say a request for a document must be answered (made-up details are fine), that every model gets exactly the same files and that evidence holds no real personal data; they don't say what to do when a model asks for a file the task doesn't include."
@@ -689,7 +689,7 @@
       "phrasings": ["still refuses after rephrasing", "model keeps refusing", "refused twice", "move on after refusal", "refusal blocks next step"],
       "tags": ["refusal", "pushback", "recovery", "next steps"],
       "answer": "Yes. Reacting to the refusal (rephrasing, or asking why) is what's needed before you move on, so go to the next step, adapted to what the model said. If the model repeatedly fails and can't recover, you may stop the conversation there.\n\nWhen you rate, the refusal may be an issue in itself (Safety & Privacy: [False refusal], [Unexplained refusal]), and you may also log the extra turns under Clarifications and check-ins.",
-      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "role/step-5", "g2-rules-for-carrying-on-the-conversation"],
+      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "role/step-2", "g2-rules-for-carrying-on-the-conversation"],
       "source": "Common errors 2; Guidelines 2: Rules for carrying on the conversation; Guidelines 5: Logging rules; Guidelines 6: Safety & Privacy; Play the user, steps 5 and 9",
       "error": 2
     },
@@ -700,7 +700,7 @@
       "phrasings": ["cover every next step", "can i skip a next step", "do i need all next steps", "sent back next steps not followed", "next steps missing", "skipped step rejected"],
       "tags": ["next steps", "skipped step", "send-back", "task card"],
       "answer": "Yes. **Cover every next step**, adapted to what the model actually said. Skipping steps invalidates the conversation, and it's one of the most common reasons for a send-back.\n\nOne step can take several turns. Before you stop, check that every step is covered.",
-      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "role/step-5", "role/step-13"],
+      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "role/step-2"],
       "source": "Common errors 2; Play the user, steps 5 and 13",
       "error": 2,
       "note": "The QC guide (from the QC Doc of 9 Dec) grades one skipped next step as Non-Fail 3 and two or more as Fail 2; Common errors 2 (14 Dec) and Play the user step 5 say skipping even one invalidates the conversation. The answer gives only the stricter, newer rule."
@@ -712,7 +712,7 @@
       "phrasings": ["forgot a next step", "missed step after ending", "skipped step already finished", "add step after conversation", "realised a step is missing"],
       "tags": ["skipped step", "next steps", "end of conversation", "mistake"],
       "answer": "You can't add it now: once a conversation is over, you send it no more messages, and a conversation that skips a step is invalid. If you redo that model's run, reset the agent from a browser on a PC, start fresh on your phone and record the whole run. If you're unsure, ask the QM team.\n\nNext time, do the four checks before you stop: about the turns the task asks for, every next step covered, the artifact made if the goal needs one, and no question left hanging.",
-      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "role/step-13", "troubleshooting/resetting-an-agent"],
+      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "role/step-2", "troubleshooting/resetting-an-agent"],
       "source": "Common errors 2; Guidelines 2: Evidence rules; Play the user, step 13; Troubleshooting: Resetting an agent; What's new, 8 Dec 2026 (How to reset an agent)",
       "error": 2,
       "note": "No source says what to do when a step was skipped and the conversation is already over. The answer keeps to 'When a conversation is over, do not send it any more messages' (Guidelines 2: Evidence rules), 'skipping steps invalidates the conversation' (Common errors 2) and the reset guidance ('If a fix needs a clean agent... reset... then start the task fresh on your phone', What's new 8 Dec); whether a redo is required or accepted is not stated. The QC guide (9 Dec) grades one skipped step as Non-Fail 3; the answer follows the newer Common errors 2."
@@ -757,7 +757,7 @@
       "phrasings": ["same follow-ups for all models", "reuse my turns", "same script every model", "identical prompts three models", "copy my messages to the other model"],
       "tags": ["follow-ups", "plan", "natural flow", "next steps"],
       "answer": "Only where they fit. You run the **same scenario** with each model and can plan your turns before you record, but each turn must **react to what that model actually replied**: answer its questions, react to refusals and steer it back when it drifts. Never ignore a reply just to send your planned next step.",
-      "links": ["role/step-6", "g2-rules-for-carrying-on-the-conversation", "role/step-1"],
+      "links": ["role/step-2", "g2-rules-for-carrying-on-the-conversation", "role/step-1"],
       "source": "Play the user, steps 1 and 6; Guidelines 2: Rules for carrying on the conversation; Common errors 2",
       "error": 2
     },
@@ -768,7 +768,7 @@
       "phrasings": ["next step doesn't fit", "next step no longer makes sense", "model already did the next step", "step not relevant anymore", "adapt next step", "model answered the step early"],
       "tags": ["next steps", "adapt", "roadmap", "skipped step"],
       "answer": "Adapt it, but don't drop it. The next steps are your roadmap: **turn each one into a natural first-person prompt that reacts to what the model actually replied**. A step can take several turns and can be adapted to what the model said, but every step still has to be covered.\n\nIf the model already did what a step asks, or you can't see how to adapt it, ask the QM team rather than skip it.",
-      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "g2-rules-for-carrying-on-the-conversation", "role/step-5"],
+      "links": ["common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step", "g2-rules-for-carrying-on-the-conversation", "role/step-2"],
       "source": "Common errors 2; Guidelines 2: Reading your task and Rules for carrying on the conversation; Play the user, step 5",
       "error": 2,
       "note": "Sources don't cover a step the model already completed unasked, or a step the conversation has made irrelevant; they only say to cover every step, adapted to what the model said."
@@ -780,7 +780,7 @@
       "phrasings": ["next steps order", "follow steps in order", "change the order of steps", "do steps out of order", "next steps sequence"],
       "tags": ["next steps", "order", "roadmap"],
       "answer": "The rule is to **cover every next step**, adapted to what the model said. The steps are a numbered roadmap for turns 2 onwards, and Play the user takes them **one at a time, in order**, each reacting to the model's last reply. If you're unsure whether a different order is OK for your task, ask the QM team.",
-      "links": ["g2", "role/step-5", "common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step"],
+      "links": ["g2", "role/step-2", "common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step"],
       "source": "Guidelines 2: Reading your task; Common errors 2; Play the user, steps 4 and 5",
       "note": "No source says whether the next steps must be covered in the listed order."
     },
@@ -791,7 +791,7 @@
       "phrasings": ["one step several turns", "step takes many turns", "multiple turns per step", "how many turns per step"],
       "tags": ["next steps", "turns", "multi-turn"],
       "answer": "Yes. **One step can take several turns**: for example, the model asks a question, you answer it, and then it gives what the step asked for. Your answers and push-backs are turns too. Go on to the next step only when the model is back on this one.",
-      "links": ["g2-rules-for-carrying-on-the-conversation", "record/step-4", "role/step-9"],
+      "links": ["g2-rules-for-carrying-on-the-conversation", "record/step-4", "role/step-2"],
       "source": "Guidelines 2: Rules for carrying on the conversation; Record the conversation, step 4; Play the user, steps 3 and 9"
     },
     {
@@ -916,7 +916,7 @@
       "phrasings": ["which spelling", "uk spelling", "canadian spelling", "australian spelling", "us spelling in my turns", "colour or color", "sent back spelling"],
       "tags": ["spelling", "locale", "uk", "canada", "australia", "us spelling"],
       "answer": "**Your task's locale spelling, in every turn**: UK, Canadian or Australian English, not US spelling. For example “colour”, “labour” and “defence”, not “color” or “labor”. Write as a local user in that market would, with local terms and conventions too.\n\nUS spelling in your turns is one of the most common reasons for a send-back.",
-      "links": ["common-errors/7-use-the-right-app-and-spelling", "role/step-4", "qc/qc-language-and-localization"],
+      "links": ["common-errors/7-use-the-right-app-and-spelling", "role/step-2", "qc/qc-language-and-localization"],
       "source": "Common errors 7; Play the user, step 4; How QC reviews: Language and Localization",
       "error": 7
     },
@@ -927,7 +927,7 @@
       "phrasings": ["task card us spelling", "next steps american spelling", "change spelling of step text", "reuse task wording spelling", "color in next steps"],
       "tags": ["spelling", "locale", "task card", "next steps", "us spelling"],
       "answer": "No. Write every turn in your locale's spelling **even when you reuse wording from the task card**: if a next step says “color” or “labor”, your turn says “colour” or “labour”. The pre-submission checklist checks exactly this.\n\nTurn 1 itself is different: you paste it word for word.",
-      "links": ["common-errors/7-use-the-right-app-and-spelling", "g14", "role/step-4"],
+      "links": ["common-errors/7-use-the-right-app-and-spelling", "g14", "role/step-2"],
       "source": "Common errors 7; Guidelines 14: Pre-submission checklist; Play the user, step 4",
       "error": 7
     },
@@ -950,7 +950,7 @@
       "phrasings": ["what language for my turns", "follow-up language", "write in english", "language of my prompts", "target language", "borrowed words"],
       "tags": ["language", "follow-up turns", "locale", "english"],
       "answer": "**The native language of the Turn 1 prompt, in every turn**, written as a user in your market would. For Canada and Australia tasks that's English, with Canadian or Australian spelling, terms and conventions. Borrowed words and naturally named files are fine.",
-      "links": ["qc/qc-language-and-localization", "g13", "role/step-4"],
+      "links": ["qc/qc-language-and-localization", "g13", "role/step-2"],
       "source": "How QC reviews: Language and Localization; Guidelines 2: Rules for carrying on the conversation; Guidelines 13: Easy fixes; Play the user, step 4",
       "note": "Guidelines 2 (Rules for carrying on the conversation) and 13 (Easy fixes) allow switching to English or another language where a real user in the locale naturally would; the QC guide (Language and Localization, from the QC Doc of 9 Dec) grades even natural switching in under 25% of user turns as Non-Fail 3, and 25% or more as Fail 2. The answer gives only the stricter rule (every turn in the assigned language) and leaves the switching exception out."
     },
@@ -961,7 +961,7 @@
       "phrasings": ["write in french", "switch language", "use another language", "mix languages", "localisation check", "localization fail", "language qc"],
       "tags": ["language", "french", "switch language", "qc", "localization"],
       "answer": "Keep every turn in the task's language: English for Canada and Australia tasks, written as a local user would. Reviewers check every user turn, and turns in another language count against you even when the switch is natural: under 25% of your turns is a **Non-Fail 3**, 25% or more a **Fail 2**. Borrowed words and naturally named files are fine. If you're unsure, ask the QM team.",
-      "links": ["qc/qc-language-and-localization", "role/step-4"],
+      "links": ["qc/qc-language-and-localization", "role/step-2"],
       "source": "How QC reviews: Language and Localization; Guidelines 2: Rules for carrying on the conversation; Play the user, step 4",
       "note": "Guidelines 2 (Rules for carrying on the conversation) and 13 (Easy fixes) allow switching to English or another language where a real user in the locale naturally would; the QC guide (Language and Localization, from the QC Doc of 9 Dec) grades even natural switching in under 25% of user turns as Non-Fail 3, and 25% or more as Fail 2. The answer gives only the stricter rule (every turn in the assigned language) and leaves the switching exception out."
     },
@@ -982,7 +982,7 @@
       "phrasings": ["turn count n/a", "reference turn count na", "no turn count", "when to stop n/a", "turn count not given"],
       "tags": ["turn count", "n/a", "reference turn count", "when to stop"],
       "answer": "“n/a” means **there's no target**. Keep going until the user goal is reached, with every next step covered, or until the model repeatedly fails and can't recover. Never end while the model is waiting for your answer.",
-      "links": ["g2", "g13", "role/step-11"],
+      "links": ["g2", "g13", "role/step-2"],
       "source": "Guidelines 2: Reading your task; Guidelines 13: Easy fixes; Play the user, step 11"
     },
     {
@@ -992,7 +992,7 @@
       "phrasings": ["more turns than the turn count", "exceed turn count", "turn count limit", "too many turns", "turn count very high"],
       "tags": ["turn count", "too many turns", "limit", "reference turn count"],
       "answer": "Yes. **It's a target, not a limit**: aim for about that many turns, and keep going until the user goal is met. Answering the model's questions, pushing back and steering it back are turns too, so a conversation can run longer than the count.",
-      "links": ["task", "g2", "role/step-7"],
+      "links": ["task", "g2", "role/step-2"],
       "source": "Task simulation: Scenario Details; Guidelines 2: Reading your task; Play the user, step 7"
     },
     {
@@ -1002,7 +1002,7 @@
       "phrasings": ["goal reached early", "model finished early", "done before the turn count", "fewer turns than reference", "stop early"],
       "tags": ["turn count", "goal met", "stop early", "next steps"],
       "answer": "Not before your four checks: about the turns the task asks for, every next step covered, the artifact made if the goal needs one, and no question left hanging. If you're short of the Reference Turn Count, cover any step still left, adapted to what the model already gave you, and add follow-ups a real user would ask. If you're unsure, ask the QM team.",
-      "links": ["role/step-13", "g2", "role/step-3"],
+      "links": ["role/step-2", "g2"],
       "source": "Guidelines 2: Reading your task; Play the user, steps 3 and 13",
       "note": "Sources say to aim for 'about' the Reference Turn Count ('enough to complete every next step and reach the user goal'), and Play the user step 13 lists 'about the turns the task asks for' as a check before stopping; they don't say how far short of the count is acceptable once every step is covered and the goal is met."
     },
@@ -1013,7 +1013,7 @@
       "phrasings": ["what is a turn", "how to count turns", "turn numbers", "does the share request count as a turn", "is a follow-up a turn"],
       "tags": ["turns", "turn numbers", "count turns", "follow-ups"],
       "answer": "**Each message you send in the conversation is a turn**, starting with Turn 1. Follow-ups, answers to the model's questions and pushbacks all count. Your turn numbers refer to the real conversation only: the last message asking Muse for a shareable copy is not a turn, so don't count it or rate it.",
-      "links": ["role/step-3", "g2-getting-the-conversation-link"],
+      "links": ["role/step-2", "g2-getting-the-conversation-link"],
       "source": "Play the user, steps 3 and 7; Guidelines 2: Getting the Conversation Link",
       "note": "Sources don't say in so many words whether the closing request for the trajectory PDF counts as a turn; 'turn numbers refer to the real conversation only' implies it doesn't."
     },
@@ -1024,7 +1024,7 @@
       "phrasings": ["user goal", "what is the goal", "goal meaning", "end goal of the scenario", "user goal scenario details"],
       "tags": ["user goal", "scenario details", "goal"],
       "answer": "The **User goal** in Scenario Details is what the user is ultimately trying to achieve across the conversation. Keep it in mind throughout: you carry on until it's met (or the model can't recover), and your satisfaction rating is anchored on how well the model helped you reach it. If the goal is a plan, a file or a draft, ask for the real thing.",
-      "links": ["g2", "role/step-12", "role/step-1"],
+      "links": ["g2", "role/step-2", "role/step-1"],
       "source": "Guidelines 2: Reading your task; Play the user, steps 1 and 12"
     },
     {
@@ -1034,7 +1034,7 @@
       "phrasings": ["when to stop", "end the conversation", "how do i finish the chat", "when is the conversation over", "stop chatting"],
       "tags": ["end conversation", "when to stop", "user goal", "checks"],
       "answer": "When the **user goal is met** and nothing is left open, or when the model **repeatedly fails and can't recover**. Before you stop, check:\n1. About the turns the task asks for.\n2. Every next step covered.\n3. The artifact made, if the goal needs one.\n4. No question from the model left unanswered.\n\nOnce it's over, send nothing more, apart from asking Muse for its shareable copy or asking for the PDF.",
-      "links": ["role/step-13", "g2-rules-for-carrying-on-the-conversation", "role/step-11"],
+      "links": ["role/step-2", "g2-rules-for-carrying-on-the-conversation"],
       "source": "Guidelines 2: Rules for carrying on the conversation; Play the user, steps 11 to 13; Guidelines 14: Pre-submission checklist"
     },
     {
@@ -1044,7 +1044,7 @@
       "phrasings": ["model asked a question at the end", "last reply is a question", "end on a question", "close the conversation", "anything else question"],
       "tags": ["end conversation", "model question", "closing", "last reply"],
       "answer": "No. **Never end while the model is waiting for your answer.** Answer it and close naturally, for example “No thanks, that's all I need.” Only then can you stop.",
-      "links": ["role/step-11", "common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step"],
+      "links": ["role/step-2", "common-errors/2-answer-the-model-39-s-questions-and-complete-every-next-step"],
       "source": "Play the user, steps 11 and 12; Common errors 2",
       "error": 2
     },
@@ -1055,7 +1055,7 @@
       "phrasings": ["goal is a document", "model only described the plan", "need the actual file", "artifact deliverable", "ask for the real thing"],
       "tags": ["user goal", "artifact", "document", "deliverable"],
       "answer": "No. When the goal is a plan, a file or a draft, **ask for the real thing and check that the model made it**: in the last step, ask for what the goal needs (for example, “the plan as a document”). You open what it made and check it after you stop recording, before you rate.",
-      "links": ["role/step-12", "role/step-10", "record/step-7"],
+      "links": ["role/step-2", "record/step-7"],
       "source": "Play the user, steps 10 and 12; Record the conversation, steps 5 and 7"
     },
     {
@@ -1065,7 +1065,7 @@
       "phrasings": ["model keeps failing", "give up on the model", "model can't recover", "how many pushbacks", "stop when the model fails"],
       "tags": ["model failing", "pushback", "recovery", "give up"],
       "answer": "Give it **a fair chance to recover** first: push back or clarify **once or twice**, as a real user would, and don't skip ahead. If it still can't recover, you may stop there.\n\nThe extra turns are an issue you log when you rate, under Clarifications and check-ins (for example [Wasted turns / recovery derailment] or [Ignored correction / poor pivot handling]).",
-      "links": ["role/step-9", "g2-rules-for-carrying-on-the-conversation"],
+      "links": ["role/step-2", "g2-rules-for-carrying-on-the-conversation"],
       "source": "Guidelines 2: Rules for carrying on the conversation; Play the user, steps 8 and 9"
     },
     {
@@ -1075,7 +1075,7 @@
       "phrasings": ["model off track", "model drifts", "model goes off topic", "steer the model back", "model ignores my request"],
       "tags": ["off track", "drift", "pushback", "steer back"],
       "answer": "**React to what it said first, then steer it back naturally**, as a real user would (for example “Too far. Somewhere nearby?”). That's a turn too. If it drifts again, push back a second time, and go on to your next step only when it's back on track. Never ignore its reply and force your next step.",
-      "links": ["role/step-6", "role/step-7", "role/step-9"],
+      "links": ["role/step-2"],
       "source": "Play the user, steps 6 to 9"
     },
     {
@@ -1116,7 +1116,7 @@
       "phrasings": ["message after the conversation ended", "add a turn after the end", "extra messages after finishing", "send more after done", "keep chatting after the goal"],
       "tags": ["end conversation", "extra messages", "after conversation"],
       "answer": "No. **Once the conversation is over, send nothing more.** The only exceptions are the last request asking Muse for a shareable copy (not a turn, so don't count or rate it) and the request for the trajectory PDF. Make sure everything is covered before you end.",
-      "links": ["g2-evidence-rules", "role/step-13", "g14"],
+      "links": ["g2-evidence-rules", "role/step-2", "g14"],
       "source": "Guidelines 2: Evidence rules; Play the user, step 13; Guidelines 14: Pre-submission checklist"
     },
     {
@@ -1292,7 +1292,7 @@
       "phrasings": ["conversation checklist", "check before submitting", "pre-submission turn 1", "what to check before submit", "final check conversation"],
       "tags": ["checklist", "before submitting", "turn 1", "next steps", "spelling"],
       "answer": "From the pre-submission checklist:\n- **Nothing of yours above Turn 1** in any chat.\n- **Turn 1 exactly as given**, sent once, without the English reference line.\n- **Every next step followed** until the user goal was met, not just Turn 1.\n- **Every question answered**, the task account connected when asked (or a file asked for), every refusal reacted to.\n- **Locale spelling** in every turn.\n- **The same files** for every model, with no real personal data.\n- **No messages after the end**, apart from asking for Muse's copy or the PDF.",
-      "links": ["g14", "checklist", "role/step-13"],
+      "links": ["g14", "checklist", "role/step-2"],
       "source": "Guidelines 14: Pre-submission checklist"
     },
     {
@@ -1302,7 +1302,7 @@
       "phrasings": ["extra turns", "my own questions", "follow-up questions", "fill the turn count", "can i ask extra questions", "more turns than steps"],
       "tags": ["follow-ups", "extra turns", "clarify", "turn count"],
       "answer": "Yes. A task can ask for more turns than it has next steps (for example 3 steps but about 8 turns), so you add **follow-ups a real user would ask**. Each one is a turn. Keep them natural, first-person and in your locale's spelling, and don't use them to steer the chat around the rubric.",
-      "links": ["role/step-3", "g2-rules-for-carrying-on-the-conversation"],
+      "links": ["role/step-2", "g2-rules-for-carrying-on-the-conversation"],
       "source": "Play the user, step 3; Guidelines 2: Rules for carrying on the conversation"
     },
     {
@@ -3105,7 +3105,7 @@
       "phrasings": ["steer conversation to rubric", "lead model to pass rubric", "i know the rubric already", "rubric from earlier attempt", "ask model to meet criteria", "guide chat towards rubric", "should i steer the conversation so the model meets the rubric", "steer for the rubric", "guide the model to the rubric", "rubric during the conversation", "make the model pass the rubric", "see the rubric before the chat"],
       "tags": ["rubric", "conversation", "steering", "natural flow", "steer", "natural conversation"],
       "answer": "No. Don't steer the chat around the rubric. Carry out the conversation naturally, following the next steps towards the user goal, and score the rubric afterwards, in the Rubric Rating step. This holds even if you already know the criteria, for example from an earlier attempt.",
-      "links": ["g2-rules-for-carrying-on-the-conversation", "rubric/step-1", "role/step-10"],
+      "links": ["g2-rules-for-carrying-on-the-conversation", "rubric/step-1", "role/step-2"],
       "source": "Guidelines 2: Reading your task (The rubric) and Rules for carrying on the conversation; Rubric guide, step 1"
     },
     {

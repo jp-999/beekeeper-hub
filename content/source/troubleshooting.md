@@ -6,7 +6,7 @@
   [text](/troubleshooting/#-conversation-link-and-pdf/muse-get-a-shareable-link).
   A "### Common questions" heading is shown big and in colour; under it write each one as two
   lines, "**Question:** ..." then "**Answer:** ...", as plain text (keep the boxes for notes).
-  They are numbered 1, 2, 3 on the page. [text](/role/#step-14) opens a guide at a step.
+  They are numbered 1, 2, 3 on the page. [text](/role/#step-3) opens a guide at a step.
   A ```flow block draws the flow chart, one box per line: "start:", then each "agent Name" with
   its own indented "ask:", "yes:" and "no:" (a "stop:" indented under one of them is a warning
   on that track; an agent with only a "no:" has no question: that box is shown on its own, with no Yes or No label, as for Agent Gemini and Dots), then the shared "step:" with
@@ -24,7 +24,7 @@
 
 > [!WARNING]
 > **Warning! Check that the conversation is really finished.**
-> All next steps done and the user goal met. If the agent's last message asks you a follow-up question, even after the goal is met, you still need to answer it. More in [Play the user: before you stop](/role/#step-14).
+> All next steps done and the user goal met. If the agent's last message asks you a follow-up question, even after the goal is met, you still need to answer it. More in [Play the user: the game ends on it](/role/#step-2).
 
 At the end of the task, each agent needs two things: what goes in the **Conversation Link** field, and the **PDF** of the full conversation. Find your agent:
 

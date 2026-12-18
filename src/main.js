@@ -81,7 +81,7 @@
     const r = parse();
     const page = P[r.id];
     const st = /^step-(\d+)$/.exec(r.anchor), gd = D.guides[r.id];
-    if (st && gd && gd.steps) { BH.state.pos[r.id] = Math.min(gd.steps.length, +st[1]) - 1; BH.state.pref.all = false; BH.save(); r.anchor = ''; }
+    if (st && gd && gd.steps) { BH.jump = Math.min(gd.steps.length, +st[1]) - 1; BH.state.pos[r.id] = Math.min(gd.steps.length, +st[1]) - 1; BH.state.pref.all = false; BH.save(); r.anchor = ''; }
     const view = BH.$('#view');
     const host = doc.createElement('div');
     host.className = 'page' + (page.wide || /^(home|videos|qc|tags|common-errors)$/.test(r.id) ? ' wide' : '');
@@ -207,6 +207,11 @@
     BH.faqFocus = true;
     root.location.hash = 'faq';
   };
+  /* Play the user: the game's buttons. */
+  doc.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('.game [data-g]');
+    if (b && !b.disabled) BH.gamePick(b.closest('.game'), b.getAttribute('data-g'));
+  });
   doc.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('[data-faq-open]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;

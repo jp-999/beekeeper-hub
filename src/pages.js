@@ -64,9 +64,24 @@
       title: g.title, nav: { role: 'Play the user', record: 'Record the conversation', satisfaction: 'Satisfaction & issues', rubric: 'Rubric', 'country-fit': 'Country fit', ranking: 'Ranking & SxS', 'hive-tool': 'Hive Tool' }[id],
       group: g.group, icon: g.icon, summary: g.summary, wide: id === 'role',
       render(host) {
-        host.innerHTML = head(this, `<span class="chip amber">${I('list', 14)} ${g.steps.length} steps</span><span class="chip">${I('clock', 14)} ${g.minutes} min</span>`) + short(g.inShort);
+        host.innerHTML = head(this, `${id === 'role' ? '' : `<span class="chip amber">${I('list', 14)} ${g.steps.length} steps</span>`}<span class="chip">${I('clock', 14)} ${g.minutes} min</span>`) + short(g.inShort);
         if (g.flow) BH.flow(host, id, g.flow);
-        if (id === 'role') BH.stepper(host, id, g.steps, (s, i) => BH.stepHtml(s, i, g.steps.length, true), { lead: true, end: nextCard(g.next) });
+        if (id === 'role') {
+          /* One page, no Next or Back: the explanation, then the game. The way on appears once the game is won. */
+          const won = () => !!(BH.state.won || {})[id];
+          host.insertAdjacentHTML('beforeend', `<div class="solo">${g.steps.map((s, i) => BH.stepHtml(s, i, g.steps.length, !!s.bare)).join('')}<div class="solo-next"></div></div>`);
+          /* The way on is there but cannot be pressed by mistake: Go works once the game is won, or after "Skip the game". */
+          const gate = () => { BH.$('.solo-next', host).innerHTML = won()
+            ? nextCard(g.next)
+            : `<div class="next-card locked"><span><b>Next:</b> ${esc(g.next.label)}<small>Finish the game to continue.</small></span><span class="solo-acts"><button type="button" class="solo-skip" data-skip>Skip the game</button><button type="button" class="btn pri" disabled>Go ${I('arrow', 18)}</button></span></div>`; };
+          const open = () => { BH.state.won = BH.state.won || {}; BH.state.won[id] = true; BH.save(); gate(); };
+          gate();
+          host.addEventListener('click', (e) => { if (e.target.closest('[data-skip]')) { open(); const go = BH.$('.solo-next a.btn', host); if (go) go.focus(); } });
+          BH.enhance(host);
+          host.addEventListener('bh:won', open);
+          const j = BH.jump; BH.jump = null;
+          if (j > 0) root.requestAnimationFrame(() => { const el = BH.$(`.solo [data-step="${j}"]`, host); if (el) el.scrollIntoView({ block: 'start' }); });
+        }
         else BH.stepper(host, id, g.steps, BH.stepHtml);
         if (g.video) host.insertAdjacentHTML('beforeend', `<h2 class="sec-h">Watch it</h2>${BH.video(BH.videoById(g.video))}`);
         if (id === 'hive-tool') {

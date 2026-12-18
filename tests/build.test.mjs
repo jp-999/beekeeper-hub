@@ -221,6 +221,40 @@ const faqWin = { BH: { data, esc: (s) => String(s == null ? '' : s).replace(/[&<
 vm.runInNewContext(readFileSync(join(ROOT, 'src/faq.js'), 'utf8'), { window: faqWin });
 const ENG = faqWin.BH.faqEngine, FAQ = faqWin.BH.faq;
 
+test('Play the user: a real chat you play, one rule per level, and the game can be won', () => {
+  const g = data.guides.role, kinds = g.steps.map((s) => s.visual.kind);
+  assert.deepEqual(kinds, ['ingredients', 'game'], 'one page: what a task gives you, then the game');
+  assert.deepEqual(g.steps[0].visual.always.map((x) => x[0]), ['start', 'step', 'goal', 'length'], 'explained in order: what you must do, where it ends, how long');
+  const game = g.steps[1].visual, card = game.task;
+  /* levels: numbered in order, each starts at a later turn, the first at turn 1; each move is unlocked by a level that exists */
+  assert.deepEqual(game.levels.map((l) => l.n), game.levels.map((_, i) => i + 1));
+  assert.ok(game.levels[0].from === 0 && game.levels.every((l, i) => l.title && l.rule && (!i || l.from > game.levels[i - 1].from) && l.from < game.rounds.length));
+  const levelOf = (r) => game.levels.filter((l) => l.from <= r).pop().n;
+  assert.ok(game.levels.find((l) => l.show === 'steps').n <= levelOf(game.rounds.findIndex((r) => r.block)), 'the next steps are revealed before the first one is inserted');
+  assert.ok(card.turn1 && card.goal && card.artifact && card.steps.length === 3 && card.steps.every((s) => /^The user may /.test(s.as) && s.say && !/user/i.test(s.say)), 'steps are written about the user, and said as the user');
+  assert.deepEqual(game.blocks.map((b) => b.say), card.steps.map((s) => s.say), 'the blocks are the card’s steps, in your words');
+  const right = (r) => r.ways.filter((w) => w.ok);
+  assert.deepEqual(right(game.rounds[0])[0].say, [card.turn1], 'Turn 1 is sent exactly as the card gives it');
+  /* every turn is a real choice of messages: one right, each other with the reason it is wrong */
+  for (const r of game.rounds) {
+    assert.ok(r.name && r.why && (r.model || r.empty), `turn ${r.turn}: a model reply, and the reason shown after you send`);
+    assert.ok(r.ways.length === 3 && right(r).length === 1 && r.ways.every((w) => w.say[0] && (w.ok || w.no)), `turn ${r.turn}: three messages, one right, the others say why not`);
+    if (r.block) assert.equal(right(r)[0].say.length, 2, `turn ${r.turn}: a step is said as an answer, then the step`);
+  }
+  assert.ok(game.rounds.slice(1).every((r) => r.model.length > 40), 'the model replies read like real replies, not one-liners');
+  assert.ok(game.rounds.some((r) => r.ways.some((w) => /^The user may /.test(w.say[0]) && w.kind === 'hard')), 'pasting the task wording is one of the wrong messages');
+  assert.deepEqual(game.rounds.filter((r) => r.block).map((r) => r.block), game.blocks.map((b) => b.id), 'every step is inserted once, in order');
+  assert.deepEqual(game.rounds.map((r) => r.turn), game.rounds.map((_, i) => i + 1));
+  /* the last step is not the goal: the document is asked for in a turn of its own, after every step */
+  const ask = game.rounds.findIndex((r) => r.name === 'Ask for the goal'), lastStep = game.rounds.map((r) => !!r.block).lastIndexOf(true);
+  assert.ok(ask === lastStep + 1 && !game.rounds[ask].block && !/document|plan/i.test(card.steps.map((x) => x.as + x.say).join(' ')), 'no next step repeats the goal');
+  /* the drift breaks two things, and the right push back names both */
+  const drift = game.rounds.find((r) => r.name === 'Push back'), back = drift.ways.find((w) => w.ok).say.join(' ');
+  assert.ok(/\$9\d\d/.test(drift.model) && /far/.test(back) && /\$600/.test(back) && drift.ways.some((w) => !w.ok && /budget/.test(w.no)), 'the push back answers the distance and the budget');
+  for (const m of ['Push back', 'Reinforce', 'Close']) assert.ok(game.rounds.filter((r) => r.name === m).length === 1 && game.levels.some((l) => l.unlock === m), m);
+  assert.ok(String(game.rounds.length) === card.turns && game.end.done.length === 4);
+});
+
 test('Quick-Self Help: it has its own page first in Troubleshooting, and every example under the box finds an answer', () => {
   assert.ok(Array.isArray(data.faq.examples) && data.faq.examples.length >= 3, 'content/faq.json has examples for the "Try one" row');
   for (const x of data.faq.examples) {

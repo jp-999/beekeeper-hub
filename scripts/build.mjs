@@ -65,7 +65,7 @@ function linkTo(href, page) {
       const [issue, part] = p[2].split('/');
       return { route: 'troubleshooting/' + slug(issue), anchor: part ? slug(part) : '' };
     }
-    /* A guide's step: /role/#step-14 opens it there. */
+    /* A guide's step: /role/#step-3 opens it there. */
     if (PATHS[path] && guides[PATHS[path]] && /^step-\d+$/.test(p[2] || '')) return { route: `${PATHS[path]}/${p[2]}` };
     if (PATHS[path]) return { route: PATHS[path], anchor: p[2] && PATHS[path] !== 'videos' ? slug(p[2]) : '' };
     warnings.push(`${page}: unknown hub path ${href}`);
