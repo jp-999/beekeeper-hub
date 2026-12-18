@@ -1,10 +1,13 @@
-/* Beekeeper Hub · layout, routes (#page or #page with a section), search. */
+/* Beekeeper Hub · layout, navigation (a rail of sections on a computer, a bottom bar and a menu sheet on a phone),
+   routes (#page or #page with a section), search. */
 (function (root) {
   'use strict';
   const BH = root.BH, esc = BH.esc, I = BH.icon, D = BH.data, doc = root.document;
   const P = BH.PAGES;
   const groupOf = (id) => BH.GROUPS.filter((g) => g.pages.indexOf(id) >= 0 || (P[id] && P[id].group === g.id))[0] || BH.GROUPS[0];
   const navName = (id) => (P[id] && (P[id].nav || P[id].title)) || id;
+  /* A menu item that stands for another page (the Start menu's "Outlier platform" opens Onboarding). */
+  const hrefOf = (id) => '#' + ((P[id] && P[id].go) || id);
 
   /* ---------- the frame ---------- */
   const app = BH.$('#app');
@@ -13,7 +16,7 @@
     <header class="top"><div class="top-in">
       <a class="brand" href="#home" aria-label="Beekeeper Hub, home">${BH.logo()}<span>Beekeeper Hub</span></a>
       <div class="top-search" role="search">${I('search', 20)}<input id="q" type="search" placeholder="Search the hub" aria-label="Search the hub" autocomplete="off" aria-controls="sr" aria-expanded="false"><kbd>/</kbd><div class="sr" id="sr" role="listbox" hidden></div></div>
-      ${D.faq && D.faq.entries.length ? `<a class="btn pri top-faq" href="#troubleshooting" data-faq-open title="FAQ: type your problem, get the answer (press ?)" aria-label="FAQ: type your problem and get the answer">${I('faq', 19)}<span>FAQ</span></a>` : ''}
+      ${D.faq && D.faq.entries.length ? `<a class="btn pri top-faq" href="#troubleshooting" data-faq-open title="FAQ: type your problem, get the answer (or press Ctrl+F on any page)" aria-label="FAQ: type your problem and get the answer">${I('faq', 19)}<span>FAQ</span></a>` : ''}
       <nav class="top-links" aria-label="Quick links">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn ghost') : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</nav>
       <button class="theme-btn" id="theme" type="button">${I('moon', 20).replace('<svg ', '<svg class="ic-moon" ')}${I('sun', 20).replace('<svg ', '<svg class="ic-sun" ')}</button>
     </div></header>
@@ -25,10 +28,75 @@
       </main>
     </div>
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>`;
+  const track = (type, info) => { if (BH.track) BH.track(type, info); };
   function fmtDate(s) { const d = new Date(s + 'T12:00:00'); return isNaN(d) ? s : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
 
-  BH.$('#rail').innerHTML = BH.GROUPS.map((g) => `<div class="rail-h">${esc(g.label)}</div>` + g.pages.map((id) => `<a class="nav-a" href="#${id}" data-page="${id}">${I(P[id].icon, 19)}<span>${esc(navName(id))}</span></a>`).join('')).join('') +
-    `<p class="rail-foot">${I('bulb', 14)} Press <b>/</b> to search the whole hub${D.faq && D.faq.entries.length ? ', or <b>?</b> to ask the FAQ' : ''}.</p>`;
+  /* ---------- the sections ----------
+     Home, then Onboarding and Troubleshooting always open and lit; Start, Task, Rate, Quality and Help are menus that
+     slide open, one at a time. The section of the page you are on opens by itself. The same tree is the phone's menu. */
+  const item = (g, id, k) => {
+    const p = P[id];
+    if (!p) return '';
+    const lead = g.id === 'onboarding' ? `<span class="nav-n">${k}</span>` : id === 'troubleshooting' ? `<span class="nav-spark">${I('sparkle', 18)}</span>` : I(p.icon, 19);
+    return `<a class="nav-a${p.go ? ' nav-go' : ''}" href="${hrefOf(id)}" data-page="${id}" style="--k:${k}">${lead}<span>${esc(navName(id))}</span>${p.go ? `<small class="nav-hint" title="Opens ${esc(navName(p.go))}">${I('arrow', 13)}<span class="sr-only">Opens ${esc(navName(p.go))}</span></small>` : ''}</a>`;
+  };
+  const tree = (where) => BH.GROUPS.map((g) => {
+    if (g.solo) return `<a class="nav-a nav-solo" href="#${g.pages[0]}" data-page="${g.pages[0]}">${I(g.icon, 19)}<span>${esc(g.label)}</span></a>`;
+    const list = g.pages.filter((id) => !(g.open && id === g.id && g.id === 'onboarding'));
+    const items = list.map((id, k) => item(g, id, k + 1)).join('');
+    if (g.open) return `<section class="nav-open nav-${g.id}" data-group="${g.id}"><a class="nav-oh" href="#${g.pages[0]}"${g.id === 'onboarding' ? ' data-page="onboarding"' : ''}>${I(g.icon, 18)}<span>${esc(g.label)}</span>${g.badge ? `<em>${esc(g.badge)}</em>` : ''}</a><div class="nav-list">${items}</div></section>`;
+    return `<section class="nav-g" data-group="${g.id}"><button type="button" class="nav-gh" aria-expanded="false" aria-controls="${where}-${g.id}">${I(g.icon, 19)}<span>${esc(g.label)}</span><span class="nav-count" aria-label="${list.length} pages">${list.length}</span><i class="nav-chev" aria-hidden="true">${I('chev', 16)}</i></button><div class="nav-sub" id="${where}-${g.id}" inert><div class="nav-sub-in">${items}</div></div></section>`;
+  }).join('');
+  const rail = BH.$('#rail');
+  rail.innerHTML = tree('rail') + `<p class="rail-foot">${I('bulb', 14)} Press <b>/</b> to search the whole hub${D.faq && D.faq.entries.length ? ', or <b>Ctrl+F</b> for Quick-Self Help' : ''}.</p>`;
+  /* One menu open at a time: opening one folds the others. */
+  const setOpen = (box, gid) => BH.$$('.nav-g', box).forEach((sec) => {
+    const on = sec.getAttribute('data-group') === gid, sub = BH.$('.nav-sub', sec);
+    BH.$('.nav-gh', sec).setAttribute('aria-expanded', String(on));
+    sec.classList.toggle('open', on);
+    if (on) sub.removeAttribute('inert'); else sub.setAttribute('inert', '');
+  });
+  const menus = (box) => box.addEventListener('click', (e) => {
+    const b = e.target.closest('.nav-gh');
+    if (!b) return;
+    const gid = b.closest('.nav-g').getAttribute('data-group'), opening = b.getAttribute('aria-expanded') !== 'true';
+    setOpen(box, opening ? gid : '');
+    if (opening) track('section', { section: gid });
+  });
+  menus(rail);
+
+  /* ---------- the phone's menu: every section, sliding up from the bottom bar ---------- */
+  const sheet = doc.createElement('dialog');
+  sheet.id = 'menu'; sheet.className = 'menu-sheet'; sheet.setAttribute('aria-label', 'Menu');
+  sheet.innerHTML = `<div class="ms-panel"><div class="ms-grab" aria-hidden="true"></div>
+    <div class="ms-h"><span class="ms-brand">${BH.logo()}<b>Beekeeper Hub</b></span><button type="button" class="ms-x" aria-label="Close the menu">${I('x', 20)}</button></div>
+    <nav class="ms-nav" aria-label="Hub sections">${tree('sheet')}</nav>
+    <div class="ms-quick">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn') : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</div></div>`;
+  doc.body.appendChild(sheet);
+  const sheetNav = BH.$('.ms-nav', sheet);
+  menus(sheetNav);
+  let sheetT = 0;
+  const closeSheet = () => {
+    if (!sheet.open) return;
+    sheet.classList.remove('open');
+    clearTimeout(sheetT);
+    sheetT = setTimeout(() => { sheet.close(); const m = BH.$('#tabs [data-tab="menu"]'); if (m && !doc.activeElement.closest('#view')) m.focus({ preventScroll: true }); }, BH.reduced() ? 0 : 260);
+  };
+  const openSheet = () => {
+    clearTimeout(sheetT);
+    setOpen(sheetNav, curGroup && !curGroup.open && !curGroup.solo ? curGroup.id : '');
+    if (!sheet.open) sheet.showModal();
+    root.requestAnimationFrame(() => root.requestAnimationFrame(() => sheet.classList.add('open')));
+    const cur = BH.$('[aria-current="page"]', sheetNav);
+    if (cur) cur.scrollIntoView({ block: 'center' });
+    track('section', { section: 'menu' });
+  };
+  BH.menu = { open: openSheet, close: closeSheet, isOpen: () => sheet.open };
+  sheet.addEventListener('cancel', (e) => { e.preventDefault(); closeSheet(); });
+  sheet.addEventListener('click', (e) => {
+    if (e.target === sheet || e.target.closest('.ms-x')) { closeSheet(); return; }
+    if (e.target.closest('a[href^="#"]')) setTimeout(closeSheet, 10);
+  });
   /* ---------- light and dark ---------- */
   const tb = BH.$('#theme');
   const paintTheme = () => {
@@ -52,50 +120,109 @@
       { duration: 560, easing: 'cubic-bezier(.2, .8, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
   });
 
-  BH.$('#tabs').innerHTML = BH.GROUPS.map((g) => `<a href="#${g.pages[0]}" data-group="${g.id}">${I(g.icon, 22)}<span>${esc(g.label)}</span></a>`).join('');
+  /* The phone's bottom bar: Home, Onboarding, Quick-Self Help, and the menu with everything else. */
+  BH.$('#tabs').innerHTML = `<a href="#home" data-tab="home">${I('home', 22)}<span>Home</span></a>
+    <a href="#onboarding" data-tab="onboarding">${I('flag', 22)}<span>Onboarding</span></a>
+    ${D.faq && D.faq.entries.length ? `<a href="#troubleshooting" data-tab="troubleshooting" data-faq-open class="tab-qh"><span class="tab-qh-ic">${I('sparkle', 22)}</span><span>Quick help</span></a>` : `<a href="#troubleshooting" data-tab="troubleshooting">${I('tool', 22)}<span>Troubleshooting</span></a>`}
+    <button type="button" data-tab="menu" aria-haspopup="dialog" aria-controls="menu">${I('menu', 22)}<span>Menu</span></button>`;
+  BH.$('#tabs [data-tab="menu"]').addEventListener('click', () => (sheet.open ? closeSheet() : openSheet()));
 
   /* ---------- routes ---------- */
   function parse() {
-    const h = decodeURIComponent((root.location.hash || '').replace(/^#\/?/, ''));
+    let h = decodeURIComponent((root.location.hash || '').replace(/^#\/?/, ''));
+    /* Quick-Self Help lives at #troubleshooting: #faq and #faq/faq-<id> (another name for it) open it there. */
+    const fq = /^faq(?:\/(.+))?$/.exec(h);
+    if (fq) { h = 'troubleshooting' + (fq[1] ? '/' + fq[1] : ''); try { root.history.replaceState(null, '', '#' + h); } catch (e) { /* keep going */ } }
+    /* An address that moved (the Dec 2026 reorganisation, or a page switched off) opens its new place, and the
+       address bar shows the new address. */
+    const mv = D.moved || BH.ALIAS || {}, pg = h.split('/')[0];
+    const to = Object.prototype.hasOwnProperty.call(mv, h) ? mv[h] : Object.prototype.hasOwnProperty.call(mv, pg) ? mv[pg] : '';
+    if (to) { h = to; try { root.history.replaceState(null, '', '#' + to); } catch (e) { /* a sandboxed frame: keep going */ } }
     const g = /^g(\d{1,2})(?:-(.+))?$/.exec(h);
     if (g && P['g' + g[1]]) return { id: 'g' + g[1], anchor: g[2] || '' };
     if (P[h]) return { id: h, anchor: '' };
-    /* An address that moved: a page switched off opens the page that replaces it. */
-    const al = BH.ALIAS && BH.ALIAS[h.split('/')[0]];
-    if (al && P[al]) return { id: al, anchor: '' };
-    /* A link to a part of a page: #troubleshooting/-resetting-an-agent, or #record/step-6 for a guide's step. */
+    /* A link to a part of a page: #link-pdf/muse, or #record/step-6 for a guide's step. */
     const s = /^([\w-]+)\/(.+)$/.exec(h);
     if (s && P[s[1]]) return { id: s[1], anchor: s[2] };
     return { id: 'home', anchor: '' };
   }
-  let pendingAnchor = '', last = '';
+  let pendingAnchor = '', last = '', curGroup = null;
   BH.route = (keepScroll) => {
     const r = parse();
     const page = P[r.id];
     const st = /^step-(\d+)$/.exec(r.anchor), gd = D.guides[r.id];
-    if (st && gd && gd.steps) { BH.state.pos[r.id] = Math.min(gd.steps.length, +st[1]) - 1; BH.state.pref.all = false; BH.save(); r.anchor = ''; }
+    if (st && gd && gd.steps) { BH.jump = Math.min(gd.steps.length, +st[1]) - 1; BH.state.pos[r.id] = Math.min(gd.steps.length, +st[1]) - 1; BH.state.pref.all = false; BH.save(); r.anchor = ''; }
     const view = BH.$('#view');
     const host = doc.createElement('div');
-    host.className = 'page' + (/^(home|videos|qc|tags|common-errors)$/.test(r.id) ? ' wide' : '');
+    host.className = 'page' + (page.wide || /^(home|videos|qc|tags|common-errors)$/.test(r.id) ? ' wide' : '');
     view.replaceChildren(host);
     const y = root.scrollY;
     BH.anchor = r.anchor || pendingAnchor;
     if (last && last !== r.id) BH.prevPage = last;
     page.render(host);
+    if (BH.track && BH.track.votes && !/^(home|feedback)$/.test(r.id)) host.insertAdjacentHTML('beforeend', helpful());
     BH.enhance(host);
     BH.$$('[data-chk-count]', host).forEach(BH.count);
     doc.title = r.id === 'home' ? 'Beekeeper Hub' : `${page.title} · Beekeeper Hub`;
     const navId = page.navAs || r.id, grp = groupOf(navId);
-    BH.$$('#rail [data-page]').forEach((a) => { if (a.getAttribute('data-page') === navId) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    BH.$$('#tabs [data-group]').forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('data-group') === grp.id)));
-    BH.$('#chips').innerHTML = grp.pages.map((id) => `<a href="#${id}"${id === navId ? ' aria-current="page"' : ''}>${esc(navName(id))}</a>`).join('');
+    curGroup = grp;
+    BH.$$('#rail [data-page], #menu [data-page]').forEach((a) => { if (a.getAttribute('data-page') === navId) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    BH.$$('#rail .nav-open, #menu .nav-open').forEach((sec) => sec.classList.toggle('here', sec.getAttribute('data-group') === grp.id));
+    if (!grp.open && !grp.solo) { setOpen(rail, grp.id); setOpen(sheetNav, grp.id); }
+    const tab = grp.solo || grp.open ? grp.id : 'menu';
+    BH.$$('#tabs [data-tab]').forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('data-tab') === tab)));
+    /* On a phone, the pages of this section sit in a row of chips at the top (Home has none). */
+    const chips = grp.solo ? '' : grp.pages.map((id, k) => `<a href="${hrefOf(id)}"${id === navId ? ' aria-current="page"' : ''}>${grp.id === 'onboarding' && k ? `<b>${k}</b> ` : ''}${esc(navName(id))}</a>`).join('');
+    BH.$('#chips').innerHTML = chips;
+    doc.documentElement.classList.toggle('no-chips', !chips);
     const cur = BH.$('#chips [aria-current]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+    const railCur = BH.$('#rail [aria-current="page"]');
+    if (railCur) { const rr = rail.getBoundingClientRect(), ar = railCur.getBoundingClientRect(); if (ar.top < rr.top || ar.bottom > rr.bottom) railCur.scrollIntoView({ block: 'nearest' }); }
+    if (r.id !== last || r.anchor) track('page', { section: grp.id, page: r.id, part: r.anchor || '' });
     const anchor = r.anchor || pendingAnchor; pendingAnchor = '';
     if (anchor) setTimeout(() => goAnchor(host, anchor), 30);
     else if (keepScroll) root.scrollTo(0, y);
     else if (last !== r.id) root.scrollTo(0, 0);
     last = r.id;
   };
+  /* "Was this page helpful?": only where the hub can really send it (the team's private sheet, nothing else), so not
+     in the Claude version. A vote or a comment that doesn't go says so, and the words stay. */
+  const HF_SAY = { offline: 'You’re offline, so nothing was sent. Try again once you’re back online.', failed: 'That didn’t go through. Please try again.' };
+  function helpful() {
+    return `<aside class="helpful" aria-label="Was this page helpful?"><span class="hf-q">Was this page helpful?</span>
+      <span class="hf-b"><button type="button" class="btn sm" data-hf="helpful">${I('ok', 16)} Yes</button><button type="button" class="btn sm" data-hf="not helpful">${I('no', 16)} Not really</button></span>
+      <div class="hf-more" hidden><label for="hf-t">What was missing or unclear? <span class="muted">(optional, no names, emails or IDs)</span></label><textarea id="hf-t" rows="2" maxlength="1000"></textarea><button type="button" class="btn sm pri" data-hf-send>${I('arrow', 15)} Send</button></div>
+      <p class="hf-note" role="status" aria-live="polite" hidden></p>
+      <p class="hf-ok" hidden aria-live="polite">${I('ok', 16)} <span>Thanks!</span></p></aside>`;
+  }
+  doc.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-hf], [data-hf-send]');
+    if (!b) return;
+    const box = b.closest('.helpful'), r = parse(), page = (P[r.id] && (P[r.id].navAs || r.id)) || r.id, section = groupOf(page).id;
+    const note = (t) => { const n = BH.$('.hf-note', box); n.textContent = t || ''; n.hidden = !t; };
+    if (b.disabled) return;
+    if (b.hasAttribute('data-hf')) {
+      const v = b.getAttribute('data-hf'), votes = BH.$$('[data-hf]', box);
+      votes.forEach((x) => { x.disabled = true; }); note('');
+      BH.sendFeedback({ source: 'page', page, section, rating: v }).then((res) => {
+        votes.forEach((x) => { x.disabled = false; });
+        if (res !== 'sent') { note(HF_SAY[res] || HF_SAY.failed); return; }
+        BH.$('.hf-b', box).hidden = true; BH.$('.hf-q', box).textContent = v === 'helpful' ? 'Glad it helped.' : 'Thanks for telling us.';
+        BH.$('.hf-more', box).hidden = false;
+        if (v === 'helpful') BH.burst(b, 8);
+      });
+    } else {
+      const t = BH.$('#hf-t', box).value.trim();
+      const close = (said) => { BH.$('.hf-more', box).hidden = true; BH.$('.hf-ok span', box).textContent = said; BH.$('.hf-ok', box).hidden = false; note(''); };
+      if (!t) { close('Thanks!'); return; }
+      b.disabled = true; note('');
+      BH.sendFeedback({ source: 'page', page, section, text: t }).then((res) => {
+        b.disabled = false;
+        if (res !== 'sent') { note(HF_SAY[res] || HF_SAY.failed); return; }
+        close('Thanks, it was sent.');
+      });
+    }
+  });
   function goAnchor(host, a) {
     const el = host.querySelector('#' + CSS.escape(a));
     if (!el) return;
@@ -189,7 +316,8 @@
   });
 
   /* The FAQ button (and the ? key): open the FAQ with its search box ready to type in. */
-  BH.openFaq = () => {
+  BH.openFaq = (via) => {
+    track('qsh_open', { via: via || 'link' });
     if (parse().id === 'troubleshooting' && BH.$('#faq-q')) {
       const box = BH.$('.faq-box');
       if (box) box.scrollIntoView({ block: 'center', behavior: BH.reduced() ? 'auto' : 'smooth' });
@@ -199,16 +327,29 @@
     BH.faqFocus = true;
     root.location.hash = 'troubleshooting';
   };
+  /* Play the user: the game's buttons. */
+  doc.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('.game [data-g]');
+    if (b && !b.disabled) BH.gamePick(b.closest('.game'), b.getAttribute('data-g'));
+  });
   doc.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('[data-faq-open]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    BH.openFaq();
+    BH.openFaq(a.classList.contains('top-faq') ? 'header' : a.classList.contains('h-self') ? 'home' : a.closest('#tabs') ? 'tab' : 'link');
   });
   doc.addEventListener('keydown', (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((doc.activeElement || {}).tagName || '');
     if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); q.focus(); }
-    if (e.key === '?' && !typing && !e.ctrlKey && !e.metaKey && BH.faqWidget) { e.preventDefault(); BH.openFaq(); }
+    if (e.key === '?' && !typing && !e.ctrlKey && !e.metaKey && BH.faqWidget) { e.preventDefault(); BH.openFaq('key'); }
+    /* Ctrl+F or ⌘F: Quick-Self Help over the page, in place of the browser's find. Pressed again while it is open, the
+       window closes and the browser's own find opens as usual. */
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'f' || e.key === 'F') && BH.faqSpot) {
+      if (BH.faqSpot.isOpen()) { BH.faqSpot.close(); return; }
+      e.preventDefault();
+      sr.hidden = true;
+      BH.faqSpot.open();
+    }
   });
 
   BH.route(false);

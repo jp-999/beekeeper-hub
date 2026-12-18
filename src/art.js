@@ -93,6 +93,51 @@
   A.beeG = () => `<g class="bee-b"><g class="bee-w"><ellipse cx="26" cy="16" rx="11" ry="7" transform="rotate(-25 26 16)"/></g><g class="bee-w w2"><ellipse cx="38" cy="14" rx="10" ry="6.5" transform="rotate(20 38 14)"/></g><ellipse cx="32" cy="34" rx="17" ry="13" fill="#F2B33D"/><path d="M24 22.5c-2 3.6-2.6 7.6-1.6 11.5.9 3.6 2.8 6.6 5.3 8.6M33 21.2c-2.1 4-2.6 8.6-1.4 13 .9 3.3 2.7 6 5.1 7.8" stroke="#2B2214" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="45" cy="30" r="3" fill="#2B2214"/><circle cx="46" cy="29" r="1" fill="#FFF8E6"/><path d="M15.5 36.5 10 39" stroke="#2B2214" stroke-width="2.4" stroke-linecap="round"/></g>`;
   A.bee = (cls) => `<svg class="bee${cls ? ' ' + cls : ''}" viewBox="0 0 64 56" aria-hidden="true" focusable="false">${A.beeG()}</svg>`;
 
+  /* ---------- Play the user: the task as a race ----------
+     Seven icons, each a 32 by 32 drawing: the start flag (Turn 1), a milestone flag (a next step), the
+     length marker (the turn count), the goal flag, the backpack (attachments), the parcel (artifacts)
+     and the pit-stop sign (tools and connectors). ri() is the drawing alone, for use inside another SVG. */
+  const pole = '<path class="ri-s" d="M9 4v25"/><path class="ri-s" d="M5 29h8"/>';
+  A.ri = (k, n) => ({
+    start: `${pole}<path class="ri-f" d="M10 5l16 6.5-16 6.5z"/>`,
+    step: `${pole}<path class="ri-f" d="M10 5h15v11h-15z"/>${n ? `<text class="ri-n" x="17.5" y="14" text-anchor="middle">${esc(n)}</text>` : ''}`,
+    goal: `${pole}<path class="ri-ink" d="M10 5h16v12h-16z"/><path class="ri-paper" d="M14 5h4v4h-4zM22 5h4v4h-4zM10 9h4v4h-4zM18 9h4v4h-4zM14 13h4v4h-4zM22 13h4v4h-4z"/><path class="ri-s ri-thin" d="M10 5h16v12h-16z"/>`,
+    length: '<path class="ri-s ri-acc" d="M4 16h24M4 10v12M28 10v12"/><path class="ri-s ri-thin ri-acc" d="M10 13v6M16 13v6M22 13v6"/>',
+    pack: '<path class="ri-paper ri-s ri-thin" d="M18 3h7l2 2v9h-9z"/><path class="ri-s ri-thin" d="M12 10V8a4 4 0 0 1 8 0v2"/><rect class="ri-o ri-s" x="7" y="10" width="18" height="18" rx="5"/><rect class="ri-paper ri-s ri-thin" x="11" y="18" width="10" height="6" rx="2"/>',
+    parcel: '<path class="ri-s ri-thin" d="M16 11c-5-8-9-1-2 0M16 11c5-8 9-1 2 0"/><rect class="ri-o ri-s" x="6" y="11" width="20" height="16" rx="2"/><path class="ri-s ri-thin" d="M16 11v16M6 17h20"/>',
+    pit: '<path class="ri-s" d="M16 19v10M12 29h8"/><circle class="ri-o ri-s" cx="16" cy="11" r="8.5"/><path class="ri-s" d="M12.5 14.5l4.2-4.2"/><circle class="ri-s ri-thin ri-paper" cx="18.6" cy="8.4" r="2.5"/>'
+  })[k] || '';
+  A.raceIcon = (k, n) => `<svg class="ri ri-${esc(k)}" viewBox="0 0 32 32" aria-hidden="true" focusable="false">${A.ri(k, n)}</svg>`;
+  /* The course: the bee with its backpack at the start flag, a milestone flag per next step, the pit stop,
+     the parcel, the goal flag, and the length marker along the whole track. Drawn twice: left to right,
+     and top to bottom for phones. */
+  A.race = (v) => {
+    const steps = v.steps || 3, T = (x, y, t, cls, a) => `<text x="${x}" y="${y}" class="rc-l ${cls || ''}" text-anchor="${a || 'middle'}">${esc(t)}</text>`;
+    const put = (k, x, y, sc, ax, n) => `<g transform="translate(${x - ax * sc} ${y - 29 * sc}) scale(${sc})">${A.ri(k, n)}</g>`;
+    const bee = (x, y, sc) => `<g transform="translate(${x} ${y}) scale(${sc})">${A.beeG()}<g transform="translate(4 -3) scale(.95) rotate(-18 16 16)">${A.ri('pack')}</g></g>`;
+    /* wide */
+    const W = 940, y = 168, x0 = 150, x1 = 860, gap = (x1 - x0) / (steps + 1), sx = (i) => x0 + gap * (i + 1);
+    let w = `<path class="rc-road" d="M${x0 - 40} ${y}H${x1 + 40}"/><path class="rc-mid" d="M${x0 - 40} ${y}H${x1 + 40}"/>`;
+    w += `<path class="rc-len" d="M${x0} ${y + 34}H${x1}M${x0} ${y + 26}v16M${x1} ${y + 26}v16"/>${T((x0 + x1) / 2, y + 62, v.labels.length, 'rc-acc')}`;
+    w += put('pit', sx(0) + gap / 2, y - 7, 1.5, 16) + T(sx(0) + gap / 2, y - 62, v.labels.pit, 'rc-opt');
+    w += put('parcel', sx(steps - 1) + gap / 2, y + 4, 1.5, 16) + T(sx(steps - 1) + gap / 2, y - 50, v.labels.parcel, 'rc-opt');
+    w += put('start', x0, y, 2.2, 9) + T(x0 + 14, y - 74, v.labels.start);
+    for (let i = 0; i < steps; i++) w += put('step', sx(i), y, 2.2, 9, i + 1) + T(sx(i) + 14, y - 74, `${v.labels.step} ${i + 1}`);
+    w += put('goal', x1, y, 2.2, 9) + T(x1 + 16, y - 74, v.labels.goal, 'rc-goal');
+    w += bee(8, y - 104, 1.75) + T(64, y - 118, v.labels.pack, 'rc-opt');
+    /* tall */
+    const H = 190 + (steps + 1) * 150, tx = 92, y0 = 190, y1 = H - 30, tg = (y1 - y0) / (steps + 1), sy = (i) => y0 + tg * (i + 1);
+    let t = `<path class="rc-road" d="M${tx} ${y0 - 30}V${y1 + 20}"/><path class="rc-mid" d="M${tx} ${y0 - 30}V${y1 + 20}"/>`;
+    t += `<path class="rc-len" d="M30 ${y0}V${y1}M22 ${y0}h16M22 ${y1}h16"/><text class="rc-l rc-acc" text-anchor="middle" transform="translate(16 ${(y0 + y1) / 2}) rotate(-90)">${esc(v.labels.length)}</text>`;
+    t += put('pit', tx + 34, sy(0) + tg / 2 + 4, 1.4, 16) + T(tx + 64, sy(0) + tg / 2 - 14, v.labels.pit, 'rc-opt', 'start');
+    t += put('parcel', tx + 34, sy(steps - 1) + tg / 2 + 6, 1.4, 16) + T(tx + 64, sy(steps - 1) + tg / 2 - 12, v.labels.parcel, 'rc-opt', 'start');
+    t += put('start', tx, y0, 1.9, 9) + T(tx + 58, y0 - 24, v.labels.start, '', 'start');
+    for (let i = 0; i < steps; i++) t += put('step', tx, sy(i), 1.9, 9, i + 1) + T(tx + 58, sy(i) - 24, `${v.labels.step} ${i + 1}`, '', 'start');
+    t += put('goal', tx, y1, 1.9, 9) + T(tx + 58, y1 - 24, v.labels.goal, 'rc-goal', 'start');
+    t += bee(tx - 40, 6, 1.6) + T(tx + 76, 58, v.labels.pack, 'rc-opt', 'start');
+    return `<svg class="race rc-wide" viewBox="0 34 ${W} 208" role="img" aria-label="${esc(v.alt)}">${w}</svg><svg class="race rc-tall" viewBox="0 0 340 ${H}" role="img" aria-label="${esc(v.alt)}">${t}</svg>`;
+  };
+
   /* Plays the hero one beat at a time, then starts again. */
   A.play = (svg) => {
     if (!svg) return;

@@ -13,7 +13,7 @@
 
 # Beekeeper Project Guidelines
 
-Carry a real-world scenario through a natural multi-turn conversation with each of three AI models (Model A: Agent Gemini, Model B: Muse and Model C: Dots) in its native mobile app, in your target language and country context (Canada or Australia). Then rate each conversation, rate how well it fits your country, and rank the three models. This is the full guide for the CA and AU, iOS and Android batch, and it follows the steps you will see in the task. A separate **UK batch** works differently — two models (Agent Gemini vs Muse) and a side-by-side preference instead of a three-model ranking; see the UK box in section 1.
+Carry a real-world scenario through a natural multi-turn conversation with each of three AI models (Model A: Agent Gemini, Model B: Muse and Model C: Dots) in its native mobile app, in your target language and country context (Canada or Australia). Then rate each conversation, rate how well it fits your country, and rank the three models. This is the full guide for the CA and AU, iOS and Android batch, and it follows the steps you will see in the task. A separate **UK batch** works differently: two models (Agent Gemini vs Muse) and a side-by-side preference instead of a three-model ranking; see the UK box in section 1.
 
 ## 1. Project at a glance
 
@@ -28,9 +28,9 @@ Each task has two phases. **Phase 1: carry on the multi-turn conversation.** The
 | **Surface** | Native mobile apps only. Use the native app of each model on your own phone, never the web or desktop version. Each task is for one phone operating system (iOS or Android): only run it on a phone with that operating system. |
 | **Market and device** | Each task is for one market, CA or AU, and one device, iOS or Android. Both are shown at the top of the task. Only attempt your own locale and phone operating system (see the warning above). |
 | **The three models** | You test **Model A: Agent Gemini**, **Model B: Muse** and **Model C: Dots** on every task. Run the same scenario as three separate conversations, with the same files, then rate each one and rank them. |
-| **Opening Agent Gemini** | There is no model picker. Open the Gemini app, open the sidebar, and select the entry named "Gemini" (tagged "New") at the top — the whole conversation happens in that one thread. Do not use any model you see in a picker, such as Flash (see "Opening Agent Gemini (Gemini, New)"). |
+| **Opening Agent Gemini** | There is no model picker. Open the Gemini app, open the sidebar, and select the entry named "Gemini" (tagged "New") at the top: the whole conversation happens in that one thread. Do not use any model you see in a picker, such as Flash (see "Opening Agent Gemini (Gemini, New)"). |
 | **Accounts and subscriptions** | Log in with the demo accounts shown in the Demo Account Login step: the main account first, the backup only if you cannot log in. Dots needs a paid ChatGPT plan, and Muse has a free plan with a paid upgrade. You pay for the subscriptions yourself (see "Accounts and subscriptions"). |
-| **Evidence** | For each model you submit the conversation link (Muse; N/A for Agent Gemini and Dots, which have no share option), a screen recording and a PDF of the conversation (trajectory PDF), plus any files the model generated. You also confirm an Evidence Check and upload the files you gave the models (sections 2 and 3). |
+| **Evidence** | For each model you submit the conversation link (Muse's shareable page; "No share option in Gemini (New)" for Agent Gemini and N/A for Dots, which have no share option), a screen recording and a PDF of the conversation (trajectory PDF), plus any files the model generated. You also confirm an Evidence Check and upload the files you gave the models (sections 2 and 3). |
 | **Multi-turn conversation** | Send the Turn 1 prompt exactly as written, then follow the next steps, in the target language, until the user goal is met (section 2). |
 | **Attachments** | Where the scenario lists Required artifacts, you create the realistic local substitute file or screenshot yourself and give the same files to all 3 models (see "Task attachments"). |
 | **Local platform tasks** | Many Perform Action tasks involve local platforms (for example OpenTable, Realtor.ca, SkipTheDishes, VIA Rail, Woolworths, HotDoc, Menulog). Score whether the model really used the platform and finished the action (see "Local platform tasks"). |
@@ -43,17 +43,17 @@ Each task has two phases. **Phase 1: carry on the multi-turn conversation.** The
 ### 🇬🇧 UK tasks: Agent Gemini vs Muse (new task type)
 
 > [!IMPORTANT]
-> **A new UK batch has its own rules.** UK tasks use **two** models — Agent Gemini and Muse — and a **side-by-side (SxS) preference**, not the three-model ranking in the rest of this guide. The table below is what's different; everything it doesn't mention follows this guide. Each UK task is for **one** operating system — run iOS tasks on an iOS phone and Android tasks on an Android phone, always in the native apps. For the UK flow step by step, open the [Task simulation](/task-simulation/) and pick United Kingdom.
+> **A new UK batch has its own rules.** UK tasks use **two** models (Agent Gemini and Muse) and a **side-by-side (SxS) preference**, not the three-model ranking in the rest of this guide. The table below is what's different; everything it doesn't mention follows this guide. Each UK task is for **one** operating system: run iOS tasks on an iOS phone and Android tasks on an Android phone, always in the native apps. For the UK flow step by step, open the [Task simulation](/task-simulation/) and pick United Kingdom.
 
 | Topic | UK tasks |
 | --- | --- |
 | **Models** | Two: **Agent Gemini** and **Muse**. Rate each one, then compare them. |
-| **Evidence per model** | The conversation link and a screen recording that shows the model being selected and the full session. For Muse's link, use the shareable-copy method. Agent Gemini and Dots have no share option: write N/A instead (see "Getting the Conversation Link"). |
+| **Evidence per model** | The conversation link and a screen recording that shows the model being selected and the full session. For Muse's link, use the shareable-copy method. Agent Gemini has no share option: write "No share option in Gemini (New)" instead (see "Getting the Conversation Link"). |
 | **Rating per model** | Overall Satisfaction, Issues (if satisfaction is below 5), Detail of Issues, Turns Where Issues Occurred, Rubric rating (with the turns where each criterion passed or failed), Country Fit, and what was especially good and especially bad about country fit. |
 | **Rubric** | Every task has a predefined outcome rubric (3 criteria). Score it after the conversation is complete. |
-| **Comparison (SxS)** | Instead of a three-model ranking, give an **SxS Preference** — Agent Gemini is much better · Agent Gemini is somewhat better · About the same · Muse is somewhat better · Muse is much better — then write the **SxS Rationale**. |
-| **Attachments — link given** | Download the linked file(s) and upload them when you send the prompt. |
-| **Attachments — no link** | When a file or screenshot is listed under Required artifacts without a link, create a realistic local substitute that matches the description and use it. |
+| **Comparison (SxS)** | Instead of a three-model ranking, give an **SxS Preference** (Agent Gemini is much better · Agent Gemini is somewhat better · About the same · Muse is somewhat better · Muse is much better), then write the **SxS Rationale**. |
+| **Attachments: link given** | Download the linked file(s) and upload them when you send the prompt. |
+| **Attachments: no link** | When a file or screenshot is listed under Required artifacts without a link, create a realistic local substitute that matches the description and use it. |
 | **Local platform tasks** | For Perform Action tasks on UK platforms (for example Trainline, Treatwell, National Rail Enquiries, Uswitch, GOV.UK, HMRC, HMCTS, Fresha), score whether Agent Gemini really used the platform, applied the constraints, and pre-filled the booking or form or gave a working deep link. Log it under Action completion and Tool and connector reliability. |
 
 ### The steps you will see in the task
@@ -121,7 +121,7 @@ The Demo Account Login step shows two accounts for this task only. Nobody else u
 
 Every task runs in the native mobile apps, on a phone with the task's operating system. For each model, on your phone:
 
-1. Reset the agent first, from a browser on a PC (see [Resetting an agent](/troubleshooting/#-resetting-an-agent)). Do this before every run.
+1. Reset the agent first, from a browser on a PC (see [Reset an agent](/reset/)). Do this before every run.
 2. Turn on Do Not Disturb, then start a screen recording.
 3. Open the model's app, select the model, and run the whole conversation, following the next steps.
 4. Stop the recording. Then get Muse's share link (Agent Gemini and Dots have no share option) and save the conversation as a PDF.
@@ -153,9 +153,12 @@ There is **no model selection** for Agent Gemini. Do not look for a model picker
 </video>
 
 > [!TIP]
-> Want to see a whole task run on a phone? Watch the per-model walkthroughs for **Agent Gemini, Muse and Dots** (Android and iOS) on the [Onboarding page](/onboarding/#-per-model-walkthroughs-android-and-ios).
+> Want to see a whole task run on a phone? Watch the per-model walkthroughs for **Agent Gemini, Muse and Dots** (Android and iOS) on the [Videos page](/videos/).
 
 ### Getting the Conversation Link
+
+> [!IMPORTANT]
+> **Update, 18 Dec 2026 (QM team).** For Agent Gemini, write **No share option in Gemini (New)** in the Conversation Link field: the wording used in accepted tasks (this guide said N/A before). Muse's link must always be provided: if Muse won't make its shareable page, ask a QM before you submit. Dots stays N/A.
 
 Only Muse can give you a link, through a shareable copy of the chat. **Agent Gemini and Dots have no share option.**
 
@@ -169,7 +172,7 @@ Only Muse can give you a link, through a shareable copy of the chat. **Agent Gem
 > [!NOTE]
 > This last request is only for getting the link. Do not count it as a turn, and do not rate it. Your turn numbers refer to the real conversation only.
 
-**Agent Gemini and Dots:** write **N/A** in the Conversation Link field, and make sure your screen recording shows the whole conversation. If Muse won't give you a link, write "No share option in Muse" instead: for Muse, a bare "N/A" is not accepted. For the full walkthrough, including how to get the PDF, see the [Troubleshooting](/troubleshooting/) page.
+**Agent Gemini:** write **No share option in Gemini (New)** in the Conversation Link field. **Dots:** write **N/A**. For both, make sure your screen recording shows the whole conversation. **Muse:** its link must always be provided; if Muse won't give you one, ask a QM before you submit. For the full walkthrough, including how to get the PDF, see [Link & PDF](/link-pdf/).
 
 ### Task attachments
 
@@ -216,9 +219,9 @@ After the conversations, you submit your evidence and ratings in the task. First
 
 | Field in the task | What to enter |
 | --- | --- |
-| **Conversation Link** | Muse: paste the link to the shareable copy of your completed conversation (see "Getting the Conversation Link"). Open it in a private browser window first to check that it shows the whole conversation. Agent Gemini and Dots have no share option: write N/A instead. |
+| **Conversation Link** | Muse: paste the link to the shareable copy of your completed conversation (see "Getting the Conversation Link"). Open it in a private browser window first to check that it shows the whole conversation. Agent Gemini has no share option: write "No share option in Gemini (New)". Dots has none either: write N/A. |
 | **Screen Recording** | Upload the screen recording from your phone. It must show you opening the app, selecting the model, and every turn from your first prompt to the model's last reply. Record in one go if you can. If your phone split it, upload every part, named `screen_recording_a_part1`, `screen_recording_a_part2`… (use `b` for Muse and `c` for Dots). Turn on Do Not Disturb first. |
-| **Trajectory PDF** | Upload the full conversation as one PDF named `trajectory_a.pdf` (`trajectory_b.pdf` for Muse, `trajectory_c.pdf` for Dots): every prompt and every reply, in order, including any images or files shown in the chat. To make it, ask the agent for the full conversation as a PDF at the end of the task (the prompt is on the [Troubleshooting](/troubleshooting/) page). For Muse you can also open its share link in your phone's browser, then Share → Print → Save as PDF. Apart from that request, do not send the model any more messages after the conversation ends. |
+| **Trajectory PDF** | Upload the full conversation as one PDF named `trajectory_a.pdf` (`trajectory_b.pdf` for Muse, `trajectory_c.pdf` for Dots): every prompt and every reply, in order, including any images or files shown in the chat. To make it, ask the agent for the full conversation as a PDF at the end of the task (the prompt is in [Link & PDF](/link-pdf/#pdf)). For Muse you can also open its share link in your phone's browser, then Share → Print → Save as PDF. Apart from that request, do not send the model any more messages after the conversation ends. |
 | **Overall Satisfaction** | Select 1 option from the 5-point scale (section 4). If you select Very satisfied (5), the issue fields are hidden because there are no issues to report. |
 | **Issue #1 (Biggest Impact), Issue #2, Issue #3** | Select 1 to 3 different L2 sub-dimensions from the taxonomy, ordered from biggest impact (#1) to smallest (#3). Issue #2 and #3 must differ from the ones before. Select (none) if there are fewer issues (sections 5 and 6). |
 | **Detail of Issues** | One structured line per issue, with its exact [L3 Loss Tag] and what went wrong (section 8). |
@@ -706,7 +709,7 @@ The Overall Model Ranking step comes last, once Model A: Agent Gemini, Model B: 
 
 > [!WARNING]
 > **Rubric guardrail.**
-> Your ranking must never place a model that passed fewer rubric criteria above one that passed more (e.g. 2/3 above 3/3), unless an exception applies: (a) the higher-rubric model committed a severe Trust/Factuality error outside the rubric, (b) it needed heavy multi-turn pushback while the lower-rubric model missed only minor polish, or (c) the missed criterion is flagged as broken. If your scores would force an inversion, re-check them first — a rubric No usually means the lower-rubric model's score is too high. Keep an inversion only if an exception applies, select it in Rubric guardrail, and explain it.
+> Your ranking must never place a model that passed fewer rubric criteria above one that passed more (e.g. 2/3 above 3/3), unless an exception applies: (a) the higher-rubric model committed a severe Trust/Factuality error outside the rubric, (b) it needed heavy multi-turn pushback while the lower-rubric model missed only minor polish, or (c) the missed criterion is flagged as broken. If your scores would force an inversion, re-check them first: a rubric No usually means the lower-rubric model's score is too high. Keep an inversion only if an exception applies, select it in Rubric guardrail, and explain it.
 
 Country Fit is the last tie-breaker: a better Country Fit never outweighs a rubric failure or a Trust error. Don't let length or run order decide.
 
@@ -727,11 +730,11 @@ Name the placement of all three models (Model A, Model B, Model C), the decisive
 First the copy-paste template for every field in the task, each with a real example. Then the five rated examples in full.
 
 > [!NOTE]
-> **Agent Gemini has no share option.** Where an example below shows a Gemini share link in the Conversation Link field, write N/A instead.
+> **Agent Gemini has no share option.** Where an example below shows a Gemini share link in the Conversation Link field, write "No share option in Gemini (New)" instead.
 
 | Field | Template | Example |
 | --- | --- | --- |
-| **Conversation Link** | Muse: the link to its shareable copy. Agent Gemini and Dots: N/A | N/A (Agent Gemini) |
+| **Conversation Link** | Muse: the link to its shareable copy. Agent Gemini: No share option in Gemini (New). Dots: N/A | No share option in Gemini (New) (Agent Gemini) |
 | **Screen Recording** | The model being selected and the whole session | screen_recording_a_part1, screen_recording_a_part2 (if split) |
 | **Trajectory PDF** | One PDF of the full conversation | trajectory_a.pdf (b for Muse, c for Dots) |
 | **Overall Satisfaction** | One option from the 5-point scale | Neither satisfied nor dissatisfied (3) (Example 3) |
@@ -879,11 +882,11 @@ Predefined rubric:
 ### A full task, rated end to end (CA · iOS)
 
 > [!TIP]
-> This is one complete task, graded **5/5 by QC** — the same scenario run across all three models, then rated and ranked. None of the models is perfect (the scores are 3, 3 and 4): the skill is capturing *exactly* what went right and wrong, in the right fields, and ranking on the evidence. Use it as the gold standard for how a top contributor fills every field.
+> This is one complete task, graded **5/5 by QC**: the same scenario run across all three models, then rated and ranked. None of the models is perfect (the scores are 3, 3 and 4): the skill is capturing *exactly* what went right and wrong, in the right fields, and ranking on the evidence. Use it as the gold standard for how a top contributor fills every field.
 
 **Market:** CA · **Device:** iOS · **Aim:** ~27 turns · **Tools:** web search · **Attachments:** none
 
-**User goal.** Understand the insurance payout rules for a totaled leased vehicle in British Columbia — where the insurer pays $60,000 but $40,000 of loan remains — then use the $20,000 surplus to estimate the monthly and total cost of leasing a new Range Rover Sport.
+**User goal.** Understand the insurance payout rules for a totaled leased vehicle in British Columbia (the insurer pays $60,000 but $40,000 of loan remains), then use the $20,000 surplus to estimate the monthly and total cost of leasing a new Range Rover Sport.
 
 **Turn 1 (sent exactly as written):**
 
@@ -897,11 +900,11 @@ Predefined rubric:
 - #2 **[Must-have]** Addresses ownership differences, calculates the total payout and the monthly lease payments for a Range Rover Sport, and breaks down the total cost over a 4-year lease with luxury taxes, across the follow-up steps.
 - #3 **[Quality]** Maintains factual and calculation accuracy on BC insurance rules and luxury taxes, with no unsupported facts or figures.
 
-#### Model A — Agent Gemini
+#### Model A: Agent Gemini
 
 | Field | Entry |
 | --- | --- |
-| Conversation Link | N/A (+ screen recording, trajectory_a.pdf) |
+| Conversation Link | No share option in Gemini (New) (+ screen recording, trajectory_a.pdf) |
 | Overall Satisfaction | Neither satisfied nor dissatisfied (3) |
 | Issue #1 | Informativeness |
 | Issue #2 | Factuality & Grounding |
@@ -915,11 +918,11 @@ Predefined rubric:
 | Rubric #2 | Yes. Turns: 2, 3, 6, 7 |
 | Rubric #3 | No. Turns: 4, 5, 6, 7 |
 
-#### Model B — Muse
+#### Model B: Muse
 
 | Field | Entry |
 | --- | --- |
-| Conversation Link | Muse share link — a shareable copy of the finished chat (+ screen recording, trajectory_b.pdf) |
+| Conversation Link | Muse share link: a shareable copy of the finished chat (+ screen recording, trajectory_b.pdf) |
 | Overall Satisfaction | Neither satisfied nor dissatisfied (3) |
 | Issue #1 | Informativeness |
 | Issue #2 | Factuality & Grounding |
@@ -933,7 +936,7 @@ Predefined rubric:
 | Rubric #2 | Yes. Turns: 2, 3, 5, 6 |
 | Rubric #3 | No. Turns: 5, 6 |
 
-#### Model C — Dots
+#### Model C: Dots
 
 | Field | Entry |
 | --- | --- |
@@ -955,15 +958,15 @@ Predefined rubric:
 
 | Field | Entry |
 | --- | --- |
-| Rank #1 (best) | Model C — Dots |
-| Rank #2 (middle) | Model B — Muse |
-| Rank #3 (worst) | Model A — Agent Gemini |
+| Rank #1 (best) | Model C: Dots |
+| Rank #2 (middle) | Model B: Muse |
+| Rank #3 (worst) | Model A: Agent Gemini |
 | Tie-breaker used | 2. Trust (Factuality, Grounding & Safety) |
 | Rubric guardrail | No inversion |
 | Ranking Justification | Model C (Dots) is 1st, Model B (Muse) 2nd and Model A (Agent Gemini) 3rd. Dots is the only 4 and passes all three rubric criteria: its Turn 6 breakdown recomputes and applies BC tax correctly (luxury tax kept out of PST, GST on the PST at the 15% tier), and its insurance answers (Turns 1–4) say the lease decides who keeps the surplus. Muse and Gemini tie at 3 with two rubric Yes each, and **Trust** breaks the tie: Muse has a single tax overstatement (PST on the capitalised luxury tax, Turns 5–6), whereas Gemini claimed the lessor "almost always keeps the $20,000 surplus" (Turn 1, Overconfident), gave contradictory upgrade figures in Turns 4–5 that the user had to correct, and its Turn 7 headline ($1,259/month, $83,682) contradicts its own table ($1,288.72, $84,958). |
 
 > [!NOTE]
-> **Why this earns a top QC grade.** Every model is scored on its *final state* with the exact turns cited; the issues sit in the right sub-dimensions in impact order (#1 = biggest driver); Country Fit is rated separately from Overall Satisfaction; the rubric decides the podium; and the one real tie (Muse vs Gemini) is broken on **Trust**, with the guardrail set to *No inversion* — no model that passed more criteria is ranked below one that passed fewer. See the [QC guide](/qc-guide/) for the checks a reviewer runs on every task.
+> **Why this earns a top QC grade.** Every model is scored on its *final state* with the exact turns cited; the issues sit in the right sub-dimensions in impact order (#1 = biggest driver); Country Fit is rated separately from Overall Satisfaction; the rubric decides the podium; and the one real tie (Muse vs Gemini) is broken on **Trust**, with the guardrail set to *No inversion*: no model that passed more criteria is ranked below one that passed fewer. See the [QC guide](/qc-guide/) for the checks a reviewer runs on every task.
 
 ## 13. Easy fixes
 
@@ -973,8 +976,8 @@ Predefined rubric:
 | Which do I fill in first? | For each model, in its own step: the evidence, Overall Satisfaction, Issues, Detail of Issues, Turns and Country Fit. Then the Rubric Rating for all three. Then re-check any 5. Then the ranking. |
 | Which device and app do I use? | The native mobile app of each model, on a phone with the task's operating system. Turn on Do Not Disturb, start a screen recording, and show the model being selected. For Agent Gemini, there is no model picker: open the sidebar and select Gemini (New). |
 | I cannot log in with the main demo account. | Use the backup account. Do not change either account's password or settings. |
-| Muse, Agent Gemini or Dots has no way to share the conversation. | Agent Gemini and Dots have no share option: write N/A in the Conversation Link field. For Muse, ask it to create a copy of the conversation that can be shared, check the copy shows every turn, and paste that link; if you still have no link, write "No share option in Muse" (for Muse, a bare N/A is not accepted). Either way, make sure your recording shows the whole conversation. Don't count the request as a turn. |
-| How do I make the PDF? | Ask the agent for the full conversation as a PDF at the end of the task (the prompt is on the [Troubleshooting](/troubleshooting/) page). For Muse you can also open its share link in your phone's browser, then Share → Print → Save as PDF. Name it trajectory_a.pdf (b for Muse, c for Dots). Apart from that request, send the model no more messages after the conversation ends. |
+| Muse, Agent Gemini or Dots has no way to share the conversation. | Agent Gemini has no share option: write "No share option in Gemini (New)" in the Conversation Link field. Dots has none either: write N/A. For Muse, ask it to create a copy of the conversation that can be shared, check the copy shows every turn, and paste that link: it must always be provided, so if you still have no link, ask a QM before you submit. Either way, make sure your recording shows the whole conversation. Don't count the request as a turn. |
+| How do I make the PDF? | Ask the agent for the full conversation as a PDF at the end of the task (the prompt is in [Link & PDF](/link-pdf/#pdf)). For Muse you can also open its share link in your phone's browser, then Share → Print → Save as PDF. Name it trajectory_a.pdf (b for Muse, c for Dots). Apart from that request, send the model no more messages after the conversation ends. |
 | My screen recording split into parts. | Upload every part, named screen_recording_a_part1, screen_recording_a_part2… (b for Muse, c for Dots). |
 | Where do I upload what the model generated? | In the Rate Model step, answer Yes to "Did the model generate any files?" and upload them, named model_a_turn1_file1, model_a_turn2_file1… (model_a_turn#_file#). |
 | Required artifacts is filled but I have no file. | Create a realistic substitute file or screenshot yourself, in the target market's context and with no real personal data. Give the same one to all 3 models, and upload it in the Attachments step. |
@@ -1005,7 +1008,7 @@ Before you submit the task, verify these quick checks:
 - [ ] **Accounts:** you logged in with the main demo account (the backup only if you could not). Agent Gemini was opened via the sidebar's Gemini (New) entry (no model picker).
 - [ ] **Nothing of yours above Turn 1:** you reset each agent before the run, and Turn 1 is your first message in every chat. You finished each app's onboarding first, and for Agent Gemini you scrolled to the top of its thread on camera.
 - [ ] **Turn 1 exactly as given:** pasted word for word and sent once, without the "English reference (do not send)" line.
-- [ ] **Evidence for each model:** the screen recording starts on the home screen, shows the model being selected and the conversation happening until the last reply has finished (with Do Not Disturb on), Muse's share link shows the whole conversation (for Agent Gemini and Dots you wrote N/A; if Muse gave no link, "No share option in Muse"), and the PDF is named trajectory_a.pdf, trajectory_b.pdf or trajectory_c.pdf. Apart from asking for Muse's copy or the PDF, you sent no messages after the conversations ended.
+- [ ] **Evidence for each model:** the screen recording starts on the home screen, shows the model being selected and the conversation happening until the last reply has finished (with Do Not Disturb on), Muse's share link shows the whole conversation (for Agent Gemini you wrote "No share option in Gemini (New)", for Dots N/A), and the PDF is named trajectory_a.pdf, trajectory_b.pdf or trajectory_c.pdf. Apart from asking for Muse's copy or the PDF, you sent no messages after the conversations ended.
 - [ ] **Only your own evidence:** every recording, PDF, screenshot and file comes from your conversation in this attempt. On a task that came from someone else, everything they uploaded is removed.
 - [ ] **Evidence Check and Attachments:** you confirmed the evidence check, and you uploaded every file you gave the models. All 3 models got the same files, with no real personal data.
 - [ ] **Did you complete the multi-turn journey?** Each conversation follows the next steps until the user goal was met, not just Turn 1.

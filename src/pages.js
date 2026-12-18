@@ -5,12 +5,18 @@
   const G = (n) => D.guidelines.filter((g) => g.n === n)[0];
   const guide = (id) => D.guides[id];
 
+  /* The hub's sections, in order. Onboarding and Troubleshooting always stay open; the others fold into menus.
+     A section's first page is where its name leads. */
+  const FX = D.fixes || {};
   BH.GROUPS = [
-    { id: 'start', label: 'Start', icon: 'home', pages: ['home', 'start', 'platform', 'videos', 'updates'] },
+    { id: 'home', label: 'Home', icon: 'home', pages: ['home'], solo: true },
+    { id: 'onboarding', label: 'Onboarding', icon: 'flag', pages: ['onboarding', ...(D.onboarding ? D.onboarding.pages.map((x) => x.id) : [])], open: true, badge: 'New here?' },
+    { id: 'start', label: 'Start', icon: 'rocket', pages: ['updates', 'start', 'platform', 'videos'] },
     { id: 'task', label: 'Task', icon: 'task', pages: ['task', 'role', 'record'] },
     { id: 'rate', label: 'Rate', icon: 'star', pages: ['satisfaction', 'rubric', 'country-fit', 'ranking', 'tags'] },
-    { id: 'check', label: 'Check', icon: 'check', pages: ['hive-tool', 'common-errors', 'checklist', 'examples', 'qc'] },
-    { id: 'help', label: 'Help', icon: 'help', pages: ['help', ...(D.ask ? ['ask'] : []), 'troubleshooting', 'guidelines', 'feedback'] }
+    { id: 'quality', label: 'Quality', icon: 'check', pages: ['hive-tool', 'common-errors', 'checklist', 'examples', 'qc'] },
+    { id: 'troubleshooting', label: 'Troubleshooting', icon: 'tool', pages: ['troubleshooting', ...[FX.gemini, FX.reset, FX.link].filter(Boolean).map((x) => x.id)], open: true },
+    { id: 'help', label: 'Help', icon: 'help', pages: ['help', ...(D.ask ? ['ask'] : []), 'guidelines', 'feedback'] }
   ];
 
   const head = (p, extra) => `<header class="ph"><span class="ph-ic">${I(p.icon, 28)}</span><div><h1>${esc(p.title)}</h1>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}${extra ? `<div class="meta">${extra}</div>` : ''}</div></header>`;
@@ -50,17 +56,33 @@
     const g = guide(id);
     return {
       title: g.title, nav: { role: 'Play the user', record: 'Record the conversation', satisfaction: 'Satisfaction & issues', rubric: 'Rubric', 'country-fit': 'Country fit', ranking: 'Ranking & SxS', 'hive-tool': 'Hive Tool' }[id],
-      group: g.group, icon: g.icon, summary: g.summary,
+      group: g.group, icon: g.icon, summary: g.summary, wide: id === 'role',
       render(host) {
-        host.innerHTML = head(this, `<span class="chip amber">${I('list', 14)} ${g.steps.length} steps</span><span class="chip">${I('clock', 14)} ${g.minutes} min</span>`) + short(g.inShort);
+        host.innerHTML = head(this, `${id === 'role' ? '' : `<span class="chip amber">${I('list', 14)} ${g.steps.length} steps</span>`}<span class="chip">${I('clock', 14)} ${g.minutes} min</span>`) + short(g.inShort);
         if (g.flow) BH.flow(host, id, g.flow);
-        BH.stepper(host, id, g.steps, BH.stepHtml);
+        if (id === 'role') {
+          /* One page, no Next or Back: the explanation, then the game. The way on appears once the game is won. */
+          const won = () => !!(BH.state.won || {})[id];
+          host.insertAdjacentHTML('beforeend', `<div class="solo">${g.steps.map((s, i) => BH.stepHtml(s, i, g.steps.length, !!s.bare)).join('')}<div class="solo-next"></div></div>`);
+          /* The way on is there but cannot be pressed by mistake: Go works once the game is won, or after "Skip the game". */
+          const gate = () => { BH.$('.solo-next', host).innerHTML = won()
+            ? nextCard(g.next)
+            : `<div class="next-card locked"><span><b>Next:</b> ${esc(g.next.label)}<small>Finish the game to continue.</small></span><span class="solo-acts"><button type="button" class="solo-skip" data-skip>Skip the game</button><button type="button" class="btn pri" disabled>Go ${I('arrow', 18)}</button></span></div>`; };
+          const open = () => { BH.state.won = BH.state.won || {}; BH.state.won[id] = true; BH.save(); gate(); };
+          gate();
+          host.addEventListener('click', (e) => { if (e.target.closest('[data-skip]')) { open(); const go = BH.$('.solo-next a.btn', host); if (go) go.focus(); } });
+          BH.enhance(host);
+          host.addEventListener('bh:won', open);
+          const j = BH.jump; BH.jump = null;
+          if (j > 0) root.requestAnimationFrame(() => { const el = BH.$(`.solo [data-step="${j}"]`, host); if (el) el.scrollIntoView({ block: 'start' }); });
+        }
+        else BH.stepper(host, id, g.steps, BH.stepHtml);
         if (g.video) host.insertAdjacentHTML('beforeend', `<h2 class="sec-h">Watch it</h2>${BH.video(BH.videoById(g.video))}`);
         if (id === 'hive-tool') {
           const l = BH.link('hiveTool');
           host.insertAdjacentHTML('beforeend', `<div class="next-card"><span><b>Open Hive Tool</b> · it runs in your browser and keeps your drafts there.</span>${l ? BH.ext(l.url, `Open Hive Tool ${I('ext', 16)}`, 'btn pri') : ''}</div>`);
         }
-        host.insertAdjacentHTML('beforeend', nextCard(g.next));
+        if (id !== 'role') host.insertAdjacentHTML('beforeend', nextCard(g.next));
       }
     };
   }
@@ -92,11 +114,12 @@
           <div class="h-copy">
             <h1>Your Beekeeper task, one clear step at a time.</h1>
             <p>Set up, run the chats on your phone, rate, and check, with a video, a picture or an example at every step.</p>
-            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a>${D.ask ? `<a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a>` : ''}${D.faq && D.faq.entries.length ? `<a class="btn big h-self" href="#troubleshooting" data-faq-open aria-label="Quick-Self Help: FAQ & troubleshooting" title="FAQ & troubleshooting: type your problem, get the answer"><span class="h-self-shine" aria-hidden="true"></span>${I('faq', 21)}<span>Quick-Self Help</span><span class="h-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="h-bees" aria-hidden="true"><span class="h-bee b1">${BH.art.bee()}</span><span class="h-bee b2">${BH.art.bee()}</span></span></a>` : ''}</div>
+            <div class="row h-cta"><a class="btn pri big" href="#start">${I('rocket', 20)} Start now</a><a class="btn big" href="#task">${I('task', 20)} I’m doing a task</a>${D.ask ? `<a class="btn big h-ask" href="#ask">${I('flag', 20)} Ask the QM team</a>` : ''}${D.faq && D.faq.entries.length ? `<a class="btn big h-self" href="#troubleshooting" data-faq-open aria-label="Quick-Self Help: FAQ & troubleshooting" title="FAQ & troubleshooting: type your problem, get the answer"><span class="h-self-shine" aria-hidden="true"></span>${I('faq', 21)}<span>Quick-Self Help</span><span class="h-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="h-bees" aria-hidden="true"><span class="h-bee b1">${BH.art.bee()}</span><span class="h-bee b2">${BH.art.bee()}</span></span></a>` : ''}${ht ? `<a class="btn big h-hive" href="${esc(ht.url)}" target="_blank" rel="noopener noreferrer" title="Hive Tool: check every field of your task before you submit"><span class="h-hive-ic">${I('hive', 21)}</span><span>Hive Tool</span>${I('ext', 15)}<span class="sr-only"> (opens in a new tab)</span></a>` : ''}</div>
             <p class="h-sub">${D.faq && D.faq.entries.length ? `<a href="#troubleshooting">${I('search', 16)} Got a problem? Type it, get the answer</a>` : ''}${wr ? BH.ext(wr.url, `${I('meet', 16)} Stuck? Ask a QM live in the War Room`) : ''}</p>
           </div>
           <div class="h-art">${BH.art.hero()}</div>
         </section>
+        ${BH.obCard ? BH.obCard() : ''}
 
         <section class="sec reveal">
           <h2 class="sec-h">How a task works</h2>
@@ -162,8 +185,7 @@
               <label class="jdone"><input type="checkbox" data-step-done="${esc(j.id)}"${done(j.id) ? ' checked' : ''}> Done</label>
             </div>
           </li>`).join('')}</ol>
-        <section class="card ready ${rv}"><div class="sec-row"><h2>Ready for your first task?</h2><span class="chip amber" data-chk-count="ready"></span></div>
-          <ul class="md checklist">${st.ready.map((r, i) => `<li class="chk"><input type="checkbox" data-chk="ready:${i}"><span class="chk-t wide">${esc(r)}</span></li>`).join('')}</ul></section>`;
+        ${st.ready ? `<a class="card ready-go ${rv}" href="#${esc(st.ready.route)}"><span class="ph-ic">${I('check', 24)}</span><span><b>${esc(st.ready.title)}</b><small>${esc(st.ready.text)}</small></span>${I('arrow', 20)}</a>` : ''}`;
       if (from !== count) {
         root.requestAnimationFrame(() => root.requestAnimationFrame(() => {
           const fill = BH.$('.jprog .bar i', host), bee = BH.$('.jprog .bar-bee', host);
@@ -199,10 +221,15 @@
     }
   };
 
+  /* What's new: the newest five open, older updates folded under one line. A link to an older one opens it. */
+  const UPD_SHOWN = 5;
   P.updates = {
     title: 'What’s new', group: 'start', icon: 'news', summary: 'Project updates, newest first.',
     render(host) {
-      host.innerHTML = head(this) + D.updates.map((u, i) => `<article class="card" id="u-${i}"><span class="chip amber">${esc(u.date)}</span><h2 style="margin-top:8px">${esc(u.title)}</h2>${md(u.html)}</article>`).join('');
+      const card = (u, i) => `<article class="card upd-card${i < UPD_SHOWN ? ' reveal' : ''}" id="u-${i}" style="--i:${Math.min(i, 4)}"><span class="chip amber">${esc(u.date)}</span><h2 style="margin-top:8px">${esc(u.title)}</h2>${md(u.html)}</article>`;
+      const old = D.updates.slice(UPD_SHOWN), want = /^u-(\d+)$/.exec(BH.anchor || '');
+      host.innerHTML = head(this) + D.updates.slice(0, UPD_SHOWN).map(card).join('') +
+        (old.length ? `<details class="ex-d upd-old" id="older"${want && +want[1] >= UPD_SHOWN ? ' open' : ''}><summary>Older updates <span class="chip">${old.length}</span></summary>${old.map((u, k) => card(u, k + UPD_SHOWN)).join('')}</details>` : '');
     }
   };
 
@@ -231,6 +258,15 @@
       show();
     }
   };
+  /* The step that runs the conversations (the one with each model's videos) ends with the Link & PDF flow chart,
+     the team's from pull request #7: what to do once the conversation is finished. A track without Dots gets the
+     chart without the Dots column. */
+  function simFlow(s) {
+    const L = D.fixes && D.fixes.link;
+    if (!s.models || !L) return '';
+    const chart = s.models.some((m) => /\bdots?\b/i.test(m.name)) ? L.flowHtml : L.flowHtml2;
+    return chart ? `<div class="sim-flow"><h3>${I('link', 16)} Then the link and the PDF, agent by agent</h3>${chart}</div>` : '';
+  }
   /* The task simulation's text comes from the team's JSON, written with <b> and <code>. */
   function simStep(s, i) {
     const os = BH.state.pref.os || 'Android';
@@ -239,10 +275,13 @@
       <div class="step-h"><span class="num">${i + 1}</span><div>${s.tag ? `<span class="tag ${esc(s.tag)}">${esc({ phone: 'On your phone', rate: 'Rate', reference: 'Reference', finish: 'Finish' }[s.tag] || s.tag)}</span>` : ''}<h2>${esc(s.name)}</h2></div></div>
       <div class="step-body">
         ${s.see ? `<div class="see"><h3>You’ll see</h3><div>${s.see}</div></div>` : ''}
-        ${s.do ? `<div class="todo"><h3>Do this</h3><div>${s.do}</div></div>` : ''}
+        ${s.do ? `<div class="todo"><h3>Do this</h3>${Array.isArray(s.do) ? (s.do.length > 1 ? `<ol class="todo-n">${s.do.map((x) => `<li>${x}</li>`).join('')}</ol>` : `<div>${s.do[0]}</div>`) : `<div>${s.do}</div>`}</div>` : ''}
+        ${s.artifacts && D.fixes ? `<div class="callout tip art-note"><h3>${I('file', 16)} Required artifacts</h3><p>${esc(D.fixes.artifacts)}</p></div>` : ''}
         ${s.fields ? `<ul class="fieldlist">${s.fields.map((f) => `<li>${f}</li>`).join('')}</ul>` : ''}
         ${s.notes ? `<div class="dd one"><div class="do" style="background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 35%,transparent)"><h3 style="color:var(--warn)">${I('alert', 16)} Watch out</h3><ul>${s.notes.map((n) => `<li>${n}</li>`).join('')}</ul></div></div>` : ''}
         ${vids}
+        ${simFlow(s)}
+        ${s.links && s.links.length ? `<p class="ob-links">${s.links.map((l) => `<a class="ob-link" href="#${esc(l.route)}${l.anchor && /^step-\d+$/.test(l.anchor) ? '/' + esc(l.anchor) : ''}"${l.anchor && !/^step-\d+$/.test(l.anchor) ? ` data-anchor="${esc(l.anchor)}"` : ''}>${I('arrow', 14)} ${esc(l.label)}</a>`).join('')}</p>` : ''}
       </div></article>`;
   }
   root.document.addEventListener('click', (e) => {
@@ -297,23 +336,23 @@
   };
 
   P['common-errors'] = {
-    title: 'Common errors', group: 'check', icon: 'alert', summary: 'Almost every send-back comes from these few problems. Run this list before your next attempt.',
+    title: 'Common errors', group: 'quality', icon: 'alert', summary: 'Almost every send-back comes from these few problems. Run this list before your next attempt.',
     render(host) {
-      host.innerHTML = head(this, `<span class="chip amber" data-chk-count="ce"></span><button class="btn sm ghost" type="button" data-clear-chk>${I('redo', 14)} Untick all</button>`) + ceRows(D.md.commonErrors);
+      host.innerHTML = head(this, `<span class="chip amber" data-chk-count="ce"></span><button class="btn sm ghost" type="button" data-clear-chk>${I('redo', 14)} Untick all</button>`) + ceRows(D.md.commonErrors).replace(/<p><strong>How to fix:<\/strong>/g, `<p class="ce-fix"><strong>${I('tool', 15)} How to fix:</strong>`);
       untick(host, 'ce');
     }
   };
 
   P.checklist = {
-    title: 'Before you submit', nav: 'Checklist', group: 'check', icon: 'check', summary: 'The pre-submission checklist. Tick each line; your ticks stay in this browser.',
+    title: 'Before you submit', nav: 'Checklist', group: 'quality', icon: 'check', summary: 'One line per check, each with a link to the rule. Tick each one before you submit.',
     render(host) {
-      host.innerHTML = head(this, `<span class="chip amber" data-chk-count="g14"></span><button class="btn sm ghost" type="button" data-clear-chk>${I('redo', 14)} Untick all</button>`) + md(G(14).html);
-      untick(host, 'g14');
+      host.innerHTML = head(this, `<span class="chip amber" data-chk-count="checklist"></span><button class="btn sm ghost" type="button" data-clear-chk>${I('redo', 14)} Untick all</button>`) + `<div class="md short-check">${D.md.checklist}</div>`;
+      untick(host, 'checklist');
     }
   };
 
   P.examples = {
-    title: 'Rated examples', group: 'check', icon: 'book', summary: 'The templates, five rated examples and a full task rated end to end. Open one at a time.',
+    title: 'Rated examples', group: 'quality', icon: 'book', summary: 'The templates, five rated examples and a full task rated end to end. Open one at a time.',
     render(host) {
       const parts = G(12).html.split(/(?=<h3 id=")/);
       host.innerHTML = head(this) + md(parts[0]) + parts.slice(1).map((p, i) => {
@@ -328,7 +367,7 @@
   const QC_SCORE = { 1: { k: 'un', label: 'Unauditable' }, 2: { k: 'fail', label: 'Fail' }, 3: { k: 'nonfail', label: 'Non-Fail' }, 5: { k: 'ok', label: 'No issues' } };
   const tagsOff = (h) => String(h).replace(/<[^>]+>/g, ' ');
   P.qc = {
-    title: 'How QC reviews', group: 'check', icon: 'qc', summary: 'Every check a reviewer runs on your task, and what earns each score. Sort them by score.',
+    title: 'How QC reviews', group: 'quality', icon: 'qc', summary: 'Every check a reviewer runs on your task, and what earns each score. Sort them by score.',
     render(host) {
       const q = D.qc, pref = BH.state.pref;
       if (BH.anchor && /^qc-/.test(BH.anchor)) { pref.qcView = 'check'; pref.qcScore = 0; }
@@ -392,38 +431,80 @@
     }
   };
 
-  /* Feedback: the hub can't send anything by itself, so it writes the message for you and opens the
-     place to post it: the team's feedback form once there is one, else the Beekeeper channel. */
+  /* Send feedback: the CB types and presses Send feedback here, in the hub, and it goes to the team's private sheet
+     (src/track.js): anonymous, with the page, what it is about, a rating and the words, common identifiers masked.
+     The page says what really happened: sent, or not sent (offline, a failed request, or the Claude version's sandbox)
+     with the words kept. They are also kept in this browser tab until they are sent, so leaving the page loses nothing. */
+  const RATES = ['Not useful', 'A little', 'OK', 'Useful', 'Very useful'];
+  const FB_DRAFT = 'bh-fb-draft';
+  const FB_SAY = {
+    offline: 'You’re offline, so nothing was sent. Your feedback is still here: press Send feedback again once you’re back online.',
+    failed: 'It couldn’t be sent this time. Your feedback is still here: check your connection and press Send feedback again.',
+    blocked: 'This copy of the hub runs inside Claude, and Claude doesn’t let pages send anything to other sites, so your feedback was not sent. Your words are still here: send them from the hub website or the one-file HTML version.',
+    off: 'This copy of the hub isn’t set up to send feedback, so nothing was sent. Your words are still here.'
+  };
+  const fbDraft = {
+    get() { try { return JSON.parse(root.sessionStorage.getItem(FB_DRAFT) || 'null'); } catch (e) { return null; } },
+    set(d) { try { root.sessionStorage.setItem(FB_DRAFT, JSON.stringify(d)); } catch (e) { /* storage off: the words stay in the box */ } },
+    drop() { try { root.sessionStorage.removeItem(FB_DRAFT); } catch (e) { /* nothing kept */ } }
+  };
   P.feedback = {
     title: 'Send feedback', nav: 'Send feedback', group: 'help', icon: 'bulb', summary: 'Something unclear, wrong or missing in the hub? Tell us. It helps the next CB.',
     render(host) {
-      const form = BH.link('feedbackForm'), comm = BH.link('community');
-      const pages = BH.GROUPS.reduce((a, g) => a.concat(g.pages), []).filter((id) => P[id] && id !== 'feedback');
-      const from = pages.indexOf(BH.prevPage) >= 0 ? BH.prevPage : '';
+      const pages = BH.GROUPS.reduce((a, g) => a.concat(g.pages), []).filter((id) => P[id] && !P[id].go && id !== 'feedback');
+      const kept = fbDraft.get() || {};
+      const from = typeof kept.page === 'string' && (kept.page === 'hive-tool-app' || pages.indexOf(kept.page) >= 0) ? kept.page : pages.indexOf(BH.prevPage) >= 0 ? BH.prevPage : '';
       const kinds = ['Something is unclear', 'Something is wrong or out of date', 'Something is missing', 'An idea'];
+      const hexN = (n) => `<span class="hx"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 1.8 37.6 12v20L20 42.2 2.4 32V12z"/></svg><b>${n}</b></span>`;
+      let k = kept.k >= 0 && kept.k < kinds.length ? kept.k | 0 : 0, rate = kept.rate >= 1 && kept.rate <= 5 ? kept.rate | 0 : 0;
       host.innerHTML = head(this) + `
         <section class="fb">
-          <div class="fb-row"><h2>What is it about?</h2><div class="fb-kinds" role="group" aria-label="What is it about">${kinds.map((k, i) => `<button type="button" data-fbk="${i}" aria-pressed="${i === 0}">${esc(k)}</button>`).join('')}</div></div>
-          <div class="fb-row"><h2><label for="fb-page">Which page?</label></h2><select id="fb-page"><option value="">The hub in general</option>${pages.map((id) => `<option value="${id}"${id === from ? ' selected' : ''}>${esc(P[id].nav || P[id].title)}</option>`).join('')}<option value="hive-tool-app">Hive Tool (the tool itself)</option></select></div>
-          <div class="fb-row"><h2><label for="fb-text">Your feedback</label></h2><textarea id="fb-text" rows="5" placeholder="What did you expect to find, and what would help?"></textarea></div>
-          <div class="fb-row"><h2>Your message</h2><div class="fb-out" id="fb-out" aria-live="polite"></div></div>
-          <div class="fb-acts"><button class="btn pri" type="button" data-fb-copy>${I('copy', 16)} Copy message</button>${form ? BH.ext(form.url, `${I('ext', 16)} Open the feedback form`, 'btn') : comm ? BH.ext(comm.url, `${I('chat', 16)} Post it in the Beekeeper channel`, 'btn') : ''}</div>
-          <p class="muted">${form ? 'Copy your message, then paste it into the form.' : 'The hub can’t send messages by itself. Copy your message, then paste it in the Beekeeper channel, or send it to your QM.'}</p>
+          <div class="fb-row"><h2>What is it about?</h2><div class="fb-kinds" role="group" aria-label="What is it about">${kinds.map((x, i) => `<button type="button" data-fbk="${i}" aria-pressed="${i === k}">${esc(x)}</button>`).join('')}</div></div>
+          <div class="fb-row"><h2><label for="fb-page">Which page?</label></h2><select id="fb-page"><option value="">The hub in general</option>${pages.map((id) => `<option value="${id}"${id === from ? ' selected' : ''}>${esc(P[id].nav || P[id].title)}</option>`).join('')}<option value="hive-tool-app"${from === 'hive-tool-app' ? ' selected' : ''}>Hive Tool (the tool itself)</option></select></div>
+          <div class="fb-row"><h2 id="fb-rate-h">How useful is this part of the hub? <span class="muted">(optional)</span></h2><div class="fb-rate" role="radiogroup" aria-labelledby="fb-rate-h">${RATES.map((t, i) => `<button type="button" role="radio" aria-checked="${i + 1 === rate}" data-rate="${i + 1}" class="${rate && i + 1 <= rate ? 'lit' : ''}" style="--i:${i}">${hexN(i + 1)}<small>${esc(t)}</small></button>`).join('')}</div></div>
+          <div class="fb-row"><h2><label for="fb-text">Your feedback</label></h2><div class="fb-field"><textarea id="fb-text" rows="5" maxlength="1000" placeholder="What did you expect to find, and what would help?"></textarea><p class="muted fb-priv">${I('lock', 14)} Anonymous: no account or ID is sent. Please leave out names, emails and IDs. Emails, links, @handles, IDs and long numbers are masked, but other words are kept as you type them.</p></div></div>
+          <div class="fb-acts"><button class="btn pri big" type="button" data-fb-send>${I('arrow', 18)} Send feedback</button>
+            <p class="fb-status" id="fb-status" role="status" aria-live="polite" hidden></p>
+            ${BH.variant === 'artifact' ? '<p class="muted fb-note">Inside Claude, pages may not be allowed to send to other sites. If sending is blocked, this page says so and keeps your words.</p>' : ''}</div>
+          <div class="fb-sent" hidden aria-live="polite"><span class="fb-bee">${BH.art.bee()}</span><div><h2>Thank you!</h2><p>Your feedback was sent.</p></div><button class="btn" type="button" data-fb-again>${I('redo', 16)} Send more</button></div>
         </section>`;
-      let k = 0;
-      const out = BH.$('#fb-out', host), sel = BH.$('#fb-page', host), ta = BH.$('#fb-text', host);
-      const write = () => {
-        const pg = sel.value === 'hive-tool-app' ? 'Hive Tool' : sel.value ? (P[sel.value].nav || P[sel.value].title) : 'The hub in general';
-        out.textContent = `Beekeeper Hub feedback · ${kinds[k]}\nPage: ${pg}\n\n${ta.value.trim() || '(write your feedback above)'}`;
-      };
+      const sel = BH.$('#fb-page', host), ta = BH.$('#fb-text', host), say = BH.$('#fb-status', host), go = BH.$('[data-fb-send]', host);
+      if (typeof kept.text === 'string') ta.value = kept.text.slice(0, 1000);
+      const keep = () => { if (ta.value.trim() || rate) fbDraft.set({ k, page: sel.value, rate, text: ta.value }); else fbDraft.drop(); };
+      const status = (t) => { say.textContent = t || ''; say.hidden = !t; };
       host.addEventListener('click', (e) => {
         const b = e.target.closest('[data-fbk]');
-        if (b) { k = +b.getAttribute('data-fbk'); BH.$$('[data-fbk]', host).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); write(); }
-        const c = e.target.closest('[data-fb-copy]');
-        if (c) BH.copy(out.textContent, c);
+        if (b) { k = +b.getAttribute('data-fbk'); BH.$$('[data-fbk]', host).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); keep(); }
+        const r = e.target.closest('[data-rate]');
+        if (r) { const n = +r.getAttribute('data-rate'); rate = rate === n ? 0 : n; BH.$$('[data-rate]', host).forEach((x) => { const v = +x.getAttribute('data-rate'); x.setAttribute('aria-checked', String(v === rate)); x.classList.toggle('lit', !!rate && v <= rate); }); if (rate === 5) BH.burst(r, 10); keep(); }
+        if (e.target.closest('[data-fb-send]')) {
+          if (go.disabled) return;
+          const text = ta.value.trim();
+          if (!text && !rate) { ta.classList.toggle('nudge', false); void ta.offsetWidth; ta.classList.add('nudge'); ta.focus(); return; }
+          const page = sel.value === 'hive-tool-app' ? 'hive-tool-app' : sel.value || 'general';
+          const grp = BH.GROUPS.filter((g) => g.pages.indexOf(sel.value) >= 0)[0];
+          keep(); status(''); go.disabled = true; go.setAttribute('aria-busy', 'true'); go.innerHTML = `${I('arrow', 18)} Sending…`;
+          BH.sendFeedback({ source: 'form', kind: kinds[k], page, section: grp ? grp.id : '', rating: rate || '', text }).then((res) => {
+            go.disabled = false; go.setAttribute('aria-busy', 'false'); go.innerHTML = `${I('arrow', 18)} Send feedback`;
+            if (res !== 'sent') { status(FB_SAY[res] || FB_SAY.failed); return; }
+            fbDraft.drop();
+            BH.$('.fb', host).classList.add('done');
+            const sent = BH.$('.fb-sent', host); sent.hidden = false; sent.scrollIntoView({ block: 'center', behavior: BH.reduced() ? 'auto' : 'smooth' });
+            BH.burst(BH.$('.fb-bee', sent), 14);
+          });
+        }
+        if (e.target.closest('[data-fb-again]')) {
+          ta.value = ''; rate = 0; BH.$$('[data-rate]', host).forEach((x) => { x.setAttribute('aria-checked', 'false'); x.classList.toggle('lit', false); });
+          fbDraft.drop(); status('');
+          BH.$('.fb', host).classList.toggle('done', false); BH.$('.fb-sent', host).hidden = true; ta.focus();
+        }
       });
-      sel.addEventListener('change', write); ta.addEventListener('input', write);
-      write();
+      host.addEventListener('keydown', (e) => {
+        const r = e.target.closest('[data-rate]');
+        if (!r || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+        e.preventDefault(); const n = Math.max(1, Math.min(5, +r.getAttribute('data-rate') + (e.key === 'ArrowRight' ? 1 : -1))); BH.$(`[data-rate="${n}"]`, host).focus();
+      });
+      sel.addEventListener('change', keep); ta.addEventListener('input', keep);
     }
   };
 
@@ -473,7 +554,6 @@
       const s = D.site, wr = BH.link('warRoom');
       const oh = s.officeHours || {};
       host.innerHTML = head(this) + `
-        ${D.faq && D.faq.entries.length ? `<section class="wr faq-card"><span class="ic">${I('search', 28)}</span><div><h2>Type your problem</h2><p>The Troubleshooting FAQ shows the answer as you type: ${D.faq.entries.length} answers from Common errors, the guidelines and this hub.</p></div><a class="btn pri" href="#troubleshooting">Search the FAQ</a></section>` : ''}
         ${D.ask ? `<section class="wr ask-card"><span class="ic">${I('flag', 28)}</span><div><h2>Ask the QM team</h2><p>A problem the hub doesn’t solve, or a feedback dispute? Here’s how to report it.</p></div><a class="btn pri" href="#ask">Ask the QM team</a></section>` : ''}
         ${wr ? `<section class="wr"><span class="ic">${I('meet', 28)}</span><div><h2>War Room</h2><p>Ask a QM live. Bring your Conversation ID.</p></div>${BH.ext(wr.url, `Join ${I('ext', 16)}`, 'btn pri')}</section>` : ''}
         <h2 class="sec-h" id="office-hours">Office hours</h2>
@@ -488,19 +568,16 @@
         })()}
         <h2 class="sec-h" id="threads">Threads on OC</h2>
         <div class="links">${s.threads.map((t) => { const l = BH.link(t.link); return l ? BH.ext(l.url, `${I('chat', 22)}<span><b>${esc(t.title)}</b><small>${esc(t.note)}</small></span>`) : `<div class="soonbox">${I('chat', 22)}<span><b>${esc(t.title)}</b><small>${esc(t.note)} Link not published yet.</small></span></div>`; }).join('')}</div>
-        <h2 class="sec-h">Which one?</h2>${md(D.md.help)}`;
+        ${md(D.md.help)}`;
     }
   };
 
-  P.platform = {
-    title: 'The Outlier platform', nav: 'Outlier platform', group: 'start', icon: 'users',
-    summary: 'Where everything is: the Outlier dashboard, the Outlier Community and this hub.',
-    render(host) { host.innerHTML = head(this) + cards(D.md.platform).replace('<div class="mdcards">', '<div class="mdcards one">'); }
-  };
+  /* The Outlier platform: its pages are Onboarding's now. The Start menu keeps the name, and it opens Onboarding. */
+  P.platform = { title: 'The Outlier platform', nav: 'Outlier platform', group: 'start', icon: 'users', go: 'onboarding', hint: 'Onboarding', render(host) { P.onboarding.render(host); } };
 
   /* ---------- Ask the QM team: how to report a problem through the support form ---------- */
   /* Switched off (site.json → features.askForm): no page, and its old address opens Get help. */
-  BH.ALIAS = D.ask ? {} : { ask: 'help' };
+  BH.ALIAS = D.moved || (D.ask ? {} : { ask: 'help' });
   if (D.ask) P.ask = {
     title: 'Ask the QM team', group: 'help', icon: 'flag', summary: D.ask.summary,
     render(host) {
@@ -551,14 +628,28 @@
     }
   };
 
+  /* Quick-Self Help: type a problem, get the answer. The Troubleshooting section's first page, also on Home and Ctrl+F.
+     The examples under the box (content/faq.json → examples) fill it when tapped. */
   P.troubleshooting = {
-    title: 'Troubleshooting', nav: D.faq && D.faq.entries.length ? 'FAQ & troubleshooting' : 'Troubleshooting', group: 'help', icon: 'tool', summary: 'Find the answer to a problem in your task, or follow the step-by-step fixes below: links, PDFs, resetting an agent and Agent Gemini access.',
+    title: 'Quick-Self Help', nav: 'Quick-Self Help', group: 'troubleshooting', icon: 'sparkle', summary: 'Type your problem, and the answer shows as you type. Or open a step-by-step fix below.',
     render(host) {
-      host.innerHTML = head(this) + (BH.faqWidget ? '<div class="faq-host"></div><h2 class="sec-h" id="fixes">Step-by-step fixes</h2>' : '') + cards(D.md.troubleshooting);
+      const ex = (BH.faqWidget && D.faq && D.faq.examples) || [];
+      host.innerHTML = head(this) + (BH.faqWidget ? '<div class="faq-host"></div>' : '') +
+        (ex.length ? `<p class="faq-try"><b>Try one:</b>${ex.map((x) => `<button type="button" class="faq-t" data-faq-try="${esc(x)}">${esc(x)}</button>`).join('')}</p>` : '') +
+        (BH.fxCards ? `<h2 class="sec-h" id="fixes">Step-by-step fixes</h2><div class="fx-cards">${BH.fxCards()}</div>` : '') +
+        (D.fixes ? `<h2 class="sec-h" id="artifacts">Good to know</h2><div class="callout tip art-note"><h3>${I('file', 16)} Required artifacts</h3><p>${esc(D.fixes.artifacts)}</p></div>` : '');
       if (BH.faqWidget) BH.faqWidget(BH.$('.faq-host', host));
+      const tries = BH.$('.faq-try', host);
+      if (tries) tries.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-faq-try]'), q = BH.$('#faq-q', host);
+        if (!b || !q) return;
+        q.value = b.getAttribute('data-faq-try');
+        q.dispatchEvent(new Event('input', { bubbles: true }));
+        q.focus({ preventScroll: true });
+        BH.$('.faq-box', host).scrollIntoView({ block: 'start', behavior: BH.reduced() ? 'auto' : 'smooth' });
+      });
     }
   };
-
   P.guidelines = {
     title: 'Full guidelines', group: 'help', icon: 'book', summary: 'All 14 sections, as in the official guidelines. Use them when a step needs the full rule.',
     render(host) {

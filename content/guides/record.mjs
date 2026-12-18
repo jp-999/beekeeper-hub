@@ -19,7 +19,7 @@ export default {
       do: [
         'Check that the task’s market and phone match yours. If not, skip the task.',
         'Have any files ready, the same ones for every model.',
-        'Reset the agent before every run, in a browser on a PC (steps on Troubleshooting).',
+        'Reset the agent before every run, in a browser on a PC.',
         'Finish each app’s onboarding (such as “Want to give me a name?”) before the rated conversation.',
         'Turn on Do Not Disturb, then start the screen recording on the home screen.'
       ],
@@ -28,6 +28,7 @@ export default {
         'Don’t leave personal emails, names, notifications or saved passwords where they can show.'
       ],
       visual: [{ kind: 'phone', variant: 'record', caption: 'Do Not Disturb on, recording from the home screen' }, { kind: 'timeline', items: ['Reset', 'Do Not Disturb', 'Record', 'Home screen', 'Open the app', 'Select the model', 'Turn 1', 'Next steps', 'Last reply', 'Stop'], highlight: [0, 1, 2, 3] }],
+      see: { text: 'How to reset each agent', label: 'Reset an agent', route: 'reset' },
       more: { label: 'Evidence rules', route: 'g2-evidence-rules' }
     },
     {
@@ -50,17 +51,9 @@ export default {
     },
     {
       title: 'Send Turn 1 exactly',
-      text: 'Paste the Turn 1 prompt as written, in the native language, and send nothing before it.',
-      do: [
-        'Copy and paste it word for word, and send it once.',
-        'Leave out the “English reference (do not send)” line: it’s for you only.',
-        'Give the files to the model before the prompt that needs them.'
-      ],
-      dont: [
-        'Don’t retype, dictate, edit or translate it: one changed word invalidates the conversation.',
-        'Don’t drop words, and don’t send it twice.'
-      ],
+      text: 'Paste it **word for word**, send it **once**, with nothing of yours before it. Give the files to the model before the prompt that needs them.',
       visual: { kind: 'phone', variant: 'chat', caption: 'Turn 1 pasted exactly, then the next steps in your own words' },
+      see: { text: 'Turn 1, and every turn after it', label: 'Play the user, step 2', route: 'role/step-2' },
       more: { label: 'Reading your task', route: 'g2' }
     },
     {
@@ -69,15 +62,11 @@ export default {
       see: { text: 'See a whole conversation, turn by turn', label: 'Play the user', route: 'role' },
       visual: { kind: 'rewrite', from: 'The user might ask for a cheaper option.', to: 'Is there anything a bit cheaper? Under $100 would be great.' },
       do: [
-        'Cover every next step. One step can take several turns.',
-        'Answer the model’s questions (a date, a postal code, a listing). Made-up details are fine.',
-        'Asked to connect Google Drive, Sheets or Calendar? Connect the task account. If you can’t, say so and ask for the result as a file.',
-        'It refuses? React to the refusal (rephrase, or ask why) before the next step.',
-        'If it gets something wrong, push back or clarify once or twice, as a real user would.',
+        'Cover every next step, reacting to each reply. One step can take several turns.',
+        'Answer the model’s questions (made-up details are fine), connect the task account when it asks, and react to refusals.',
         'Keep going until the goal is met, or the model keeps failing and can’t recover.'
       ],
       dont: [
-        'Don’t stop after Turn 1.',
         'Don’t paste the step text (“The user might ask…”) or another model’s answer.',
         'Don’t steer the chat around the rubric: you score it afterwards.'
       ],
@@ -101,18 +90,16 @@ export default {
     },
     {
       title: 'Finish, stop, and save the evidence',
-      text: 'Stop when the model’s last reply has finished. Then get the link (Muse only) and the PDF.',
+      text: 'Stop when the model’s last reply has finished. Then fill in the link field and get the trajectory PDF.',
+      visual: { kind: 'linkfields' },
       do: [
-        'Agent Gemini: no share option. Write N/A.',
-        'Muse: one last message asking for a shareable copy. It isn’t a turn: don’t rate it.',
-        'Dots: no share option. Write N/A too.',
-        'Get the trajectory PDF: every prompt and reply, readable. Agent Gemini and Dots: ask the agent for it at the end (the prompt is on Troubleshooting).'
+        'Muse: one last message asking for its shareable page, every time. It isn’t a turn: don’t rate it.',
+        'Every model: the trajectory PDF, every prompt and reply readable.'
       ],
       dont: [
-        'Don’t send the model more messages once the conversation is over.',
-        'Muse: don’t write N/A. No link? Write “No share option in Muse”.'
+        'Don’t send the model more messages once the conversation is over.'
       ],
-      visual: { kind: 'image', src: 'media/troubleshooting/muse-publish-step.png', alt: 'Muse’s reply about the publish step: you approve it with one tap, and it creates a public link anyone with the link can open' },
+      see: { text: 'Every step, per model, with the prompts', label: 'Link & PDF', route: 'link-pdf' },
       more: { label: 'Getting the Conversation Link', route: 'g2-getting-the-conversation-link' }
     },
     {
@@ -133,7 +120,7 @@ export default {
     },
     {
       title: 'Upload complete evidence',
-      text: 'For each model, in its own slot: the link (or N/A), the recording, the PDF and every file it made.',
+      text: 'For each model, in its own slot: the link field, the recording, the PDF and every file it made.',
       do: [
         'Upload every part of a split recording, in order: screen_recording_a_part1, _part2…',
         'Name the PDF trajectory_a.pdf (b for Muse, c for Dots).',
