@@ -4362,7 +4362,13 @@ mediabunny/dist/modules/src/index.js:
   }
 
   /* One piece of the recording, from start to end seconds, converted into its own file. */
+  /* At most 30 frames a second, by dropping frames that come too soon after the last one kept. Never adds frames:
+     a phone records few frames while the screen is still (reading a chat, waiting for a reply), and a fixed
+     30 fps would fill those moments with copies to encode (in a test, 300 frames instead of 64, 40% slower). */
+  const capFps = () => { let last = -Infinity; return (s) => { if (s.timestamp - last < 1 / HD.fps - 0.004) return null; last = s.timestamp; return s; }; };
+
   async function convert(M, dir, video, job) {
+    if (video) video = Object.assign({}, video, { process: capFps(), processedWidth: video.width, processedHeight: video.height });
     const out = await sink(M, dir, job.file);
     const input = new M.Input({ source: new M.BlobSource(S.file), formats: M.ALL_FORMATS });
     const output = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: out.fast }), target: out.target });
@@ -4443,7 +4449,6 @@ mediabunny/dist/modules/src/index.js:
         const rate = hdRate(i), codec = await M.getFirstEncodableVideoCodec(['avc', 'hevc', 'vp9'], { width: sz.w, height: sz.h, bitrate: rate });
         if (!codec) throw new Error('This browser can’t make videos. Update Chrome (or Safari on iPhone) and try again.');
         video = { width: sz.w, height: sz.h, fit: 'contain', codec, quality: new M.Quality({ bitrate: rate, bitrateMode: 'variable' }) };
-        if (i.fps > HD.fps + 1) video.frameRate = HD.fps;
         if (BENCH.get('hw')) video.hardwareAcceleration = BENCH.get('hw');
       }
       /* The work: one job per part. With fewer parts than workers, a long part is made in pieces side by side
