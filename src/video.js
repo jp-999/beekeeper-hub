@@ -299,12 +299,24 @@
     draw(host);
   }
 
+  /* How it works: shown the first time the tool opens (remembered in this browser), and again from its button. */
+  const TOUR = [
+    ['record', 'Pick the recording', 'The screen recording from your phone.'],
+    ['users', 'Choose the model', 'A, B or C. It names the files for you.'],
+    ['cut', 'Compress and split', 'Readable HD keeps every word sharp. Each part stays under 1 GB.'],
+    ['ok', 'Download every part', 'Upload them in order, in that model’s slot.']
+  ];
+  const tour = () => `<section class="vt-tour" id="vt-tour" aria-labelledby="vt-tour-h"><h2 id="vt-tour-h">How it works</h2>
+    <ol>${TOUR.map(([ic, t, d], k) => `<li style="--i:${k}"><span class="vt-tour-ic">${I(ic, 22)}<i>${k + 1}</i></span><b>${esc(t)}</b><small>${esc(d)}</small></li>`).join('')}</ol>
+    <p class="vt-tour-foot"><span class="muted">${I('ok', 15)} Everything happens on your device. Nothing is uploaded.</span><button class="btn pri" type="button" data-vt-tour-done>Got it</button></p></section>`;
+
   P.video = {
     title: 'Video Splitter & Compressor', nav: 'Video Splitter & Compressor', group: 'task', icon: 'cut',
     summary: 'Too big to upload? Make it smaller and split it into equal parts, named for the task. Nothing leaves your device.',
     render(host) {
       S.host = host;
       host.innerHTML = `<header class="ph"><span class="ph-ic">${I(this.icon, 28)}</span><div><h1>${esc(this.title)}</h1><p>${esc(this.summary)}</p></div></header>
+        ${BH.state.pref.vtTour ? `<p class="vt-tour-open"><button class="btn" type="button" data-vt-tour>${I('help', 16)} How it works</button></p>` : tour()}
         <div class="callout warn"><p><strong>Never cut anything out.</strong> Compressing and splitting keep the whole recording. Upload every part, in order, in that model’s slot.</p></div>
         <section class="fb vt" id="vt"><div id="vt-body"></div></section>`;
       draw(host);
@@ -317,6 +329,9 @@
         if (c && S.info) { const v = Math.round(+c.value); S.parts = Math.min(50, Math.max(minParts(S.info, S.quality), v || 1)); draw(host); }
       });
       host.addEventListener('click', (e) => {
+        const d = e.target.closest('[data-vt-tour-done]'), o = e.target.closest('[data-vt-tour]');
+        if (d) { BH.state.pref.vtTour = 1; BH.save(); const el = BH.$('#vt-tour', host); el.outerHTML = `<p class="vt-tour-open"><button class="btn" type="button" data-vt-tour>${I('help', 16)} How it works</button></p>`; BH.$('[data-vt-tour]', host).focus(); return; }
+        if (o) { o.parentNode.outerHTML = tour(); BH.$('[data-vt-tour-done]', host).focus(); return; }
         const t = e.target.closest('[data-vt-model],[data-vt-q],[data-vt-n],[data-vt-go],[data-vt-cancel],[data-vt-saveall]');
         if (!t || t.disabled) return;
         if (t.hasAttribute('data-vt-model')) { S.model = t.getAttribute('data-vt-model'); S.done = []; }

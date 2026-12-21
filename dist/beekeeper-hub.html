@@ -1981,6 +1981,20 @@ textarea.nudge { animation: nudge .4s ease; border-color: var(--amber-500); }
 .vt-warn { grid-column: 1 / -1; color: var(--warn); font-size: .88rem; }
 @media (max-width: 560px) { .vt-part { grid-template-columns: minmax(0, 1fr) auto; } .vt-part > code { grid-column: 1 / -1; } }
 .vt-eta { margin: 4px 0 0; font-weight: 650; }
+.vt-tour { padding: 18px 20px; border-radius: 18px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--amber-500) 45%, var(--border-soft)); box-shadow: var(--shadow); margin: 0 0 14px; }
+.vt-tour h2 { margin: 0 0 14px; font-size: 1.1rem; }
+.vt-tour ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.vt-tour li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; animation: vtIn .4s ease both; animation-delay: calc(var(--i) * 110ms); }
+.vt-tour li b { font-size: .95rem; line-height: 1.25; }
+.vt-tour li small { color: var(--text-2); font-size: .84rem; line-height: 1.4; }
+.vt-tour-ic { position: relative; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--amber-500) 16%, var(--surface)); color: var(--amber-600); border: 1px solid color-mix(in srgb, var(--amber-500) 40%, transparent); }
+.vt-tour-ic i { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; background: var(--amber-500); color: var(--on-amber); font-weight: 800; font-size: .75rem; line-height: 22px; font-style: normal; text-align: center; }
+.vt-tour-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 0; }
+.vt-tour-foot .muted { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; }
+.vt-tour-open { margin: 0 0 12px; }
+@keyframes vtIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vt-tour li { animation: none; } }
+@media (max-width: 720px) { .vt-tour ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 </style>
 </head>
@@ -4577,12 +4591,24 @@ mediabunny/dist/modules/src/index.js:
     draw(host);
   }
 
+  /* How it works: shown the first time the tool opens (remembered in this browser), and again from its button. */
+  const TOUR = [
+    ['record', 'Pick the recording', 'The screen recording from your phone.'],
+    ['users', 'Choose the model', 'A, B or C. It names the files for you.'],
+    ['cut', 'Compress and split', 'Readable HD keeps every word sharp. Each part stays under 1 GB.'],
+    ['ok', 'Download every part', 'Upload them in order, in that model’s slot.']
+  ];
+  const tour = () => `<section class="vt-tour" id="vt-tour" aria-labelledby="vt-tour-h"><h2 id="vt-tour-h">How it works</h2>
+    <ol>${TOUR.map(([ic, t, d], k) => `<li style="--i:${k}"><span class="vt-tour-ic">${I(ic, 22)}<i>${k + 1}</i></span><b>${esc(t)}</b><small>${esc(d)}</small></li>`).join('')}</ol>
+    <p class="vt-tour-foot"><span class="muted">${I('ok', 15)} Everything happens on your device. Nothing is uploaded.</span><button class="btn pri" type="button" data-vt-tour-done>Got it</button></p></section>`;
+
   P.video = {
     title: 'Video Splitter & Compressor', nav: 'Video Splitter & Compressor', group: 'task', icon: 'cut',
     summary: 'Too big to upload? Make it smaller and split it into equal parts, named for the task. Nothing leaves your device.',
     render(host) {
       S.host = host;
       host.innerHTML = `<header class="ph"><span class="ph-ic">${I(this.icon, 28)}</span><div><h1>${esc(this.title)}</h1><p>${esc(this.summary)}</p></div></header>
+        ${BH.state.pref.vtTour ? `<p class="vt-tour-open"><button class="btn" type="button" data-vt-tour>${I('help', 16)} How it works</button></p>` : tour()}
         <div class="callout warn"><p><strong>Never cut anything out.</strong> Compressing and splitting keep the whole recording. Upload every part, in order, in that model’s slot.</p></div>
         <section class="fb vt" id="vt"><div id="vt-body"></div></section>`;
       draw(host);
@@ -4595,6 +4621,9 @@ mediabunny/dist/modules/src/index.js:
         if (c && S.info) { const v = Math.round(+c.value); S.parts = Math.min(50, Math.max(minParts(S.info, S.quality), v || 1)); draw(host); }
       });
       host.addEventListener('click', (e) => {
+        const d = e.target.closest('[data-vt-tour-done]'), o = e.target.closest('[data-vt-tour]');
+        if (d) { BH.state.pref.vtTour = 1; BH.save(); const el = BH.$('#vt-tour', host); el.outerHTML = `<p class="vt-tour-open"><button class="btn" type="button" data-vt-tour>${I('help', 16)} How it works</button></p>`; BH.$('[data-vt-tour]', host).focus(); return; }
+        if (o) { o.parentNode.outerHTML = tour(); BH.$('[data-vt-tour-done]', host).focus(); return; }
         const t = e.target.closest('[data-vt-model],[data-vt-q],[data-vt-n],[data-vt-go],[data-vt-cancel],[data-vt-saveall]');
         if (!t || t.disabled) return;
         if (t.hasAttribute('data-vt-model')) { S.model = t.getAttribute('data-vt-model'); S.done = []; }
