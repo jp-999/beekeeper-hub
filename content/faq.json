@@ -3623,6 +3623,31 @@
       "error": 3
     },
     {
+      "id": "e-record-too-big",
+      "topic": "recording",
+      "question": "My screen recording is too big to upload. What do I do?",
+      "phrasings": [
+        "recording too big",
+        "video too large to upload",
+        "file over 1 GB",
+        "compress my recording",
+        "split my video into parts",
+        "make the video smaller"
+      ],
+      "tags": [
+        "screen recording",
+        "split recording",
+        "compress",
+        "file size"
+      ],
+      "answer": "Open **Video Splitter & Compressor** in the hub. Pick the recording, the model and **Readable HD**, and it makes the file smaller and splits it into equal parts under 1 GB each, already named `screen_recording_a_part1`, `_part2`… It works in Chrome on a computer or Android, and in Safari on an iPhone. Nothing is uploaded.\n\nNever cut anything out: upload **every part, in order**, in that model's **Screen Recording** field.",
+      "links": [
+        "video",
+        "g3-fields-in-each-rate-model-step"
+      ],
+      "source": "Guidelines 3: Screen Recording field; Common errors 3"
+    },
+    {
       "id": "e-record-file-name",
       "topic": "recording",
       "question": "What should I name my screen recording if it isn't split?",

@@ -12,7 +12,7 @@
     { id: 'home', label: 'Home', icon: 'home', pages: ['home'], solo: true },
     { id: 'onboarding', label: 'Onboarding', icon: 'flag', pages: ['onboarding', ...(D.onboarding ? D.onboarding.pages.map((x) => x.id) : [])], open: true, badge: 'New here?' },
     { id: 'start', label: 'Start', icon: 'rocket', pages: ['updates', 'start', 'platform', 'videos'] },
-    { id: 'task', label: 'Task', icon: 'task', pages: ['task', 'role', 'record'] },
+    { id: 'task', label: 'Task', icon: 'task', pages: ['task', 'role', 'record', 'video'] },
     { id: 'rate', label: 'Rate', icon: 'star', pages: ['satisfaction', 'rubric', 'country-fit', 'ranking', 'tags'] },
     { id: 'quality', label: 'Quality', icon: 'check', pages: ['hive-tool', 'common-errors', 'checklist', 'examples', 'qc'] },
     { id: 'troubleshooting', label: 'Troubleshooting', icon: 'tool', pages: ['troubleshooting', ...[FX.gemini, FX.reset, FX.link].filter(Boolean).map((x) => x.id)], open: true },

@@ -59,6 +59,7 @@ jobs:
           mkdir -p _site
           cp dist/index.html _site/index.html
           cp -r dist/media _site/media
+          cp -r dist/vendor _site/vendor
           cp dist/beekeeper-hub.html _site/beekeeper-hub.html
           cp dist/404.html _site/404.html
           cp dist/kb.json _site/kb.json

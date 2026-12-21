@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, statS
 import { dirname, join, extname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Marked } from 'marked';
+import { buildSync } from 'esbuild';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -38,7 +39,7 @@ const ASK_ON = !(site.features && site.features.askForm === false);
 
 /* Every page of the hub, by its address (#id). */
 const PAGE_IDS = ['home', 'onboarding', ...onboarding.pages.map((p) => p.id), 'updates', 'start', 'videos', 'task', ...GUIDE_IDS, 'tags',
-  'common-errors', 'checklist', 'examples', 'qc', 'troubleshooting', fixes.gemini.id, fixes.reset.id, fixes.link.id, 'help', ...(ASK_ON ? ['ask'] : []), 'guidelines', 'feedback'];
+  'common-errors', 'checklist', 'examples', 'qc', 'troubleshooting', fixes.gemini.id, fixes.reset.id, fixes.link.id, 'help', ...(ASK_ON ? ['ask'] : []), 'guidelines', 'feedback', 'video'];
 /* Hub addresses as the Markdown writes them: the old hub's paths, and /id/ for any page of this one. */
 const PATHS = {
   '/': 'home', '/start/': 'start', '/onboarding/': 'onboarding', '/updates/': 'updates', '/guidelines/': 'guidelines',
@@ -327,6 +328,7 @@ for (const u of updates) add('updates', u.title, u.html, { p: 'What’s new · '
 for (const v of site.videos) add('videos', v.title, v.note, { p: 'Videos', a: 'v-' + v.id });
 for (const q of site.qms) add('help', q.name, `${q.role} ${q.hours} ${q.contact}`, { p: 'QMs', a: 'qms' });
 for (const g of qc.groups) for (const c of g.cards) add('qc', c.name, c.bodyHtml + ' ' + c.options.map((o) => o.tag + ' ' + o.html).join(' '), { p: 'How QC reviews · ' + g.title, a: c.id });
+add('video', 'Video Splitter & Compressor', 'Recording too big to upload? Compress it to readable HD and split it into equal parts under 1 GB, named screen_recording_a_part1, _part2… Runs in your browser; nothing is uploaded.', { p: 'Task' });
 add('feedback', 'Send feedback', 'Something unclear, wrong or missing in the hub? Suggest a change, an idea or a fix.', { p: 'Help' });
 for (const [k, tr] of Object.entries(sim.tracks)) tr.steps.forEach((s) => add('task', s.name, [s.see, s.do, ...(s.notes || [])].join(' '), { p: k === 'uk' ? 'Task, step by step · UK' : 'Task, step by step · Canada & Australia' }));
 
@@ -399,7 +401,7 @@ export const kbJson = { hub: HUB_URL, updated: site.updated, links: kbLinks, ent
 const PAGE_TITLES = {
   home: 'Home', onboarding: 'Onboarding', start: 'Start now', videos: 'Videos', updates: 'What’s new', task: 'The task, step by step',
   tags: 'Tag finder', 'common-errors': 'Common errors', checklist: 'Pre-submission checklist', examples: 'Rated examples', qc: 'How QC reviews',
-  help: 'Get help', ask: 'Ask the QM team', troubleshooting: 'Quick-Self Help', guidelines: 'Full guidelines', feedback: 'Send feedback',
+  help: 'Get help', ask: 'Ask the QM team', troubleshooting: 'Quick-Self Help', guidelines: 'Full guidelines', feedback: 'Send feedback', video: 'Video Splitter & Compressor',
   [fixes.gemini.id]: fixes.gemini.title, [fixes.reset.id]: fixes.reset.title, [fixes.link.id]: fixes.link.title
 };
 for (const g of Object.values(guides)) PAGE_TITLES[g.id] = g.title;
@@ -486,7 +488,13 @@ function videosFor(json, variant) {
 
 const tpl = read('src/index.html');
 const css = read('src/styles.css');
-const js = ['src/core.js', 'src/track.js', 'src/art.js', 'src/components.js', 'src/faq.js', 'src/pages.js', 'src/sections.js', 'src/main.js'].map(read).join('\n');
+const js = ['src/core.js', 'src/track.js', 'src/art.js', 'src/components.js', 'src/faq.js', 'src/pages.js', 'src/video.js', 'src/sections.js', 'src/main.js'].map(read).join('\n');
+/* The video tool's library (Mediabunny, MPL-2.0), as one script that sets window.Mediabunny. The page loads
+   it only when Video Splitter & Compressor opens: vendor/mediabunny.js beside the site and the Claude version,
+   and a copy inside the one-file version (kept as text until needed, so it costs nothing to open the hub). */
+const mediabunny = buildSync({ stdin: { contents: "export * from 'mediabunny';", resolveDir: ROOT }, bundle: true, format: 'iife', globalName: 'Mediabunny', minify: true, legalComments: 'eof', write: false, logLevel: 'error' }).outputFiles[0].text;
+const mediabunnyInline = `<script type="text/plain" id="mediabunny-src">${mediabunny.replace(/<\/(script)/gi, '<\\/$1')}</script>\n`;
+
 const build = (variant) => {
   /* The page needs each video's address in this version only: drop the other versions' fields. */
   const videos = site.videos.map(({ file, claude, aliases, ...v }) => v);
@@ -497,6 +505,7 @@ const build = (variant) => {
     .replace('/*CSS*/', () => css)
     .replace('/*DATA*/', () => json)
     .replace('/*JS*/', () => js)
+    .replace('<script type="application/json" id="hub-data">', (m) => (variant === 'file' ? mediabunnyInline : '') + m)
     .replace('%VARIANT%', variant)
     .replace(/%UPDATED%/g, site.updated);
 };
@@ -504,6 +513,8 @@ const build = (variant) => {
 mkdirSync(join(ROOT, 'dist'), { recursive: true });
 writeFileSync(join(ROOT, 'dist/index.html'), build('web'));
 cpSync(join(ROOT, 'media'), join(ROOT, 'dist/media'), { recursive: true });
+mkdirSync(join(ROOT, 'dist/vendor'), { recursive: true });
+writeFileSync(join(ROOT, 'dist/vendor/mediabunny.js'), mediabunny);
 writeFileSync(join(ROOT, 'dist/beekeeper-hub.html'), build('file'));
 writeFileSync(join(ROOT, 'dist/kb.json'), JSON.stringify(kbJson));
 /* GitHub Pages shows 404.html for any address that isn't a file. The old hub had its pages at
@@ -530,7 +541,9 @@ mkdirSync(claudeDir, { recursive: true });
 const claudeHtml = build('artifact');
 writeFileSync(join(claudeDir, 'index.html'), claudeHtml);
 const used = [...new Set(claudeHtml.match(/media\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg|mp4)/gi) || [])];
-const claudeFiles = ['index.html'];
+const claudeFiles = ['index.html', 'vendor/mediabunny.js'];
+mkdirSync(join(claudeDir, 'vendor'), { recursive: true });
+writeFileSync(join(claudeDir, 'vendor/mediabunny.js'), mediabunny);
 /* The smaller video copies are made on a computer with ffmpeg (scripts/media.sh), not on GitHub:
    without them dist/claude/ is incomplete, which is a note, not a broken hub. */
 const claudeMissing = [];

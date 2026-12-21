@@ -122,7 +122,7 @@ export default {
       title: 'Upload complete evidence',
       text: 'For each model, in its own slot: the link field, the recording, the PDF and every file it made.',
       do: [
-        'Upload every part of a split recording, in order: screen_recording_a_part1, _part2…',
+        'Upload every part of a split recording, in order: screen_recording_a_part1, _part2… Too big to upload? **Video Splitter & Compressor** makes it smaller and splits it for you.',
         'Name the PDF trajectory_a.pdf (b for Muse, c for Dots).',
         'Upload every file card the model showed, one upload each: model_a_turn1_file1… Earlier versions (a file in Turn 2 and again in Turn 4), canvases and text attachments count too.',
         'Task came from someone else? Remove everything they uploaded. “Model X is kept” means your own recording of that model, never their files.',

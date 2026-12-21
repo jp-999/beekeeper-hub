@@ -4,6 +4,10 @@
   (day, short month, year, then a middle dot and the title). Write the details below it.
 -->
 
+## 21 Dec 2026 · Recording too big? Prepare it in the hub
+
+A new tool, [Video Splitter & Compressor](/video/), makes a phone screen recording smaller and splits it into equal parts under 1 GB, named `screen_recording_a_part1`, `_part2`… Text stays readable. It runs in your browser (Chrome on a computer or Android, Safari on an iPhone), and nothing is uploaded.
+
 ## 18 Dec 2026 · A clearer hub: Onboarding, Troubleshooting and menus
 
 The hub is easier to find your way around:

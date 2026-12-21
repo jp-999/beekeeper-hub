@@ -1950,3 +1950,21 @@ textarea.nudge { animation: nudge .4s ease; border-color: var(--amber-500); }
 .hf-note { flex-basis: 100%; font-size: .92rem; }
 .fb-note { flex-basis: 100%; margin: 2px 0 0; font-size: .86rem; }
 .fb-acts .btn[aria-busy="true"] { opacity: .75; cursor: progress; }
+
+/* ── Video Splitter & Compressor (src/video.js) ── */
+.vt .fb-kinds button small { display: block; font-weight: 500; font-size: .78rem; opacity: .85; }
+.vt .fb-kinds button:disabled { opacity: .4; cursor: not-allowed; }
+.vt-pick { cursor: pointer; }
+.vt-info { margin: 10px 0 8px; overflow-wrap: anywhere; }
+.vt-prev { display: block; width: 100%; max-width: 420px; max-height: 340px; border-radius: 12px; background: #000; }
+.vt-custom { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 650; color: var(--text-2); }
+.vt-custom input { width: 84px; font: inherit; font-size: 16px; color: var(--text); background: var(--field); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px; }
+.vt-sum { margin: 8px 0 0; }
+.vt-names { margin: 6px 0 0; padding-left: 1.2em; }
+.vt-names code, .vt-part code { overflow-wrap: anywhere; }
+.vt-parts { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 8px; }
+.vt-part { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 12px; padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
+.vt-part .bar { min-width: 120px; }
+.vt-warn { grid-column: 1 / -1; color: var(--warn); font-size: .88rem; }
+@media (max-width: 560px) { .vt-part { grid-template-columns: minmax(0, 1fr) auto; } .vt-part > code { grid-column: 1 / -1; } }
+.vt-eta { margin: 4px 0 0; font-weight: 650; }

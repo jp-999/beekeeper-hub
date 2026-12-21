@@ -10,6 +10,10 @@
     "test:support": "node --test support/test-support.mjs support/test-collector.mjs"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "marked": "15.0.12"
+  },
+  "dependencies": {
+    "mediabunny": "1.66.5"
   }
 }
