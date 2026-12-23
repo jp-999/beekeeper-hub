@@ -305,7 +305,9 @@ test('the FAQ finds the right answer first for what CBs type, typos and all', ()
     ['gemini link', 'e-gemini-link'], ['Where can I find the Gemini agent link?', 'e-gemini-link'], ['gemni lnk', 'e-gemini-link'], ['GEMINI LINK', 'e-gemini-link'],
     ['muse link', 'e-muse-link-how'], ['how do i get the muse share link', 'e-muse-link-how'], ['how do i make the pdf', 'e-pdf-prompt'],
     ['how to reset agent gemini', 's-reset-agent-gemini'], ['can i retype turn 1', 'c-turn1-retype-dictate'], ['file naming', 'e-files-naming'],
-    ['detail of issues format', 'r-detail-format'], ['sent back again', 'k-sent-back-same-problem'], ['who do i ask', 's-where-to-ask']
+    ['detail of issues format', 'r-detail-format'], ['sent back again', 'k-sent-back-same-problem'], ['who do i ask', 's-where-to-ask'],
+    ['my video is too big to upload', 'e-upload-too-big'], ['how do i split my recording', 'e-upload-too-big'], ['compress video', 'e-upload-too-big'], ['recording too large', 'e-upload-too-big'], ['file over 1gb', 'e-upload-too-big'],
+    ['split recording', 'e-record-split-upload'], ['my phone split the recording', 'e-record-split-upload']
   ]) assert.equal(top(q), id, `"${q}" finds ${id} first`);
   const gem = FAQ.search('Gemini').items;
   /* "Model A" is Agent Gemini: the data file's synonyms say so. */
@@ -393,11 +395,31 @@ test('the artifacts note is on the task pages, in Troubleshooting and in Quick-S
   assert.ok(data.search.some((x) => x.r === 'troubleshooting' && x.a === 'artifacts'), 'Troubleshooting');
 });
 
+test('the Video splitter: in the Task menu, the search, the recording guide, both walkthroughs and Quick-Self Help', () => {
+  assert.ok(PAGE_IDS.includes('splitter') && data.search.some((x) => x.r === 'splitter'));
+  assert.equal(data.guides.record.steps.filter((s) => s.see && s.see.route === 'splitter').length, 1);
+  for (const [k, tr] of Object.entries(data.sim.tracks)) assert.match(JSON.stringify(tr), /href=\\"#splitter\\"/, k);
+  const e = data.faq.entries.find((x) => x.id === 'e-upload-too-big');
+  assert.equal(e.links[0].h, '#splitter');
+  /* It works on the CB's own device: no library, no address, nothing sent. A worker runs the engine's own text. */
+  for (const f of ['src/mp4.js', 'src/splitter.js']) assert.doesNotMatch(readFileSync(join(ROOT, f), 'utf8'), /https?:\/\/(?!www\.w3\.org)|\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|\bimport\b/, f);
+});
+
+test('the New window on Home (site.json → announce) says something short, leads to a real page and has a last day', () => {
+  const n = data.site.announce;
+  if (!n) return; /* nothing new to say: no window */
+  for (const k of ['id', 'until', 'route', 'title', 'text', 'button', 'where']) assert.ok(typeof n[k] === 'string' && n[k].trim(), 'announce needs ' + k);
+  assert.match(n.id, /^[a-z0-9-]+$/);
+  assert.ok(/^\d{4}-\d\d-\d\d$/.test(n.until) && new Date(n.until + 'T00:00:00Z').toISOString().startsWith(n.until), 'until is a real date: ' + n.until);
+  assert.equal(resolves(n.route), null);
+  assert.ok(n.title.length <= 48 && n.text.length <= 170 && n.button.length <= 20 && n.where.length <= 70, 'it is a glance, not a page');
+});
+
 test('no em dashes anywhere in the hub\'s text', () => {
   const t = JSON.stringify(data);
   const at = t.indexOf('—');
   assert.equal(at, -1, at < 0 ? '' : t.slice(Math.max(0, at - 80), at + 40));
-  for (const f of ['src/core.js', 'src/art.js', 'src/components.js', 'src/faq.js', 'src/pages.js', 'src/sections.js', 'src/main.js', 'src/index.html'])
+  for (const f of ['src/core.js', 'src/art.js', 'src/components.js', 'src/faq.js', 'src/pages.js', 'src/sections.js', 'src/mp4.js', 'src/splitter.js', 'src/news.js', 'src/main.js', 'src/index.html'])
     for (const line of readFileSync(join(ROOT, f), 'utf8').split('\n')) if (line.includes('—') && !/^\s*(\/\*|\/\/|\*)/.test(line)) assert.fail(`${f}: ${line.trim().slice(0, 100)}`);
 });
 

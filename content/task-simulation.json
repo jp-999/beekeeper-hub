@@ -190,7 +190,7 @@
      ],
      "fields": [
       "<b>Conversation Link</b>: write <code>No share option in Gemini (New)</code>. <a href=\"#link-pdf\">Link & PDF</a>",
-      "<b>Screen Recording</b>: every part, in order (<code>screen_recording_a_part1</code>…).",
+      "<b>Screen Recording</b>: every part, in order (<code>screen_recording_a_part1</code>…). Too big to upload? <a href=\"#splitter\">Video splitter</a>",
       "<b>Trajectory PDF</b>: <code>trajectory_a.pdf</code>.",
       "<b>Overall Satisfaction</b>: 1 to 5 (5 hides the issue fields).",
       "<b>Issue #1 to #3</b>: 1 to 3 different L2s, biggest impact first.",
@@ -467,7 +467,7 @@
      ],
      "fields": [
       "<b>Conversation Link</b>: write <code>No share option in Gemini (New)</code>. <a href=\"#link-pdf\">Link & PDF</a>",
-      "<b>Screen Recording</b>: every part, in order (<code>screen_recording_a_part1</code>…).",
+      "<b>Screen Recording</b>: every part, in order (<code>screen_recording_a_part1</code>…). Too big to upload? <a href=\"#splitter\">Video splitter</a>",
       "<b>Overall Satisfaction</b>: 1 to 5.",
       "<b>Issue #1 to #3</b>: 1 to 3 different L2s, biggest impact first.",
       "<b>Detail of Issues</b>: one line per issue, <code>#N: [L3 tag] - what went wrong</code>.",

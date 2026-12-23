@@ -1,6 +1,6 @@
 {
   "name": "Beekeeper Hub",
-  "updated": "2026-12-18",
+  "updated": "2026-12-22",
   "links": {
     "guidelines": {
       "label": "Official Beekeeper guidelines",
@@ -264,6 +264,16 @@
     }
   ],
   "qmsAsOf": "2026-12-13",
+  "announce": {
+    "about": "The New window on Home: shown once to each person, then a bee shows where the new page is. Change the id to show it to everyone again. After the until date it stops, and so do the small New tags. Without this block there is no window.",
+    "id": "video-splitter",
+    "until": "2027-02-28",
+    "route": "splitter",
+    "title": "Meet the Video splitter",
+    "text": "A recording won’t upload because it’s too big? Now the hub cuts it into parts that fit, with the right file names. **Same quality**, and it never leaves your device.",
+    "button": "Try it now",
+    "where": "Find it any time on Home, or in the menu under Task."
+  },
   "features": {
     "askForm": false
   },

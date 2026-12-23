@@ -5357,28 +5357,42 @@
     {
       "id": "e-upload-too-big",
       "topic": "evidence",
-      "question": "My recording is too big to upload. What can I do?",
+      "question": "My recording is too big to upload. How do I split it?",
       "phrasings": [
         "file too big",
+        "recording too large to upload",
         "video too large",
-        "upload size limit",
+        "can't upload my video",
         "recording won't upload",
+        "big file upload fails",
+        "upload size limit",
+        "maximum file size for an upload",
+        "video over 1GB",
+        "recording over 2 GB",
+        "how do I split my recording",
+        "split a big video",
+        "cut a big recording into smaller parts",
+        "divide my recording",
         "compress the recording",
-        "big file upload fails"
+        "shrink my recording",
+        "how can I make my recording smaller",
+        "video splitter",
+        "where is the video splitter"
       ],
       "tags": [
         "upload",
         "screen recording",
         "file size"
       ],
-      "answer": "The hub gives no size limit and doesn't cover a file that's too big to upload. What it does say: one recording per model, every part uploaded in order if your phone split the video, the waiting time kept in, and large files checked so they upload completely. So don't cut the waiting time out to make it smaller. If you're unsure, ask the QM team.",
+      "answer": "Open the **Video splitter**. It cuts your recording into parts that fit, with the right file names (`screen_recording_a_part1`, `screen_recording_a_part2`…). Nothing is cut out, and your recording stays on your device. You choose the upload limit there: if you're not sure, keep 1 GB. Then add **all the parts** to that model's **Screen Recording** field, part 1 first, and check that each one finished uploading.\n\nIt can also make the file smaller, in Chrome or Edge on a computer. Don't cut the waiting time out to save space.",
       "links": [
-        "help",
+        "splitter",
+        "g3-fields-in-each-rate-model-step",
         "common-errors/9-upload-complete-readable-evidence",
         "common-errors/3-record-the-whole-run"
       ],
-      "source": "Common errors 3 and 9; Guidelines 3: Screen Recording field",
-      "note": "Gap: no source gives an upload size limit or says what to do when a recording or PDF is too large to upload."
+      "source": "The hub's Video splitter; Common errors 3 and 9; Guidelines 3: Screen Recording field",
+      "note": "Gap: no source gives an upload size limit. The Video splitter offers 500 MB, 1 GB, 2 GB and 5 GB and starts on 1 GB, a careful starting point: confirm the real one with the QM team. For a PDF that is too big, no source says what to do."
     },
     {
       "id": "e-upload-someone-else",

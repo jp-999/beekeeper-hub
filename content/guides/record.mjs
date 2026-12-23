@@ -133,6 +133,7 @@ export default {
         'Don’t reuse anyone else’s evidence: it leads to removal from the project.'
       ],
       visual: { kind: 'phone', variant: 'upload', caption: 'Each file in its own model’s slot' },
+      see: { text: 'A recording that’s too big to upload', label: 'Video splitter', route: 'splitter' },
       more: { label: 'Fields in each Rate Model step', route: 'g3-fields-in-each-rate-model-step' }
     }
   ],

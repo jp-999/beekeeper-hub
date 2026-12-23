@@ -4,6 +4,17 @@
   (day, short month, year, then a middle dot and the title). Write the details below it.
 -->
 
+## 22 Dec 2026 · Big recordings: meet the Video splitter
+
+The new [Video splitter](/splitter/) turns a big screen recording into parts that fit, with the right file names: `screen_recording_a_part1`, `screen_recording_a_part2`… Find it on Home, or in the menu under **Task**.
+
+- **Your upload limit:** choose 500 MB, 1 GB, 2 GB or 5 GB. Not sure? Keep 1 GB.
+- **Same quality:** ready in seconds. Nothing is converted and nothing is cut out.
+- **Smaller file:** a lighter copy that uploads faster and stays readable. It takes a few minutes, in Chrome or Edge on a computer.
+- **Private:** it all happens on your device. The hub never receives your recording.
+
+Add all the parts to that model's **Screen Recording** field, part 1 first. A missing part makes the recording incomplete.
+
 ## 18 Dec 2026 · A clearer hub: Onboarding, Troubleshooting and menus
 
 The hub is easier to find your way around:

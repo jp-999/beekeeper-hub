@@ -86,7 +86,7 @@
   }
   PHRASES.sort((a, b) => b.text.length - a.text.length);
   /* In what people search, a phrase becomes its one word; in what we wrote, it is added beside the phrase. */
-  const phrased = (f) => { let s = ' ' + f + ' '; for (const p of PHRASES) if (s.indexOf(' ' + p.text + ' ') >= 0) s += p.canon + ' '; return s.trim(); };
+  const phrased = (f, gap) => { let s = ' ' + f + ' '; for (const p of PHRASES) if (s.indexOf(' ' + p.text + ' ') >= 0) s += (gap || '') + p.canon + ' '; return s.trim(); };
   const asWord = (f) => { let s = ' ' + f + ' '; for (const p of PHRASES) s = s.split(' ' + p.text + ' ').join(' ' + p.canon + ' '); return s.trim(); };
 
   function makeIndex(items, fill) {
@@ -221,7 +221,8 @@
     bag(e.q, 3);
     e.ph.forEach((p) => bag(p, 2.4));
     e.tags.forEach((t) => bag(t, 2.2));
-    return [e.q, ...e.ph].map((x) => phrased(fold(x))).join(' | ');
+    /* The gap keeps an added word from reading as the sentence's next one ("…if it isn't split" + "recording"). */
+    return [e.q, ...e.ph].map((x) => phrased(fold(x), '| ')).join(' | ');
   });
   /* The main answers (the "Most asked" list) and the send-back reasons the QMs listed first rank a little higher;
      then shorter questions. */
