@@ -17,7 +17,7 @@
       <a class="brand" href="#home" aria-label="Beekeeper Hub, home">${BH.logo()}<span>Beekeeper Hub</span></a>
       <div class="top-search" role="search">${I('search', 20)}<input id="q" type="search" placeholder="Search the hub" aria-label="Search the hub" autocomplete="off" aria-controls="sr" aria-expanded="false"><kbd>/</kbd><div class="sr" id="sr" role="listbox" hidden></div></div>
       ${D.faq && D.faq.entries.length ? `<a class="btn pri top-faq" href="#troubleshooting" data-faq-open title="FAQ: type your problem, get the answer (or press Ctrl+F on any page)" aria-label="FAQ: type your problem and get the answer">${I('faq', 19)}<span>FAQ</span></a>` : ''}
-      <nav class="top-links" aria-label="Quick links">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn ghost') : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</nav>
+      <nav class="top-links" aria-label="Quick links">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn ghost') : ''}${P.splitter ? `<a class="btn ghost" href="#splitter" title="Video splitter: a recording too big to upload becomes parts that fit" aria-label="Video splitter">${I('scissors', 18)}<span>Video splitter</span></a>` : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</nav>
       <button class="theme-btn" id="theme" type="button">${I('moon', 20).replace('<svg ', '<svg class="ic-moon" ')}${I('sun', 20).replace('<svg ', '<svg class="ic-sun" ')}</button>
     </div></header>
     <nav class="chips" id="chips" aria-label="Pages in this section"></nav>
@@ -38,14 +38,14 @@
     const p = P[id];
     if (!p) return '';
     const lead = g.id === 'onboarding' ? `<span class="nav-n">${k}</span>` : id === 'troubleshooting' ? `<span class="nav-spark">${I('sparkle', 18)}</span>` : I(p.icon, 19);
-    return `<a class="nav-a${p.go ? ' nav-go' : ''}" href="${hrefOf(id)}" data-page="${id}" style="--k:${k}">${lead}<span>${esc(navName(id))}</span>${p.go ? `<small class="nav-hint" title="Opens ${esc(navName(p.go))}">${I('arrow', 13)}<span class="sr-only">Opens ${esc(navName(p.go))}</span></small>` : ''}</a>`;
+    return `<a class="nav-a${p.go ? ' nav-go' : ''}" href="${hrefOf(id)}" data-page="${id}" style="--k:${k}">${lead}<span>${esc(navName(id))}</span>${BH.news.tag(id)}${p.go ? `<small class="nav-hint" title="Opens ${esc(navName(p.go))}">${I('arrow', 13)}<span class="sr-only">Opens ${esc(navName(p.go))}</span></small>` : ''}</a>`;
   };
   const tree = (where) => BH.GROUPS.map((g) => {
     if (g.solo) return `<a class="nav-a nav-solo" href="#${g.pages[0]}" data-page="${g.pages[0]}">${I(g.icon, 19)}<span>${esc(g.label)}</span></a>`;
     const list = g.pages.filter((id) => !(g.open && id === g.id && g.id === 'onboarding'));
     const items = list.map((id, k) => item(g, id, k + 1)).join('');
     if (g.open) return `<section class="nav-open nav-${g.id}" data-group="${g.id}"><a class="nav-oh" href="#${g.pages[0]}"${g.id === 'onboarding' ? ' data-page="onboarding"' : ''}>${I(g.icon, 18)}<span>${esc(g.label)}</span>${g.badge ? `<em>${esc(g.badge)}</em>` : ''}</a><div class="nav-list">${items}</div></section>`;
-    return `<section class="nav-g" data-group="${g.id}"><button type="button" class="nav-gh" aria-expanded="false" aria-controls="${where}-${g.id}">${I(g.icon, 19)}<span>${esc(g.label)}</span><span class="nav-count" aria-label="${list.length} pages">${list.length}</span><i class="nav-chev" aria-hidden="true">${I('chev', 16)}</i></button><div class="nav-sub" id="${where}-${g.id}" inert><div class="nav-sub-in">${items}</div></div></section>`;
+    return `<section class="nav-g" data-group="${g.id}"><button type="button" class="nav-gh" aria-expanded="false" aria-controls="${where}-${g.id}">${I(g.icon, 19)}<span>${esc(g.label)}</span>${list.map(BH.news.tag).join('')}<span class="nav-count" aria-label="${list.length} pages">${list.length}</span><i class="nav-chev" aria-hidden="true">${I('chev', 16)}</i></button><div class="nav-sub" id="${where}-${g.id}" inert><div class="nav-sub-in">${items}</div></div></section>`;
   }).join('');
   const rail = BH.$('#rail');
   rail.innerHTML = tree('rail') + `<p class="rail-foot">${I('bulb', 14)} Press <b>/</b> to search the whole hub${D.faq && D.faq.entries.length ? ', or <b>Ctrl+F</b> for Quick-Self Help' : ''}.</p>`;
@@ -71,7 +71,7 @@
   sheet.innerHTML = `<div class="ms-panel"><div class="ms-grab" aria-hidden="true"></div>
     <div class="ms-h"><span class="ms-brand">${BH.logo()}<b>Beekeeper Hub</b></span><button type="button" class="ms-x" aria-label="Close the menu">${I('x', 20)}</button></div>
     <nav class="ms-nav" aria-label="Hub sections">${tree('sheet')}</nav>
-    <div class="ms-quick">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn') : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</div></div>`;
+    <div class="ms-quick">${ht ? BH.ext(ht.url, `${I('hive', 18)}<span>Hive Tool</span>`, 'btn') : ''}${P.splitter ? `<a class="btn" href="#splitter">${I('scissors', 18)}<span>Video splitter</span></a>` : ''}${wr ? BH.ext(wr.url, `${I('meet', 18)}<span>War Room</span>`, 'btn') : ''}</div></div>`;
   doc.body.appendChild(sheet);
   const sheetNav = BH.$('.ms-nav', sheet);
   menus(sheetNav);
@@ -179,6 +179,7 @@
     const railCur = BH.$('#rail [aria-current="page"]');
     if (railCur) { const rr = rail.getBoundingClientRect(), ar = railCur.getBoundingClientRect(); if (ar.top < rr.top || ar.bottom > rr.bottom) railCur.scrollIntoView({ block: 'nearest' }); }
     if (r.id !== last || r.anchor) track('page', { section: grp.id, page: r.id, part: r.anchor || '' });
+    BH.news.page(r.id);
     const anchor = r.anchor || pendingAnchor; pendingAnchor = '';
     if (anchor) setTimeout(() => goAnchor(host, anchor), 30);
     else if (keepScroll) root.scrollTo(0, y);
@@ -241,8 +242,8 @@
 
   /* ---------- search ---------- */
   const q = BH.$('#q'), sr = BH.$('#sr');
-  /* A narrow phone has room for one word in the box, beside the FAQ button. */
-  if (root.matchMedia && root.matchMedia('(max-width: 420px)').matches) q.placeholder = 'Search';
+  /* A narrow phone, or a small tablet with the quick links, has room for one word in the box. */
+  if (root.matchMedia && root.matchMedia('(max-width: 420px), (min-width: 641px) and (max-width: 780px)').matches) q.placeholder = 'Search';
   const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const IDX = D.search.map((e) => Object.assign({}, e, { nt: norm(e.t), nx: norm(e.x), np: norm(e.p || '') }));
   let hits = [], sel = -1;

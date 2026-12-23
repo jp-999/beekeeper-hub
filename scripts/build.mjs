@@ -37,7 +37,7 @@ const fixes = await load('fixes');
 const ASK_ON = !(site.features && site.features.askForm === false);
 
 /* Every page of the hub, by its address (#id). */
-const PAGE_IDS = ['home', 'onboarding', ...onboarding.pages.map((p) => p.id), 'updates', 'start', 'videos', 'task', ...GUIDE_IDS, 'tags',
+const PAGE_IDS = ['home', 'onboarding', ...onboarding.pages.map((p) => p.id), 'updates', 'start', 'videos', 'task', ...GUIDE_IDS, 'splitter', 'tags',
   'common-errors', 'checklist', 'examples', 'qc', 'troubleshooting', fixes.gemini.id, fixes.reset.id, fixes.link.id, 'help', ...(ASK_ON ? ['ask'] : []), 'guidelines', 'feedback'];
 /* Hub addresses as the Markdown writes them: the old hub's paths, and /id/ for any page of this one. */
 const PATHS = {
@@ -327,6 +327,7 @@ for (const u of updates) add('updates', u.title, u.html, { p: 'What’s new · '
 for (const v of site.videos) add('videos', v.title, v.note, { p: 'Videos', a: 'v-' + v.id });
 for (const q of site.qms) add('help', q.name, `${q.role} ${q.hours} ${q.contact}`, { p: 'QMs', a: 'qms' });
 for (const g of qc.groups) for (const c of g.cards) add('qc', c.name, c.bodyHtml + ' ' + c.options.map((o) => o.tag + ' ' + o.html).join(' '), { p: 'How QC reviews · ' + g.title, a: c.id });
+add('splitter', 'Video splitter', 'Cuts a big screen recording into parts your task accepts, with the right file names (screen_recording_a_part1). Same quality, or a smaller file. For a recording that is too big or too large to upload: shrink or compress a video, make a video smaller, compression, upload limit, over 1 GB, over 2 GB, MP4, MOV. It all happens on your own device.', { p: 'Task' });
 add('feedback', 'Send feedback', 'Something unclear, wrong or missing in the hub? Suggest a change, an idea or a fix.', { p: 'Help' });
 for (const [k, tr] of Object.entries(sim.tracks)) tr.steps.forEach((s) => add('task', s.name, [s.see, s.do, ...(s.notes || [])].join(' '), { p: k === 'uk' ? 'Task, step by step · UK' : 'Task, step by step · Canada & Australia' }));
 
@@ -397,7 +398,7 @@ export const kbJson = { hub: HUB_URL, updated: site.updated, links: kbLinks, ent
    Questions and answers the team writes and keeps up to date. The build checks every entry, turns each answer
    into HTML and gives each link the title of the page or section it opens. */
 const PAGE_TITLES = {
-  home: 'Home', onboarding: 'Onboarding', start: 'Start now', videos: 'Videos', updates: 'What’s new', task: 'The task, step by step',
+  home: 'Home', onboarding: 'Onboarding', start: 'Start now', videos: 'Videos', updates: 'What’s new', task: 'The task, step by step', splitter: 'Video splitter',
   tags: 'Tag finder', 'common-errors': 'Common errors', checklist: 'Pre-submission checklist', examples: 'Rated examples', qc: 'How QC reviews',
   help: 'Get help', ask: 'Ask the QM team', troubleshooting: 'Quick-Self Help', guidelines: 'Full guidelines', feedback: 'Send feedback',
   [fixes.gemini.id]: fixes.gemini.title, [fixes.reset.id]: fixes.reset.title, [fixes.link.id]: fixes.link.title
@@ -486,7 +487,7 @@ function videosFor(json, variant) {
 
 const tpl = read('src/index.html');
 const css = read('src/styles.css');
-const js = ['src/core.js', 'src/track.js', 'src/art.js', 'src/components.js', 'src/faq.js', 'src/pages.js', 'src/sections.js', 'src/main.js'].map(read).join('\n');
+const js = ['src/core.js', 'src/track.js', 'src/art.js', 'src/components.js', 'src/faq.js', 'src/pages.js', 'src/sections.js', 'src/mp4.js', 'src/splitter.js', 'src/news.js', 'src/main.js'].map(read).join('\n');
 const build = (variant) => {
   /* The page needs each video's address in this version only: drop the other versions' fields. */
   const videos = site.videos.map(({ file, claude, aliases, ...v }) => v);
